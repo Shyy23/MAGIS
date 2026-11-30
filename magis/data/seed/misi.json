@@ -5,5 +5,12 @@
     "description": "Hutan tempat monster tinggal",
     "type": "eksplorasi",
     "id_tema": "T01"
+  },
+  {
+    "id_misi": "M02",
+    "name": "Hutan Persamaan (Sarang Monster)",
+    "description": "Pertarungan melawan monster variabel",
+    "type": "boss",
+    "id_tema": "T01"
   }
 ]

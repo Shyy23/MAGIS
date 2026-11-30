@@ -1,1 +1,9 @@
-[{ "id_tema": "T01", "name": "Persamaan Linear Satu Variabel" }]
+[
+  { "id_tema": "T01", "name": "Persamaan Linear Satu Variabel" },
+  { "id_tema": "T02", "name": "Persamaan Linear Dua Variabel" },
+  { "id_tema": "T03", "name": "Persamaan Linear Tiga Variabel" },
+  { "id_tema": "T04", "name": "Pertidaksamaan Linear" },
+  { "id_tema": "T05", "name": "Persamaan Kuadrat" },
+  { "id_tema": "T06", "name": "Fungsi Kuadrat"},
+  { "id_tema": "T07", "name": "Matriks"}
+]
