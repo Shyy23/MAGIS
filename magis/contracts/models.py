@@ -18,6 +18,15 @@ TargetItem = Literal['self','enemy']
 class Tema:
     id_tema: str
     name: str
+
+@dataclass(frozen=True)
+class Soal:
+    id_soal: str
+    id_tema: str
+    penjelasan_lengkap: str
+    ekspresi_soal: str
+    jenis: JenisSoal
+
 # ------------- Misi & Ruangan ----------------
 @dataclass(frozen=True)
 class Misi:

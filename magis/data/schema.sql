@@ -77,4 +77,14 @@ CREATE TABLE IF NOT EXISTS Aturan (
     value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
 );
 
+CREATE TABLE IF NOT EXISTS Soal (
+    id_soal TEXT PRIMARY KEY,
+    id_tema TEXT NOT NULL,
+    penjelasan_lengkap TEXT null,
+    ekspresi_soal TEXT NOT NULL,
+    jenis TEXT NOT NULL CHECK (jenis IN ('event', 'skill')),
 
+    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
