@@ -91,9 +91,28 @@ CREATE TABLE IF NOT EXISTS Soal (
 
 CREATE TABLE IF NOT EXISTS Skill (
     id_skill TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
+    id_tema TEXT NOT NULL,
+    name TEXT NOT NULL UNIQUE,
     demage INTEGER NOT NULL,
     price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
     mp_cost INTEGER NULL,
-    description TEXT NULL
+    description TEXT NULL,
+
+    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS Item_Loot (
+    id_loot TEXT NOT NULL,
+    id_item TEXT NOT NULL,
+    chance REAL NOT NULL DEFAULT 1.0,
+
+    PRIMARY KEY (id_loot, id_item),
+    FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_item) REFERENCES Item(id_item)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );

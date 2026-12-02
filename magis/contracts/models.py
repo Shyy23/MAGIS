@@ -54,6 +54,14 @@ class Loot:
     gold_min : int
     gold_max : int
     exp : int
+
+@dataclass(frozen=True)
+class ItemLoot:
+    id_loot: str
+    id_item: str
+    change: float
+
+
 # ------------- Karakter ----------------
 @dataclass
 class Player:
@@ -88,6 +96,7 @@ class Boss:
 @dataclass(frozen=True)
 class Skill:
     id_skill: str
+    id_tema: str
     name: str
     demage: int
     price: int
