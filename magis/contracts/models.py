@@ -9,6 +9,8 @@ StatusMisi = Literal['ongoing', 'selesai', 'gagal']
 StatusRuangan = Literal['gagal', 'berhasil']
 JenisSoal = Literal['event', 'skill']
 StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
+EffectTypeItem = Literal['hp','mp','atk']
+TargetItem = Literal['self','enemy']
 
 @dataclass(frozen=True)
 class Tema:
@@ -41,6 +43,8 @@ class Item:
     id_item : str
     name : str
     effect_value : int
+    effect_type : EffectTypeItem
+    target : TargetItem
     description : str
 
 @dataclass
@@ -67,6 +71,7 @@ class Loot:
     gold_min : int
     gold_max : int
     exp_dasar : int
+    
 @dataclass
 class Aturan:
     id_aturan : str
