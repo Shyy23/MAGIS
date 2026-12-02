@@ -4,11 +4,13 @@ from dataclasses import dataclass
 from typing import Literal
 
 TipeMisi = Literal['eksplorasi', 'boss']
-TipeEvent = Literal['eksplorasi', 'boss']
+TipeEvent = Literal["eksplorasi", "chest", "battle", "boss", "flag"]
 StatusMisi = Literal['ongoing', 'selesai', 'gagal']
 StatusRuangan = Literal['gagal', 'berhasil']
 JenisSoal = Literal['event', 'skill']
 StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
+EffectTypeItem = Literal['hp','mp','atk']
+TargetItem = Literal['self','enemy']
 
 
 # ------------- Soal ----------------
@@ -33,6 +35,8 @@ class Item:
     id_item : str
     name : str
     effect_value : int
+    effect_type : EffectTypeItem
+    target : TargetItem
     description : str
 
 @dataclass(frozen=True)
@@ -75,6 +79,7 @@ class Boss:
 
 
 # ------------- Event & Aturan ----------------
+
 @dataclass(frozen=True)
 class Aturan:
     id_aturan : str
