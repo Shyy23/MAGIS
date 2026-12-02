@@ -85,6 +85,14 @@ class Boss:
     level : int = 1
 
 # ------------- Skill ----------------
+@dataclass(frozen=True)
+class Skill:
+    id_skill: str
+    name: str
+    demage: int
+    price: int
+    mp_cost: int | None = None
+    description: str | None = None
 
 
 # ------------- Event & Aturan ----------------

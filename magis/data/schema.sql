@@ -88,3 +88,12 @@ CREATE TABLE IF NOT EXISTS Soal (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
+
+CREATE TABLE IF NOT EXISTS Skill (
+    id_skill TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    demage INTEGER NOT NULL,
+    price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
+    mp_cost INTEGER NULL,
+    description TEXT NULL
+);
