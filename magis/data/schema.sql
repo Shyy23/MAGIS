@@ -77,4 +77,42 @@ CREATE TABLE IF NOT EXISTS Aturan (
     value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
 );
 
+CREATE TABLE IF NOT EXISTS Soal (
+    id_soal TEXT PRIMARY KEY,
+    id_tema TEXT NOT NULL,
+    penjelasan_lengkap TEXT null,
+    ekspresi_soal TEXT NOT NULL,
+    jenis TEXT NOT NULL CHECK (jenis IN ('event', 'skill')),
 
+    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS Skill (
+    id_skill TEXT PRIMARY KEY,
+    id_tema TEXT NOT NULL,
+    name TEXT NOT NULL UNIQUE,
+    demage INTEGER NOT NULL,
+    price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
+    mp_cost INTEGER NULL,
+    description TEXT NULL,
+
+    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS Item_Loot (
+    id_loot TEXT NOT NULL,
+    id_item TEXT NOT NULL,
+    chance REAL NOT NULL DEFAULT 1.0,
+
+    PRIMARY KEY (id_loot, id_item),
+    FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_item) REFERENCES Item(id_item)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);

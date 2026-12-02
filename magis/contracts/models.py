@@ -18,6 +18,15 @@ TargetItem = Literal['self','enemy']
 class Tema:
     id_tema: str
     name: str
+
+@dataclass(frozen=True)
+class Soal:
+    id_soal: str
+    id_tema: str
+    penjelasan_lengkap: str
+    ekspresi_soal: str
+    jenis: JenisSoal
+
 # ------------- Misi & Ruangan ----------------
 @dataclass(frozen=True)
 class Misi:
@@ -45,6 +54,14 @@ class Loot:
     gold_min : int
     gold_max : int
     exp : int
+
+@dataclass(frozen=True)
+class ItemLoot:
+    id_loot: str
+    id_item: str
+    change: float
+
+
 # ------------- Karakter ----------------
 @dataclass
 class Player:
@@ -76,6 +93,15 @@ class Boss:
     level : int = 1
 
 # ------------- Skill ----------------
+@dataclass(frozen=True)
+class Skill:
+    id_skill: str
+    id_tema: str
+    name: str
+    demage: int
+    price: int
+    mp_cost: int | None = None
+    description: str | None = None
 
 
 # ------------- Event & Aturan ----------------
