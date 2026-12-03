@@ -112,6 +112,14 @@ CREATE TABLE IF NOT EXISTS SkillPlayer (
     CHECK (id_prasyarat IS NULL OR id_prasyarat != id_skill)
 );
 
+CREATE TABLE IF NOT EXISTS SkillMonster (
+    id_skill TEXT PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    damage INTEGER NOT NULL DEFAULT 0 CHECK (damage >= 0),
+    mp_cost INTEGER NULL CHECK (mp_cost IS NULL OR mp_cost >= 0),
+    description TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS ItemLoot (
     id_loot TEXT NOT NULL,
     id_item TEXT NOT NULL,
