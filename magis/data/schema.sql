@@ -123,7 +123,7 @@ CREATE TABLE IF NOT EXISTS SkillMonster (
 CREATE TABLE IF NOT EXISTS ItemLoot (
     id_loot TEXT NOT NULL,
     id_item TEXT NOT NULL,
-    chance REAL NOT NULL DEFAULT 1.0,
+    chance REAL NOT NULL DEFAULT 1.0 CHECK (chance > 0.0 AND chance <= 1.0),
 
     PRIMARY KEY (id_loot, id_item),
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
@@ -148,6 +148,8 @@ CREATE TABLE IF NOT EXISTS PlayerItem (
         ON DELETE RESTRICT
 );
 
+-- ============ Tingkat 2 ===========
+
 CREATE TABLE IF NOT EXISTS TahapanSoal (
     id_soal TEXT NOT NULL,
     no_tahap INTEGER NOT NULL CHECK (no_tahap >= 1),
@@ -164,3 +166,18 @@ CREATE TABLE IF NOT EXISTS TahapanSoal (
         ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS PlayerMisi (
+    id_player TEXT NOT NULL,
+    id_misi TEXT NOT NULL,
+    condition TEXT NOT NULL DEFAULT 'ongoing' CHECK (condition IN ('ongoing', 'selesai', 'gagal')),
+    waktu_mulai TEXT NOT NULL DEFAULT (datetime('now')),
+    waktu_selesai TEXT NULL,
+
+    PRIMARY KEY (id_player, id_misi),
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_misi) REFERENCES Misi(id_misi)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
