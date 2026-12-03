@@ -50,6 +50,13 @@ class Misi:
     id_loot: str | None = None
     id_prasyarat: str | None = None # None = misi pertama
 
+@dataclass
+class PlayerMisi:
+    id_player: str
+    id_misi:str
+    condition: StatusMisi
+    waktu_mulai: str
+    waktu_selesai: str | None = None
 # ------------- Item dan Loot ----------------
 @dataclass(frozen=True)
 class Item:
@@ -73,9 +80,9 @@ class ItemLoot:
     id_item: str
     change: float
 
-@dataclass(frozen=True)
+@dataclass
 class PlayerItem:
-    id_playe: str
+    id_player: str
     id_item: str
     quantity: int
 
@@ -112,17 +119,51 @@ class Boss:
 
 # ------------- Skill ----------------
 @dataclass(frozen=True)
-class Skill:
+class SkillPlayer:
     id_skill: str
     id_tema: str
     name: str
-    demage: int
+    damage: int
     price: int
     mp_cost: int | None = None
-    description: str | None = None
+    description: str 
+    id_prasyarat: str | None = None
 
+@dataclass
+class PlayerSkill:
+    id_player: str
+    id_skill: str #reference dari skill player
+
+@dataclass(frozen=True)
+class SkillMonster:
+    id_skill: str
+    name: str
+    damage: int
+    mp_cost: int | None = None
+    description: str
+
+@dataclass(frozen=True)
+class MonsterSkill:
+    id_monster: str
+    id_skill : str #reference dari skill monster
+
+
+@dataclass(frozen=True)
+class BossSkill:
+    id_boss: str
+    id_skill: str #reference dari skill monster
 
 # ------------- Event & Aturan ----------------
+@dataclass(frozen=True)
+class Event:
+    id_event:str
+    name : str
+    prolog: str
+    epilog: str
+    type: TipeEvent
+    id_loot: str | None = None
+    id_soal: str | None = None
+
 
 @dataclass(frozen=True)
 class Aturan:
