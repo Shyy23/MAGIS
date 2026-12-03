@@ -26,7 +26,6 @@ CREATE TABLE IF NOT EXISTS Misi (
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
         ON UPDATE CASCADE
         ON DELETE SET NULL,
-
     FOREIGN KEY (id_prasyarat) REFERENCES Misi(id_misi)
         ON UPDATE CASCADE
         ON DELETE SET NULL
@@ -115,4 +114,18 @@ CREATE TABLE IF NOT EXISTS Item_Loot (
     FOREIGN KEY (id_item) REFERENCES Item(id_item)
         ON UPDATE CASCADE
         ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Player_Item (
+    id_player TEXT NOT NULL,
+    id_item TEXT NOT NULL,
+    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
+
+    PRIMARY KEY (id_player, id_item),
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_item) REFERENCES Item(id_item)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
 );

@@ -61,6 +61,12 @@ class ItemLoot:
     id_item: str
     change: float
 
+@dataclass(frozen=True)
+class PlayerItem:
+    id_playe: str
+    id_item: str
+    quantity: int
+
 
 # ------------- Karakter ----------------
 @dataclass
