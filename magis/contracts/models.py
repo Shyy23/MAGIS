@@ -78,7 +78,7 @@ class Loot:
 class ItemLoot:
     id_loot: str
     id_item: str
-    change: float
+    chance: float
 
 @dataclass
 class PlayerItem:
@@ -125,8 +125,8 @@ class SkillPlayer:
     name: str
     damage: int
     price: int
-    mp_cost: int | None = None
     description: str 
+    mp_cost: int | None = None
     id_prasyarat: str | None = None
 
 @dataclass
@@ -139,8 +139,8 @@ class SkillMonster:
     id_skill: str
     name: str
     damage: int
-    mp_cost: int | None = None
     description: str
+    mp_cost: int | None = None
 
 @dataclass(frozen=True)
 class MonsterSkill:

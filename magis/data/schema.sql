@@ -1,5 +1,7 @@
 PRAGMA foreign_keys = ON;
 
+-- =============== Tinkat 0 ======================
+
 CREATE TABLE IF NOT EXISTS Tema (
     id_tema TEXT PRIMARY KEY,
     name TEXT NOT NULL
@@ -10,26 +12,6 @@ CREATE TABLE IF NOT EXISTS Loot (
     gold_min INTEGER NOT NULL DEFAULT 0 CHECK (gold_min >= 0),
     gold_max INTEGER NOT NULL DEFAULT 0 CHECK (gold_max >= gold_min),
     exp INTEGER NOT NULL DEFAULT 0 CHECK (exp >= 0)
-);
-
-CREATE TABLE IF NOT EXISTS Misi (
-    id_misi TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    description TEXT NOT NULL,
-    type TEXT NOT NULL CHECK (type IN ('eksplorasi', 'boss')),
-    id_tema TEXT NOT NULL,
-    id_loot TEXT NULL,
-    id_prasyarat TEXT NULL,
-
-    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
-        ON UPDATE CASCADE
-        ON DELETE SET NULL,
-    FOREIGN KEY (id_prasyarat) REFERENCES Misi(id_misi)
-        ON UPDATE CASCADE
-        ON DELETE SET NULL
 );
 
 CREATE TABLE IF NOT EXISTS Player (
@@ -77,6 +59,28 @@ CREATE TABLE IF NOT EXISTS Aturan (
     value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
 );
 
+-- ============= Tingat 1 ===========
+
+CREATE TABLE IF NOT EXISTS Misi (
+    id_misi TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL,
+    type TEXT NOT NULL CHECK (type IN ('eksplorasi', 'boss')),
+    id_tema TEXT NOT NULL,
+    id_loot TEXT NULL,
+    id_prasyarat TEXT NULL,
+
+    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL,
+    FOREIGN KEY (id_prasyarat) REFERENCES Misi(id_misi)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+);
+
 CREATE TABLE IF NOT EXISTS Soal (
     id_soal TEXT PRIMARY KEY,
     id_tema TEXT NOT NULL,
@@ -89,21 +93,7 @@ CREATE TABLE IF NOT EXISTS Soal (
         ON DELETE RESTRICT
 );
 
-CREATE TABLE IF NOT EXISTS Skill (
-    id_skill TEXT PRIMARY KEY,
-    id_tema TEXT NOT NULL,
-    name TEXT NOT NULL UNIQUE,
-    demage INTEGER NOT NULL,
-    price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
-    mp_cost INTEGER NULL,
-    description TEXT NULL,
-
-    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT
-);
-
-CREATE TABLE IF NOT EXISTS Item_Loot (
+CREATE TABLE IF NOT EXISTS ItemLoot (
     id_loot TEXT NOT NULL,
     id_item TEXT NOT NULL,
     chance REAL NOT NULL DEFAULT 1.0,
@@ -117,7 +107,7 @@ CREATE TABLE IF NOT EXISTS Item_Loot (
         ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS Player_Item (
+CREATE TABLE IF NOT EXISTS PlayerItem (
     id_player TEXT NOT NULL,
     id_item TEXT NOT NULL,
     quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
@@ -131,7 +121,7 @@ CREATE TABLE IF NOT EXISTS Player_Item (
         ON DELETE RESTRICT
 );
 
-CREATE TABLE IF NOT EXISTS Tahapan_Soal (
+CREATE TABLE IF NOT EXISTS TahapanSoal (
     id_soal TEXT NOT NULL,
     no_tahap INTEGER NOT NULL CHECK (no_tahap >= 1),
     perintah TEXT NOT NULL,
@@ -146,3 +136,4 @@ CREATE TABLE IF NOT EXISTS Tahapan_Soal (
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
+
