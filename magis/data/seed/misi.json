@@ -2,22 +2,28 @@
   {
     "id_misi": "M01",
     "name": "Hutan Persamaan (Pintu Masuk)",
-    "description": "Hutan tempat monster tinggal.",
+    "description": "Jelajahi pintu masuk hutan dan pecahkan teka-teki persamaan untuk membuka jalur ke sarang monster.",
     "type": "eksplorasi",
-    "id_tema": "T01"
+    "id_tema": "T02",
+    "id_loot": "L01",
+    "id_prasyarat": null
   },
   {
     "id_misi": "M02",
     "name": "Hutan Persamaan (Sarang Monster)",
     "description": "Kalahkan penjaga hutan dan pecahkan teka-teki persamaan untuk menemukan rahasia.",
     "type": "boss",
-    "id_tema": "T01"
+    "id_tema": "T02",
+    "id_loot": "L02",
+    "id_prasyarat": "M01"
   },
   {
     "id_misi": "M03",
     "name": "Lembah Dua Jalur",
-    "description": "Telusuri persimpangan lembah dan pecahkan teka-teki untuk membuka jalan.",
+    "description": "Telusuri persimpangan lembah dan kalahkan raja lembah untuk membuka jalan keluar.",
     "type": "boss",
-    "id_tema": "T01"
+    "id_tema": "T02",
+    "id_loot": "L03",
+    "id_prasyarat": "M02"
   }
 ]
