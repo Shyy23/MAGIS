@@ -93,6 +93,25 @@ CREATE TABLE IF NOT EXISTS Soal (
         ON DELETE RESTRICT
 );
 
+CREATE TABLE IF NOT EXISTS SkillPlayer (
+    id_skill TEXT PRIMARY KEY,
+    id_tema TEXT NOT NULL,
+    name TEXT NOT NULL UNIQUE,
+    damage INTEGER NOT NULL DEFAULT 0 CHECK (damage >= 0),
+    price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
+    mp_cost INTEGER NULL CHECK (mp_cost IS NULL OR mp_cost >= 0),
+    description TEXT NOT NULL,
+    id_prasyarat TEXT NULL,
+
+    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_prasyarat) REFERENCES SkillPlayer(id_skill)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL,
+    CHECK (id_prasyarat IS NULL OR id_prasyarat != id_skill)
+);
+
 CREATE TABLE IF NOT EXISTS ItemLoot (
     id_loot TEXT NOT NULL,
     id_item TEXT NOT NULL,
