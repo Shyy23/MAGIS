@@ -1,0 +1,22 @@
+[
+    { 
+        "id_aturan": "A01", 
+        "name": "exp_per_level", 
+        "value": 100 
+    },
+    { 
+        "id_aturan": "A02", 
+        "name": "hp_naik_per_level", 
+        "value": 10 
+    },
+    { 
+        "id_aturan": "A03", 
+        "name": "atk_naik_per_level", 
+        "value": 2 
+    },
+    { 
+        "id_aturan": "A04", 
+        "name": "damage_jawaban_salah", 
+        "value": 10 
+    }
+]
