@@ -181,3 +181,16 @@ CREATE TABLE IF NOT EXISTS PlayerMisi (
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS PlayerSkill (
+    id_player TEXT NOT NULL,
+    id_skill TEXT NOT NULL,
+
+    PRIMARY KEY (id_player, id_skill),
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_skill) REFERENCES SkillPlayer(id_skill)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
