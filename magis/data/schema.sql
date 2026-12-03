@@ -9,12 +9,13 @@ CREATE TABLE IF NOT EXISTS Loot (
     id_loot TEXT PRIMARY KEY,
     gold_min INTEGER NOT NULL DEFAULT 0 CHECK (gold_min >= 0),
     gold_max INTEGER NOT NULL DEFAULT 0 CHECK (gold_max >= gold_min),
-    exp_dasar INTEGER NOT NULL DEFAULT 0 CHECK (exp_dasar >= 0)
+    exp INTEGER NOT NULL DEFAULT 0 CHECK (exp >= 0)
 );
 
 CREATE TABLE IF NOT EXISTS Misi (
     id_misi TEXT PRIMARY KEY,
     name TEXT NOT NULL,
+    description TEXT NOT NULL,
     type TEXT NOT NULL CHECK (type IN ('eksplorasi', 'boss')),
     id_tema TEXT NOT NULL,
     id_loot TEXT NULL,
@@ -32,25 +33,25 @@ CREATE TABLE IF NOT EXISTS Misi (
         ON DELETE SET NULL
 );
 
-CREATE TABLE IF NOT EXISTS Players (
+CREATE TABLE IF NOT EXISTS Player (
     id_player TEXT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
     level INTEGER NOT NULL DEFAULT 1 CHECK (level >= 1),
     gold INTEGER NOT NULL DEFAULT 0 CHECK (gold >= 0),
     exp INTEGER NOT NULL DEFAULT 0 CHECK (exp >= 0),
-    stat_hp INTEGER NOT NULL DEFAULT 100 CHECK (stat_hp >= 0),
-    stat_mp INTEGER NOT NULL DEFAULT 100 CHECK (stat_mp >= 0),
-    stat_atk INTEGER NOT NULL DEFAULT 10 CHECK (stat_atk >= 0),
+    hp INTEGER NOT NULL DEFAULT 100 CHECK (hp >= 0),
+    mp INTEGER NOT NULL DEFAULT 100 CHECK (mp >= 0),
+    atk INTEGER NOT NULL DEFAULT 10 CHECK (atk >= 0),
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS Item (
-    id_item : TEXT PRIMARY KEY,
+    id_item TEXT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
     effect_value INTEGER NOT NULL,
     effect_type TEXT NOT NULL CHECK (effect_type IN ('hp', 'mp', 'atk')),
     target TEXT NOT NULL CHECK (target IN ('self', 'enemy')),
-    deskripsi TEXT NULL
+    description TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS Monster (

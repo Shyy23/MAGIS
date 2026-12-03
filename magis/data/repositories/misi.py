@@ -7,7 +7,7 @@ from magis.contracts.models import Misi
 
 _KOLOM = "id_misi, name, description, type, id_tema, id_loot, id_prasyarat"
 
-class MisiRepository:
+class MisiRepositorySqlite:
     """Penyimpanan misi di SQLite."""
 
     def __init__(self, db:sqlite3.Connection):
