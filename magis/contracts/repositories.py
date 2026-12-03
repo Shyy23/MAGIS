@@ -11,6 +11,6 @@ class MisiRepository(Protocol):
         ...
 
     def ambil(self, id_misi:str) -> Misi:
-        "Melempar DataTidkDitemukan jika id_misi tidak ada."
+        "Melempar DataTidakDitemukan jika id_misi tidak ada."
         ...
         

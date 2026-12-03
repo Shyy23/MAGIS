@@ -7,5 +7,5 @@ def jalankan():
     for misi in repo.daftar():
         print(f"[{misi.id_misi}] {misi.name} ({misi.type})")
 
-    ambilMisi = repo.ambil("M01")
-    print(f"[{ambilMisi.id_misi}] {ambilMisi.name} ({ambilMisi.type})")
+    ambil_misi = repo.ambil("M01")
+    print(f"[{ambil_misi.id_misi}] {ambil_misi.name} ({ambil_misi.type})")
