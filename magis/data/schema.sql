@@ -129,3 +129,19 @@ CREATE TABLE IF NOT EXISTS Player_Item (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
+
+CREATE TABLE IF NOT EXISTS Tahapan_Soal (
+    id_soal TEXT NOT NULL,
+    no_tahap INTEGER NOT NULL CHECK (no_tahap >= 1),
+    perintah TEXT NOT NULL,
+    opsi_a TEXT NOT NULL,
+    opsi_b TEXT NOT NULL,
+    opsi_c TEXT NOT NULL,
+    opsi_d TEXT NOT NULL,
+    kunci_jawaban TEXT NOT NULL CHECK (kunci_jawaban IN ('A', 'B', 'C', 'D')),
+
+    PRIMARY KEY (id_soal, no_tahap),
+    FOREIGN KEY (id_soal) REFERENCES Soal(id_soal)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
