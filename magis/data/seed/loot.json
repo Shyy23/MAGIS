@@ -1,0 +1,20 @@
+[
+    { 
+        "id_loot": "L01", 
+        "gold_min": 10, 
+        "gold_max": 20, 
+        "exp_dasar": 25 
+    },
+    { 
+        "id_loot": "L02", 
+        "gold_min": 30, 
+        "gold_max": 50, 
+        "exp_dasar": 60 
+    },
+    { 
+        "id_loot": "L03", 
+        "gold_min": 50, 
+        "gold_max": 80, 
+        "exp_dasar": 100 
+    }
+]
