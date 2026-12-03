@@ -11,6 +11,7 @@ JenisSoal = Literal['event', 'skill']
 StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
 EffectTypeItem = Literal['hp','mp','atk']
 TargetItem = Literal['self','enemy']
+JawabanOpsi = Literal['A', 'B', 'C', 'D']
 
 
 # ------------- Soal ----------------
@@ -26,6 +27,17 @@ class Soal:
     penjelasan_lengkap: str
     ekspresi_soal: str
     jenis: JenisSoal
+
+@dataclass(frozen=True)
+class TahapanSoal:
+    id_soal: str
+    no_tahap: int
+    perintah: str
+    opsi_a: str
+    opsi_b: str
+    opsi_c: str
+    opsi_d: str
+    kunci_jawaban: JawabanOpsi
 
 # ------------- Misi & Ruangan ----------------
 @dataclass(frozen=True)
@@ -60,6 +72,12 @@ class ItemLoot:
     id_loot: str
     id_item: str
     change: float
+
+@dataclass(frozen=True)
+class PlayerItem:
+    id_playe: str
+    id_item: str
+    quantity: int
 
 
 # ------------- Karakter ----------------

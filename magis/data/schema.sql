@@ -27,7 +27,6 @@ CREATE TABLE IF NOT EXISTS Misi (
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
         ON UPDATE CASCADE
         ON DELETE SET NULL,
-
     FOREIGN KEY (id_prasyarat) REFERENCES Misi(id_misi)
         ON UPDATE CASCADE
         ON DELETE SET NULL
@@ -114,6 +113,36 @@ CREATE TABLE IF NOT EXISTS Item_Loot (
         ON UPDATE CASCADE
         ON DELETE CASCADE,
     FOREIGN KEY (id_item) REFERENCES Item(id_item)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Player_Item (
+    id_player TEXT NOT NULL,
+    id_item TEXT NOT NULL,
+    quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
+
+    PRIMARY KEY (id_player, id_item),
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_item) REFERENCES Item(id_item)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS Tahapan_Soal (
+    id_soal TEXT NOT NULL,
+    no_tahap INTEGER NOT NULL CHECK (no_tahap >= 1),
+    perintah TEXT NOT NULL,
+    opsi_a TEXT NOT NULL,
+    opsi_b TEXT NOT NULL,
+    opsi_c TEXT NOT NULL,
+    opsi_d TEXT NOT NULL,
+    kunci_jawaban TEXT NOT NULL CHECK (kunci_jawaban IN ('A', 'B', 'C', 'D')),
+
+    PRIMARY KEY (id_soal, no_tahap),
+    FOREIGN KEY (id_soal) REFERENCES Soal(id_soal)
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
