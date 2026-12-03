@@ -194,3 +194,52 @@ CREATE TABLE IF NOT EXISTS PlayerSkill (
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS MonsterSkill (
+    id_monster TEXT NOT NULL,
+    id_skill TEXT NOT NULL,
+
+    PRIMARY KEY (id_monster, id_skill),
+    FOREIGN KEY (id_monster) REFERENCES Monster(id_monster)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_skill) REFERENCES SkillMonster(id_skill)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS BossSkill (
+    id_boss TEXT NOT NULL,
+    id_skill TEXT NOT NULL,
+
+    PRIMARY KEY (id_boss, id_skill),
+    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_skill) REFERENCES SkillMonster(id_skill)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Event (
+    id_event TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    prolog TEXT NOT NULL,
+    epilog TEXT NOT NULL,
+    type TEXT NOT NULL CHECK (type IN ('eksplorasi', 'chest', 'battle', 'boss', 'flag')),
+    id_loot TEXT NULL,
+    id_soal TEXT NULL,
+
+    FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL,
+    FOREIGN KEY (id_soal) REFERENCES Soal(id_soal)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+
+    CHECK (
+        (type IN ('eksplorasi', 'chest', 'boss') AND id_soal IS NOT NULL)
+        OR
+        (type IN ('battle', 'flag') AND id_soal IS NULL)
+    )
+);
