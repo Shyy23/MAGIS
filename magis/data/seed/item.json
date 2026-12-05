@@ -1,20 +1,7 @@
 [
-    {
-        "id_item": "I01",
-        "name": "Apel Hutan",
-        "effect_value": 20,
-        "description": "Buah segar dari Hutan Persamaan. Memulihkan 20 HP."
-    },
-    {
-        "id_item": "I02",
-        "name": "Ramuan Variabel",
-        "effect_value": 35,
-        "description": "Ramuan racikan penjaga hutan. Memulihkan 50 HP."
-    },
-    {
-        "id_item": "I05",
-        "name": "Kristal Substitusi",
-        "effect_value": 100,
-        "description": "Kristal ajaib yang mengganti luka dengan tenaga baru. Memulihkan 100 HP."
-    }
+  { "id_item": "I01", "name": "Apel Hutan", "effect_value": 20, "effect_type": "hp", "target": "self", "description": "Buah segar dari Hutan Persamaan. Memulihkan 20 HP." },
+  { "id_item": "I02", "name": "Ramuan Variabel", "effect_value": 50, "effect_type": "hp", "target": "self", "description": "Ramuan racikan penjaga hutan. Memulihkan 50 HP." },
+  { "id_item": "I03", "name": "Embun Lembah", "effect_value": 40, "effect_type": "mp", "target": "self", "description": "Embun langka dari Lembah Dua Jalur. Memulihkan 40 MP." },
+  { "id_item": "I04", "name": "Eliksir Eliminasi", "effect_value": 5, "effect_type": "atk", "target": "self", "description": "Eliksir penajam serangan. Menambah 5 ATK." },
+  { "id_item": "I05", "name": "Kristal Substitusi", "effect_value": 40, "effect_type": "hp", "target": "enemy", "description": "Kristal ajaib yang meledak ke arah lawan. Mengurangi 40 HP musuh." }
 ]

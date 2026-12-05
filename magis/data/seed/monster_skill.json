@@ -1,0 +1,7 @@
+[
+  {"id_monster": "MN01", "id_skill": "SM01"},
+  {"id_monster": "MN02", "id_skill": "SM01"},
+  {"id_monster": "MN03", "id_skill": "SM01"},
+  {"id_monster": "MN04", "id_skill": "SM01"},
+  {"id_monster": "MN04", "id_skill": "SM02"}
+]

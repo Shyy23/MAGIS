@@ -1,0 +1,4 @@
+[
+  {"id_skill": "SP01", "id_tema": "T02", "name": "Tebasan Substitusi", "damage": 25, "price": 50, "description": "Serangan dasar dengan teknik substitusi.", "mp_cost": 15, "id_prasyarat": null},
+  {"id_skill": "SP02", "id_tema": "T02", "name": "Ledakan Eliminasi", "damage": 45, "price": 120, "description": "Menghapus pertahanan lawan dengan teknik eliminasi.", "mp_cost": 30, "id_prasyarat": "SP01"}
+]

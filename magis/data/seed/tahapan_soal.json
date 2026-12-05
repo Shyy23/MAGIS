@@ -1,0 +1,132 @@
+[
+    {
+        "id_soal": "S01", 
+        "no_tahap": 1, "perintah": "Jumlahkan kedua persamaan. Hasilnya?", 
+        "opsi_a": "2x = 12", 
+        "opsi_b": "2x = 8", 
+        "opsi_c": "2y = 12", 
+        "opsi_d": "x = 12", 
+        "kunci_jawaban": "A"
+    },
+
+    {
+        "id_soal": "S01", 
+        "no_tahap": 2, 
+        "perintah": "Tentukan nilai x dan y.", 
+        "opsi_a": "x = 4, y = 6", 
+        "opsi_b": "x = 6, y = 4", 
+        "opsi_c": "x = 8, y = 2", 
+        "opsi_d": "x = 7, y = 3", 
+        "kunci_jawaban": "B"
+    },
+
+    {
+        "id_soal": "S02", 
+        "no_tahap": 1, 
+        "perintah": "Kurangkan persamaan kedua dari persamaan pertama.", 
+        "opsi_a": "3x = 18", 
+        "opsi_b": "y = 4", 
+        "opsi_c": "x = 4", 
+        "opsi_d": "x = 18", 
+        "kunci_jawaban": "C"
+    },
+
+    {
+        "id_soal": "S02", 
+        "no_tahap": 2, 
+        "perintah": "Tentukan nilai y.", 
+        "opsi_a": "y = 4", 
+        "opsi_b": "y = 7", 
+        "opsi_c": "y = 11", 
+        "opsi_d": "y = 3", 
+        "kunci_jawaban": "D"
+    },
+
+    {
+        "id_soal": "S03", 
+        "no_tahap": 1, 
+        "perintah": "Substitusikan y = 2x ke persamaan kedua.", 
+        "opsi_a": "3x = 15", 
+        "opsi_b": "2x = 15", 
+        "opsi_c": "x = 15", 
+        "opsi_d": "4x = 15", 
+        "kunci_jawaban": "A"
+    },
+
+    {
+        "id_soal": "S03", 
+        "no_tahap": 2, 
+        "perintah": "Tentukan nilai x dan y.", 
+        "opsi_a": "x = 10, y = 5", 
+        "opsi_b": "x = 5, y = 10", 
+        "opsi_c": "x = 3, y = 6", 
+        "opsi_d": "x = 5, y = 5", 
+        "kunci_jawaban": "B"
+    },
+
+    {
+        "id_soal": "S04",
+        "no_tahap": 1, 
+        "perintah": "Nyatakan x dari persamaan x - y = 2.", 
+        "opsi_a": "x = y - 2", 
+        "opsi_b": "x = 2 - y", 
+        "opsi_c": "x = y + 2", 
+        "opsi_d": "x = 2y", 
+        "kunci_jawaban": "C"
+    },
+
+    {
+        "id_soal": "S04", 
+        "no_tahap": 2, 
+        "perintah": "Tentukan nilai x dan y.", 
+        "opsi_a": "x = 2, y = 4", 
+        "opsi_b": "x = 6, y = -1", 
+        "opsi_c": "x = 5, y = 3", 
+        "opsi_d": "x = 4, y = 2", 
+        "kunci_jawaban": "D"
+    },
+
+    {
+        "id_soal": "S05", 
+        "no_tahap": 1, 
+        "perintah": "Eliminasi x. Tentukan nilai y.", 
+        "opsi_a": "y = 3", 
+        "opsi_b": "y = 13", 
+        "opsi_c": "y = 2", 
+        "opsi_d": "y = 5", 
+        "kunci_jawaban": "A"
+    },
+
+    {
+        "id_soal": "S05", 
+        "no_tahap": 2, 
+        "perintah": "Tentukan nilai x.", 
+        "opsi_a": "x = 3", 
+        "opsi_b": "x = 2", 
+        "opsi_c": "x = 5", 
+        "opsi_d": "x = 8", 
+        "kunci_jawaban": "B"
+    },
+
+    {
+        "id_soal": "S06", 
+        "no_tahap": 1, 
+        "perintah": "Eliminasi y dengan menjumlahkan persamaan.", 
+        "opsi_a": "x = 9", 
+        "opsi_b": "3x = 1", 
+        "opsi_c": "3x = 9", 
+        "opsi_d": "2x = 9", 
+        "kunci_jawaban": "C"
+    },
+
+    {
+        "id_soal": "S06", 
+        "no_tahap": 2, 
+        "perintah": "Tentukan nilai y.", 
+        "opsi_a": "y = 3", 
+        "opsi_b": "y = 5", 
+        "opsi_c": "y = 4", 
+        "opsi_d": "y = 2", 
+        "kunci_jawaban": "D"
+    }
+]
