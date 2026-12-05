@@ -1,0 +1,7 @@
+[
+  { "id_loot": "L01", "id_item": "I01", "chance": 0.5 },
+  { "id_loot": "L02", "id_item": "I02", "chance": 0.4 },
+  { "id_loot": "L02", "id_item": "I03", "chance": 0.3 },
+  { "id_loot": "L03", "id_item": "I04", "chance": 0.25 },
+  { "id_loot": "L03", "id_item": "I05", "chance": 0.25 }
+]
