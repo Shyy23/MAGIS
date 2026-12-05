@@ -1,0 +1,5 @@
+[
+  {"id_skill": "SM01", "name": "Gigitan", "damage": 8, "description": "Serangan gigitan biasa.", "mp_cost": null},
+  {"id_skill": "SM02", "name": "Sihir Pengacau", "damage": 18, "description": "Sihir yang mengacaukan hitungan.", "mp_cost": 10},
+  {"id_skill": "SM03", "name": "Amukan Lembah", "damage": 30, "description": "Serangan besar penguasa lembah.", "mp_cost": 25}
+]
