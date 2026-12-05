@@ -1,0 +1,6 @@
+[
+  {"id_boss": "B01", "id_skill": "SM01"},
+  {"id_boss": "B01", "id_skill": "SM02"},
+  {"id_boss": "B02", "id_skill": "SM02"},
+  {"id_boss": "B02", "id_skill": "SM03"}
+]
