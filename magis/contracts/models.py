@@ -11,7 +11,6 @@ JenisSoal = Literal['event', 'skill']
 StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
 EffectTypeItem = Literal['hp','mp','atk']
 TargetItem = Literal['self','enemy']
-JawabanOpsi = Literal['A', 'B', 'C', 'D']
 
 
 # ------------- Soal ----------------
@@ -37,7 +36,7 @@ class TahapanSoal:
     opsi_b: str
     opsi_c: str
     opsi_d: str
-    kunci_jawaban: JawabanOpsi
+    kunci_jawaban: str
 
 # ------------- Misi & Ruangan ----------------
 @dataclass(frozen=True)
@@ -170,6 +169,60 @@ class Aturan:
     id_aturan : str
     name : str
     value : int
-    
 
+@dataclass(frozen=True)
+class MonsterEvent:
+    id_event: str
+    id_monster: str
+    amount: int
+
+@dataclass(frozen=True)
+class BossEvent:
+    id_event: str
+    id_boss: str
+    order: int
+
+@dataclass(frozen=True)
+class AturanEvent:
+    id_event: str
+    id_aturan: str
+    condition: bool
+
+@dataclass(frozen=True)
+class Ruangan:
+    id_misi: str
+    no_ruangan: int
+    name: str
+    id_event: str 
+
+@dataclass(frozen=True)
+class KoneksiRuangan:
+    id_misi: str
+    no_ruangan_asal: int
+    no_ruangan_tujuan: int
+    direction: str
+
+@dataclass
+class PlayerRuangan:
+    id_player: str
+    id_misi : str
+    no_ruangan: int
+    status: bool
+    waktu_mulai: str
+    waktu_selesai : str | None = None
+
+@dataclass
+class Battle:
+    id_battle: str
+    id_player: str
+    id_event: str
+    id_boss: str | None = None
+    turn: int = 0
+    status: bool | None = None
+
+@dataclass
+class MonsterBattle:
+    id_battle: str
+    id_monster: str
+    order: int
 
