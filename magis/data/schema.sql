@@ -273,3 +273,17 @@ CREATE TABLE IF NOT EXISTS BossEvent (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
+
+CREATE TABLE IF NOT EXISTS AturanEvent (
+    id_event TEXT NOT NULL,
+    id_aturan TEXT NOT NULL,
+    condition INTEGER NOT NULL CHECK (condition IN (0, 1)), -- 0 = False, 1 = True
+
+    PRIMARY KEY (id_event, id_aturan),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_aturan) REFERENCES Aturan(id_aturan)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
