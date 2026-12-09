@@ -321,3 +321,20 @@ CREATE TABLE IF NOT EXISTS Battle (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
+
+-- ======================  TINGKAT 4 = =======================
+CREATE TABLE IF NOT EXISTS KoneksiRuangan (
+    id_misi TEXT NOT NULL,
+    no_ruangan_asal INTEGER NOT NULL,
+    no_ruangan_tujuan INTEGER NOT NULL,
+    direction TEXT NOT NULL,
+
+    PRIMARY KEY (id_misi, no_ruangan_asal, direction),
+    FOREIGN KEY (id_misi, no_ruangan_asal) REFERENCES Ruangan(id_misi, no_ruangan)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_misi, no_ruangan_tujuan) REFERENCES Ruangan(id_misi, no_ruangan)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CHECK (no_ruangan_asal != no_ruangan_tujuan)
+);
