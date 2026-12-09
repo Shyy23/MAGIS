@@ -1,6 +1,6 @@
 PRAGMA foreign_keys = ON;
 
--- =============== Tinkat 0 ======================
+-- =============== Tingkat 0 ======================
 
 CREATE TABLE IF NOT EXISTS Tema (
     id_tema TEXT PRIMARY KEY,
@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS Loot (
     id_loot TEXT PRIMARY KEY,
     gold_min INTEGER NOT NULL DEFAULT 0 CHECK (gold_min >= 0),
     gold_max INTEGER NOT NULL DEFAULT 0 CHECK (gold_max >= gold_min),
-    exp INTEGER NOT NULL DEFAULT 0 CHECK (exp >= 0)
+    exp INTEGER NOT NULL DEFAULT 0 CHECK (exp >= 0),
+    chance_drop REAL NULL CHECK (chance_drop IS NULL OR (chance_drop >= 0.0 AND chance_drop <= 1.0)) -- [DITAMBAHKAN]
 );
 
 CREATE TABLE IF NOT EXISTS Player (
@@ -38,6 +39,7 @@ CREATE TABLE IF NOT EXISTS Item (
 CREATE TABLE IF NOT EXISTS Monster (
     id_monster TEXT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
+    jenis TEXT NOT NULL DEFAULT 'standar' CHECK (jenis IN ('minion', 'standar', 'striker', 'tank', 'elite')), -- [DITAMBAHKAN]
     hp INTEGER NOT NULL DEFAULT 100 CHECK (hp >= 0),
     mp INTEGER NULL CHECK (mp IS NULL OR mp >= 0),
     atk INTEGER NOT NULL DEFAULT 10 CHECK (atk >= 0),
@@ -59,7 +61,7 @@ CREATE TABLE IF NOT EXISTS Aturan (
     value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
 );
 
--- ============= Tingat 1 ===========
+-- ============= Tingkat 1 ===========
 
 CREATE TABLE IF NOT EXISTS Misi (
     id_misi TEXT PRIMARY KEY,
@@ -84,9 +86,10 @@ CREATE TABLE IF NOT EXISTS Misi (
 CREATE TABLE IF NOT EXISTS Soal (
     id_soal TEXT PRIMARY KEY,
     id_tema TEXT NOT NULL,
-    penjelasan_lengkap TEXT null,
+    penjelasan_lengkap TEXT NOT NULL, -- [DIUBAH] null -> NOT NULL agar sinkron dengan str di models.py
     ekspresi_soal TEXT NOT NULL,
     jenis TEXT NOT NULL CHECK (jenis IN ('event', 'skill')),
+    tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3), -- [DITAMBAHKAN]
 
     FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
         ON UPDATE CASCADE
@@ -99,8 +102,10 @@ CREATE TABLE IF NOT EXISTS SkillPlayer (
     name TEXT NOT NULL UNIQUE,
     damage INTEGER NOT NULL DEFAULT 0 CHECK (damage >= 0),
     price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
-    mp_cost INTEGER NULL CHECK (mp_cost IS NULL OR mp_cost >= 0),
     description TEXT NOT NULL,
+    level_min INTEGER NOT NULL DEFAULT 1 CHECK (level_min >= 1), -- [DITAMBAHKAN]
+    tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3), -- [DITAMBAHKAN]
+    mp_cost INTEGER NULL CHECK (mp_cost IS NULL OR mp_cost >= 0),
     id_prasyarat TEXT NULL,
 
     FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
@@ -123,7 +128,7 @@ CREATE TABLE IF NOT EXISTS SkillMonster (
 CREATE TABLE IF NOT EXISTS ItemLoot (
     id_loot TEXT NOT NULL,
     id_item TEXT NOT NULL,
-    chance REAL NOT NULL DEFAULT 1.0 CHECK (chance > 0.0 AND chance <= 1.0),
+    bobot REAL NOT NULL DEFAULT 1.0 CHECK (bobot > 0.0), -- [DIUBAH] menggantikan 'chance'
 
     PRIMARY KEY (id_loot, id_item),
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
@@ -158,7 +163,7 @@ CREATE TABLE IF NOT EXISTS TahapanSoal (
     opsi_b TEXT NOT NULL,
     opsi_c TEXT NOT NULL,
     opsi_d TEXT NOT NULL,
-    kunci_jawaban TEXT NOT NULL CHECK (kunci_jawaban IN ('A', 'B', 'C', 'D')),
+    kunci_jawaban TEXT NOT NULL, -- [DIUBAH] hapus CHECK IN ('A','B','C','D') agar cocok dengan str di models.py
 
     PRIMARY KEY (id_soal, no_tahap),
     FOREIGN KEY (id_soal) REFERENCES Soal(id_soal)
@@ -244,7 +249,8 @@ CREATE TABLE IF NOT EXISTS Event (
     )
 );
 
--- TINGKAT 3
+-- ============ Tingkat 3 ===========
+
 CREATE TABLE IF NOT EXISTS MonsterEvent (
     id_event TEXT NOT NULL,
     id_monster TEXT NOT NULL,
@@ -293,6 +299,7 @@ CREATE TABLE IF NOT EXISTS Ruangan (
     no_ruangan INTEGER NOT NULL CHECK (no_ruangan >= 1),
     name TEXT NOT NULL,
     id_event TEXT NOT NULL,
+    lapisan INTEGER NOT NULL DEFAULT 1 CHECK (lapisan >= 1), -- [DITAMBAHKAN]
 
     PRIMARY KEY (id_misi, no_ruangan),
     FOREIGN KEY (id_misi) REFERENCES Misi(id_misi)
@@ -322,7 +329,8 @@ CREATE TABLE IF NOT EXISTS Battle (
         ON DELETE RESTRICT
 );
 
--- ======================  TINGKAT 4 = =======================
+-- ====================== Tingkat 4 ========================
+
 CREATE TABLE IF NOT EXISTS KoneksiRuangan (
     id_misi TEXT NOT NULL,
     no_ruangan_asal INTEGER NOT NULL,

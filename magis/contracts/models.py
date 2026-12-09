@@ -11,7 +11,7 @@ JenisSoal = Literal['event', 'skill']
 StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
 EffectTypeItem = Literal['hp','mp','atk']
 TargetItem = Literal['self','enemy']
-
+JenisMonster = Literal['minion', 'standar', 'striker', 'tank', 'elite']
 
 # ------------- Soal ----------------
 @dataclass(frozen=True)
@@ -26,6 +26,7 @@ class Soal:
     penjelasan_lengkap: str
     ekspresi_soal: str
     jenis: JenisSoal
+    tingkat_kesulitan: int = 1
 
 @dataclass(frozen=True)
 class TahapanSoal:
@@ -72,12 +73,13 @@ class Loot:
     gold_min : int
     gold_max : int
     exp : int
+    chance_drop: float | None = None
 
 @dataclass(frozen=True)
 class ItemLoot:
     id_loot: str
     id_item: str
-    chance: float
+    bobot: float
 
 @dataclass
 class PlayerItem:
@@ -102,6 +104,7 @@ class Player:
 class Monster:
     id_monster : str
     name : str
+    jenis: JenisMonster = 'standar'
     hp : int = 100
     mp : int | None = None
     atk : int = 10
@@ -125,6 +128,8 @@ class SkillPlayer:
     damage: int
     price: int
     description: str 
+    level_min: int = 1
+    tingkat_kesulitan: int = 1  # rentang 1 - 3
     mp_cost: int | None = None
     id_prasyarat: str | None = None
 
@@ -194,6 +199,7 @@ class Ruangan:
     no_ruangan: int
     name: str
     id_event: str 
+    lapisan: int
 
 @dataclass(frozen=True)
 class KoneksiRuangan:
