@@ -287,3 +287,19 @@ CREATE TABLE IF NOT EXISTS AturanEvent (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
+
+CREATE TABLE IF NOT EXISTS Ruangan (
+    id_misi TEXT NOT NULL,
+    no_ruangan INTEGER NOT NULL CHECK (no_ruangan >= 1),
+    name TEXT NOT NULL,
+    id_event TEXT NOT NULL,
+
+    PRIMARY KEY (id_misi, no_ruangan),
+    FOREIGN KEY (id_misi) REFERENCES Misi(id_misi)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
