@@ -258,3 +258,18 @@ CREATE TABLE IF NOT EXISTS MonsterEvent (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
+
+CREATE TABLE IF NOT EXISTS BossEvent (
+    id_event TEXT NOT NULL,
+    id_boss TEXT NOT NULL,
+    "order" INTEGER NOT NULL CHECK ("order" >= 1),
+
+    PRIMARY KEY (id_event, id_boss),
+    UNIQUE (id_event, "order"),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
