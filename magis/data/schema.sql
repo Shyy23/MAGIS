@@ -303,3 +303,21 @@ CREATE TABLE IF NOT EXISTS Ruangan (
         ON DELETE RESTRICT
 );
 
+CREATE TABLE IF NOT EXISTS Battle (
+    id_battle TEXT PRIMARY KEY,
+    id_player TEXT NOT NULL,
+    id_event TEXT NOT NULL,
+    id_boss TEXT NULL,
+    turn INTEGER NOT NULL DEFAULT 0 CHECK (turn >= 0),
+    status INTEGER NULL CHECK (status IS NULL OR status IN (0, 1)), -- NULL = ongoing, 1 = menang, 0 = kalah
+
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
