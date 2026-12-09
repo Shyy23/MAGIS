@@ -243,3 +243,129 @@ CREATE TABLE IF NOT EXISTS Event (
         (type IN ('battle', 'flag') AND id_soal IS NULL)
     )
 );
+
+-- TINGKAT 3
+CREATE TABLE IF NOT EXISTS MonsterEvent (
+    id_event TEXT NOT NULL,
+    id_monster TEXT NOT NULL,
+    amount INTEGER NOT NULL DEFAULT 1 CHECK (amount >= 1),
+
+    PRIMARY KEY (id_event, id_monster),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_monster) REFERENCES Monster(id_monster)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS BossEvent (
+    id_event TEXT NOT NULL,
+    id_boss TEXT NOT NULL,
+    "order" INTEGER NOT NULL CHECK ("order" >= 1),
+
+    PRIMARY KEY (id_event, id_boss),
+    UNIQUE (id_event, "order"),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS AturanEvent (
+    id_event TEXT NOT NULL,
+    id_aturan TEXT NOT NULL,
+    condition INTEGER NOT NULL CHECK (condition IN (0, 1)), -- 0 = False, 1 = True
+
+    PRIMARY KEY (id_event, id_aturan),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_aturan) REFERENCES Aturan(id_aturan)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS Ruangan (
+    id_misi TEXT NOT NULL,
+    no_ruangan INTEGER NOT NULL CHECK (no_ruangan >= 1),
+    name TEXT NOT NULL,
+    id_event TEXT NOT NULL,
+
+    PRIMARY KEY (id_misi, no_ruangan),
+    FOREIGN KEY (id_misi) REFERENCES Misi(id_misi)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS Battle (
+    id_battle TEXT PRIMARY KEY,
+    id_player TEXT NOT NULL,
+    id_event TEXT NOT NULL,
+    id_boss TEXT NULL,
+    turn INTEGER NOT NULL DEFAULT 0 CHECK (turn >= 0),
+    status INTEGER NULL CHECK (status IS NULL OR status IN (0, 1)), -- NULL = ongoing, 1 = menang, 0 = kalah
+
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+-- ======================  TINGKAT 4 = =======================
+CREATE TABLE IF NOT EXISTS KoneksiRuangan (
+    id_misi TEXT NOT NULL,
+    no_ruangan_asal INTEGER NOT NULL,
+    no_ruangan_tujuan INTEGER NOT NULL,
+    direction TEXT NOT NULL,
+
+    PRIMARY KEY (id_misi, no_ruangan_asal, direction),
+    FOREIGN KEY (id_misi, no_ruangan_asal) REFERENCES Ruangan(id_misi, no_ruangan)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_misi, no_ruangan_tujuan) REFERENCES Ruangan(id_misi, no_ruangan)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CHECK (no_ruangan_asal != no_ruangan_tujuan)
+);
+
+CREATE TABLE IF NOT EXISTS PlayerRuangan (
+    id_player TEXT NOT NULL,
+    id_misi TEXT NOT NULL,
+    no_ruangan INTEGER NOT NULL,
+    status INTEGER NOT NULL DEFAULT 0 CHECK (status IN (0, 1)), -- 0 = gagal/belum selesai, 1 = berhasil
+    waktu_mulai TEXT NOT NULL DEFAULT (datetime('now')),
+    waktu_selesai TEXT NULL,
+
+    PRIMARY KEY (id_player, id_misi, no_ruangan),
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_misi, no_ruangan) REFERENCES Ruangan(id_misi, no_ruangan)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS MonsterBattle (
+    id_battle TEXT NOT NULL,
+    id_monster TEXT NOT NULL,
+    "order" INTEGER NOT NULL CHECK ("order" >= 1),
+
+    PRIMARY KEY (id_battle, "order"),
+    FOREIGN KEY (id_battle) REFERENCES Battle(id_battle)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_monster) REFERENCES Monster(id_monster)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
