@@ -338,3 +338,20 @@ CREATE TABLE IF NOT EXISTS KoneksiRuangan (
         ON DELETE CASCADE,
     CHECK (no_ruangan_asal != no_ruangan_tujuan)
 );
+
+CREATE TABLE IF NOT EXISTS PlayerRuangan (
+    id_player TEXT NOT NULL,
+    id_misi TEXT NOT NULL,
+    no_ruangan INTEGER NOT NULL,
+    status INTEGER NOT NULL DEFAULT 0 CHECK (status IN (0, 1)), -- 0 = gagal/belum selesai, 1 = berhasil
+    waktu_mulai TEXT NOT NULL DEFAULT (datetime('now')),
+    waktu_selesai TEXT NULL,
+
+    PRIMARY KEY (id_player, id_misi, no_ruangan),
+    FOREIGN KEY (id_player) REFERENCES Player(id_player)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_misi, no_ruangan) REFERENCES Ruangan(id_misi, no_ruangan)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
