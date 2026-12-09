@@ -355,3 +355,17 @@ CREATE TABLE IF NOT EXISTS PlayerRuangan (
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS MonsterBattle (
+    id_battle TEXT NOT NULL,
+    id_monster TEXT NOT NULL,
+    "order" INTEGER NOT NULL CHECK ("order" >= 1),
+
+    PRIMARY KEY (id_battle, "order"),
+    FOREIGN KEY (id_battle) REFERENCES Battle(id_battle)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_monster) REFERENCES Monster(id_monster)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
