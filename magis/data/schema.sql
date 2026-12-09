@@ -243,3 +243,18 @@ CREATE TABLE IF NOT EXISTS Event (
         (type IN ('battle', 'flag') AND id_soal IS NULL)
     )
 );
+
+-- TINGKAT 3
+CREATE TABLE IF NOT EXISTS MonsterEvent (
+    id_event TEXT NOT NULL,
+    id_monster TEXT NOT NULL,
+    amount INTEGER NOT NULL DEFAULT 1 CHECK (amount >= 1),
+
+    PRIMARY KEY (id_event, id_monster),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_monster) REFERENCES Monster(id_monster)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
