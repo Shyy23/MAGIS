@@ -2,9 +2,9 @@
   {"id_loot": "L01", "gold_min": 10, "gold_max": 20, "exp": 25},
   {"id_loot": "L02", "gold_min": 30, "gold_max": 50, "exp": 60},
   {"id_loot": "L03", "gold_min": 50, "gold_max": 80, "exp": 100},
-  {"id_loot": "L04", "gold_min": 4, "gold_max": 6, "exp": 10},
-  {"id_loot": "L05", "gold_min": 8, "gold_max": 12, "exp": 20},
-  {"id_loot": "L06", "gold_min": 20, "gold_max": 30, "exp": 50},
-  {"id_loot": "L07", "gold_min": 16, "gold_max": 24, "exp": 40},
+  {"id_loot": "L04", "gold_min": 4, "gold_max": 6, "exp": 10, "chance_drop": 0.1},
+  {"id_loot": "L05", "gold_min": 8, "gold_max": 12, "exp": 20, "chance_drop": 1.0},
+  {"id_loot": "L06", "gold_min": 20, "gold_max": 30, "exp": 50, "chance_drop": 1.0},
+  {"id_loot": "L07", "gold_min": 16, "gold_max": 24, "exp": 40, "chance_drop": 0.0},
   {"id_loot": "L08", "gold_min": 77, "gold_max": 115, "exp": 192}
 ]

@@ -3,5 +3,17 @@
   {"id_loot": "L02", "id_item": "I02", "bobot": 40},
   {"id_loot": "L02", "id_item": "I03", "bobot": 30},
   {"id_loot": "L03", "id_item": "I04", "bobot": 25},
-  {"id_loot": "L03", "id_item": "I05", "bobot": 25}
+  {"id_loot": "L03", "id_item": "I05", "bobot": 25},
+  {"id_loot": "L04", "id_item": "I01", "bobot": 40},
+  {"id_loot": "L04", "id_item": "I03", "bobot": 25},
+  {"id_loot": "L04", "id_item": "I05", "bobot": 20},
+  {"id_loot": "L04", "id_item": "I04", "bobot": 15},
+  {"id_loot": "L05", "id_item": "I01", "bobot": 50},
+  {"id_loot": "L05", "id_item": "I03", "bobot": 30},
+  {"id_loot": "L05", "id_item": "I05", "bobot": 10},
+  {"id_loot": "L05", "id_item": "I04", "bobot": 10},
+  {"id_loot": "L06", "id_item": "I01", "bobot": 40},
+  {"id_loot": "L06", "id_item": "I03", "bobot": 25},
+  {"id_loot": "L06", "id_item": "I05", "bobot": 20},
+  {"id_loot": "L06", "id_item": "I04", "bobot": 15}
 ]
