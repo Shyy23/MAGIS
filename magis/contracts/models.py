@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 TipeMisi = Literal['eksplorasi', 'boss']
-TipeEvent = Literal["eksplorasi", "chest", "battle", "boss", "flag"]
+TipeEvent = Literal["chalenge", "chest", "battle", "boss", "flag", "rest"]
 StatusMisi = Literal['ongoing', 'selesai', 'gagal']
 StatusRuangan = Literal['gagal', 'berhasil']
 JenisSoal = Literal['event', 'skill']
@@ -47,6 +47,8 @@ class Misi:
     description: str
     type: TipeMisi
     id_tema: str
+    min_level: int = 1
+    max_level: int | None = None
     id_loot: str | None = None
     id_prasyarat: str | None = None # None = misi pertama
 
@@ -166,8 +168,12 @@ class Event:
     epilog: str
     type: TipeEvent
     id_loot: str | None = None
-    id_soal: str | None = None
 
+@dataclass(frozen=True)
+class SoalEvent:
+    id_event: str
+    id_soal: str
+    order: int
 
 @dataclass(frozen=True)
 class Aturan:
@@ -180,12 +186,12 @@ class MonsterEvent:
     id_event: str
     id_monster: str
     amount: int
+    spawn_order: int
 
 @dataclass(frozen=True)
 class BossEvent:
     id_event: str
     id_boss: str
-    order: int
 
 @dataclass(frozen=True)
 class AturanEvent:
@@ -222,13 +228,12 @@ class Battle:
     id_battle: str
     id_player: str
     id_event: str
-    id_boss: str | None = None
     turn: int = 0
     status: bool | None = None
 
 @dataclass
-class MonsterBattle:
+class BossAction:
     id_battle: str
-    id_monster: str
+    id_boss: str
     order: int
 
