@@ -1,34 +1,6 @@
 [
-    { 
-        "id_monster": "MN01", 
-        "name": "Slime Variabel", 
-        "hp": 30, 
-        "mp": null, 
-        "atk": 5, 
-        "level": 1 
-    },
-    { 
-        "id_monster": "MN02", 
-        "name": "Serigala Koefisien", 
-        "hp": 45, 
-        "mp": null, 
-        "atk": 8, 
-        "level": 2 
-    },
-    { 
-        "id_monster": "MN03", 
-        "name": "Goblin Konstanta", 
-        "hp": 60, 
-        "mp": null, 
-        "atk": 10, 
-        "level": 3 
-    },
-    { 
-        "id_monster": "MN04", 
-        "name": "Penyihir Eliminasi", 
-        "hp": 70, 
-        "mp": 40, 
-        "atk": 12, 
-        "level": 4 
-    }
+  {"id_monster": "MN01", "name": "Slime Variabel", "jenis": "minion", "hp": 30, "mp": null, "atk": 5, "level": 1},
+  {"id_monster": "MN02", "name": "Serigala Koefisien", "jenis": "standar", "hp": 45, "mp": null, "atk": 8, "level": 2},
+  {"id_monster": "MN03", "name": "Goblin Konstanta", "jenis": "tank", "hp": 60, "mp": null, "atk": 10, "level": 3},
+  {"id_monster": "MN04", "name": "Penyihir Eliminasi", "jenis": "striker", "hp": 70, "mp": 40, "atk": 12, "level": 4}
 ]
