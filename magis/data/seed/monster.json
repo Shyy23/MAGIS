@@ -1,6 +1,17 @@
 [
-  {"id_monster": "MN01", "name": "Slime Variabel", "jenis": "minion", "hp": 30, "mp": null, "atk": 5, "level": 1},
-  {"id_monster": "MN02", "name": "Serigala Koefisien", "jenis": "standar", "hp": 45, "mp": null, "atk": 8, "level": 2},
-  {"id_monster": "MN03", "name": "Goblin Konstanta", "jenis": "tank", "hp": 60, "mp": null, "atk": 10, "level": 3},
-  {"id_monster": "MN04", "name": "Penyihir Eliminasi", "jenis": "striker", "hp": 70, "mp": 40, "atk": 12, "level": 4}
+  {"id_monster": "MN01", "name": "Slime Variabel", "jenis": "minion", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN02", "name": "Kelelawar Konstanta", "jenis": "minion", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN03", "name": "Jamur Koefisien", "jenis": "minion", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN04", "name": "Serigala Koefisien", "jenis": "standar", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN05", "name": "Beruang Persamaan", "jenis": "standar", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN06", "name": "Rubah Substitusi", "jenis": "standar", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN07", "name": "Penyihir Eliminasi", "jenis": "striker", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN08", "name": "Pemanah Variabel", "jenis": "striker", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN09", "name": "Ninja Selisih", "jenis": "striker", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN10", "name": "Goblin Konstanta", "jenis": "tank", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN11", "name": "Golem Persamaan", "jenis": "tank", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN12", "name": "Kura-kura Penyeimbang", "jenis": "tank", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN13", "name": "Ksatria Persamaan", "jenis": "elite", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN14", "name": "Raja Slime Variabel", "jenis": "elite", "hp": 100, "mp": null, "atk": 10, "level": 1},
+  {"id_monster": "MN15", "name": "Naga Dua Variabel", "jenis": "elite", "hp": 100, "mp": null, "atk": 10, "level": 1}
 ]

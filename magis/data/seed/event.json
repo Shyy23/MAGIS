@@ -1,8 +1,10 @@
 [
-  {"id_event": "E01", "name": "Gerbang Hutan", "prolog": "Gerbang tua menghalangi jalanmu.", "epilog": "Gerbang terbuka perlahan.", "type": "eksplorasi", "id_loot": null, "id_soal": "S01"},
-  {"id_event": "E02", "name": "Peti Berlumut", "prolog": "Kamu menemukan peti tersembunyi.", "epilog": "Isi peti jadi milikmu.", "type": "chest", "id_loot": "L01", "id_soal": "S02"},
-  {"id_event": "E03", "name": "Serangan Mendadak", "prolog": "Monster melompat dari semak.", "epilog": "Jalur kembali aman.", "type": "battle", "id_loot": "L01", "id_soal": null},
-  {"id_event": "E04", "name": "Penjaga Hutan", "prolog": "Penjaga hutan menantangmu.", "epilog": "Penjaga hutan tumbang.", "type": "boss", "id_loot": "L02", "id_soal": "S03"},
-  {"id_event": "E05", "name": "Raja Lembah", "prolog": "Raja lembah menutup jalan keluar.", "epilog": "Lembah kembali tenang.", "type": "boss", "id_loot": "L03", "id_soal": "S04"},
-  {"id_event": "E06", "name": "Bendera Akhir", "prolog": "Bendera berkibar di ujung lembah.", "epilog": "Misi selesai.", "type": "flag", "id_loot": null, "id_soal": null}
+  {"id_event": "E01", "name": "Gerbang Hutan", "prolog": "Gerbang tua menghalangi jalanmu. Di gerbang terukir teka-teki: dua bilangan x dan y berjumlah 10, dan selisihnya 2. Temukan keduanya untuk membuka gerbang.", "epilog": "Gerbang terbuka perlahan.", "type": "eksplorasi", "id_loot": "L04", "id_soal": "S01"},
+  {"id_event": "E02", "name": "Peti Berlumut", "prolog": "Kamu menemukan peti berlumut yang terkunci. Gembok peti bertuliskan: 2x + y = 11 dan x + y = 7. Pecahkan untuk membukanya.", "epilog": "Isi peti jadi milikmu.", "type": "chest", "id_loot": "L05", "id_soal": "S02"},
+  {"id_event": "E03", "name": "Serangan Mendadak", "prolog": "Monster melompat dari semak.", "epilog": "Jalur kembali aman.", "type": "battle", "id_loot": "L09", "id_soal": null},
+  {"id_event": "E04", "name": "Penjaga Hutan", "prolog": "Penjaga hutan menantangmu: y adalah dua kali x, dan jumlah x dan y adalah 15. Jawab dengan benar untuk mengalahkannya.", "epilog": "Penjaga hutan tumbang.", "type": "boss", "id_loot": "L08", "id_soal": "S03"},
+  {"id_event": "E05", "name": "Raja Lembah", "prolog": "Raja lembah menutup jalan keluar. Ia berkata: 3x + 2y = 16 dan x - y = 2. Pecahkan sebelum ia menyerang!", "epilog": "Lembah kembali tenang.", "type": "boss", "id_loot": "L08", "id_soal": "S04"},
+  {"id_event": "E06", "name": "Bendera Akhir", "prolog": "Bendera berkibar di ujung lembah.", "epilog": "Misi selesai.", "type": "flag", "id_loot": null, "id_soal": null},
+  {"id_event": "E07", "name": "Penjaga Elit", "prolog": "Seorang ksatria berbaju besi menjaga jalan terakhir. Kalahkan dia untuk melanjutkan.", "epilog": "Ksatria itu tumbang dan jalan terbuka.", "type": "battle", "id_loot": "L06", "id_soal": null},
+  {"id_event": "E08", "name": "Patroli Hutan", "prolog": "Serigala dan slime berpatroli di jalur setapak.", "epilog": "Patroli itu berhasil dikalahkan.", "type": "battle", "id_loot": "L10", "id_soal": null}
 ]
