@@ -1,0 +1,10 @@
+[
+  {"id_misi": "M01", "no_ruangan": 1, "name": "Gerbang Hutan", "id_event": "E01", "lapisan": 1},
+  {"id_misi": "M01", "no_ruangan": 2, "name": "Jalur Kiri", "id_event": "E03", "lapisan": 2},
+  {"id_misi": "M01", "no_ruangan": 3, "name": "Jalur Kanan", "id_event": "E08", "lapisan": 2},
+  {"id_misi": "M01", "no_ruangan": 4, "name": "Peti Berlumut", "id_event": "E02", "lapisan": 3},
+  {"id_misi": "M01", "no_ruangan": 5, "name": "Penjaga Elit", "id_event": "E07", "lapisan": 4},
+  {"id_misi": "M01", "no_ruangan": 6, "name": "Bendera Akhir", "id_event": "E06", "lapisan": 5},
+  {"id_misi": "M02", "no_ruangan": 1, "name": "Sarang Monster", "id_event": "E04", "lapisan": 1},
+  {"id_misi": "M03", "no_ruangan": 1, "name": "Singgasana Raja Lembah", "id_event": "E05", "lapisan": 1}
+]

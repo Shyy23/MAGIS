@@ -3,5 +3,15 @@
   {"id_monster": "MN02", "id_skill": "SM01"},
   {"id_monster": "MN03", "id_skill": "SM01"},
   {"id_monster": "MN04", "id_skill": "SM01"},
-  {"id_monster": "MN04", "id_skill": "SM02"}
+  {"id_monster": "MN05", "id_skill": "SM01"},
+  {"id_monster": "MN06", "id_skill": "SM01"},
+  {"id_monster": "MN07", "id_skill": "SM01"},
+  {"id_monster": "MN08", "id_skill": "SM01"},
+  {"id_monster": "MN09", "id_skill": "SM01"},
+  {"id_monster": "MN10", "id_skill": "SM01"},
+  {"id_monster": "MN11", "id_skill": "SM01"},
+  {"id_monster": "MN12", "id_skill": "SM01"},
+  {"id_monster": "MN13", "id_skill": "SM01"},
+  {"id_monster": "MN14", "id_skill": "SM01"},
+  {"id_monster": "MN15", "id_skill": "SM01"}
 ]

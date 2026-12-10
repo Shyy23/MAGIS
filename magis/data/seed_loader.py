@@ -20,6 +20,11 @@ URUTAN_TABEL = (
     ("monster_skill", "MonsterSkill"),
     ("boss_skill", "BossSkill"),
     ("event", "Event"),
+    ("monster_event", "MonsterEvent"),
+    ("boss_event", "BossEvent"),
+    ("aturan_event", "AturanEvent"),
+    ("ruangan", "Ruangan"),
+    ("koneksi_ruangan", "KoneksiRuangan"),
 )
 
 
@@ -31,12 +36,19 @@ def _baca(folder: Path, nama_berkas: str) -> list[dict]:
 
 def _sisip(db: sqlite3.Connection, tabel: str, baris: list[dict]) -> None:
     for data in baris:
-        kolom = ", ".join(data)
+        kolom = ", ".join(f'"{k}"' for k in data)
         tanda = ", ".join(f":{k}" for k in data)
-        db.execute(f"INSERT INTO {tabel} ({kolom}) VALUES ({tanda})", data)
+        db.execute(f'INSERT INTO "{tabel}" ({kolom}) VALUES ({tanda})', data)
 
 
 def _muat_seed(db: sqlite3.Connection, folder: Path = SEED_DEFAULT) -> None:
     with db:
         for nama_berkas, tabel in URUTAN_TABEL:
             _sisip(db, tabel, _baca(folder, nama_berkas))
+
+
+if __name__ == "__main__":
+    koneksi = sqlite3.connect(":memory:")
+    koneksi.executescript((Path(__file__).parent / "schema.sql").read_text(encoding="utf-8"))
+    _muat_seed(koneksi)
+    print("SEED OK")

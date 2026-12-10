@@ -1,41 +1,8 @@
 [
-    {
-        "id_soal": "S01", 
-        "id_tema": "T02", 
-        "penjelasan_lengkap": "Jumlahkan kedua persamaan: 2x = 12, jadi x = 6. Lalu y = 4.", 
-        "ekspresi_soal": "x + y = 10 dan x - y = 2", 
-        "jenis": "event"
-    },
-    {
-        "id_soal": "S02", 
-        "id_tema": "T02", 
-        "penjelasan_lengkap": "Kurangkan persamaan kedua dari pertama: x = 4. Lalu y = 3.", 
-        "ekspresi_soal": "2x + y = 11 dan x + y = 7", 
-        "jenis": "event"},
-    {
-        "id_soal": "S03", 
-        "id_tema": "T02", 
-        "penjelasan_lengkap": "Substitusi y = 2x: 3x = 15, jadi x = 5 dan y = 10.", 
-        "ekspresi_soal": "y = 2x dan x + y = 15", 
-        "jenis": "event"},
-    {
-        "id_soal": "S04", 
-        "id_tema": "T02", 
-        "penjelasan_lengkap": "Dari x = y + 2: 5y + 6 = 16, jadi y = 2 dan x = 4.", 
-        "ekspresi_soal": "3x + 2y = 16 dan x - y = 2", 
-        "jenis": "event"
-    },
-    {
-        "id_soal": "S05", 
-        "id_tema": "T02", 
-        "penjelasan_lengkap": "Kurangkan: y = 3. Lalu x = 2.", 
-        "ekspresi_soal": "x + 2y = 8 dan x + y = 5", 
-        "jenis": "skill"
-    },
-    {
-        "id_soal": "S06", 
-        "id_tema": "T02", 
-        "penjelasan_lengkap": "Jumlahkan: 3x = 9, jadi x = 3 dan y = 2.", 
-        "ekspresi_soal": "2x - y = 4 dan x + y = 5", 
-        "jenis": "skill"}
+  {"id_soal": "S01", "id_tema": "T02", "penjelasan_lengkap": "Jumlahkan kedua persamaan: 2x = 12, jadi x = 6. Lalu y = 4.", "ekspresi_soal": "x + y = 10 dan x - y = 2", "jenis": "event", "tingkat_kesulitan": 1},
+  {"id_soal": "S02", "id_tema": "T02", "penjelasan_lengkap": "Kurangkan persamaan kedua dari pertama: x = 4. Lalu y = 3.", "ekspresi_soal": "2x + y = 11 dan x + y = 7", "jenis": "event", "tingkat_kesulitan": 1},
+  {"id_soal": "S03", "id_tema": "T02", "penjelasan_lengkap": "Substitusi y = 2x: 3x = 15, jadi x = 5 dan y = 10.", "ekspresi_soal": "y = 2x dan x + y = 15", "jenis": "event", "tingkat_kesulitan": 2},
+  {"id_soal": "S04", "id_tema": "T02", "penjelasan_lengkap": "Dari x = y + 2: 5y + 6 = 16, jadi y = 2 dan x = 4.", "ekspresi_soal": "3x + 2y = 16 dan x - y = 2", "jenis": "event", "tingkat_kesulitan": 3},
+  {"id_soal": "S05", "id_tema": "T02", "penjelasan_lengkap": "Kurangkan: y = 3. Lalu x = 2.", "ekspresi_soal": "x + 2y = 8 dan x + y = 5", "jenis": "skill", "tingkat_kesulitan": 2},
+  {"id_soal": "S06", "id_tema": "T02", "penjelasan_lengkap": "Jumlahkan: 3x = 9, jadi x = 3 dan y = 2.", "ekspresi_soal": "2x - y = 4 dan x + y = 5", "jenis": "skill", "tingkat_kesulitan": 2}
 ]

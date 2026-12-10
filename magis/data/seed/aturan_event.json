@@ -1,0 +1,10 @@
+[
+  {"id_event": "E01", "id_aturan": "A04", "condition": true},
+  {"id_event": "E02", "id_aturan": "A04", "condition": true},
+  {"id_event": "E03", "id_aturan": "A04", "condition": false},
+  {"id_event": "E04", "id_aturan": "A04", "condition": true},
+  {"id_event": "E05", "id_aturan": "A04", "condition": true},
+  {"id_event": "E06", "id_aturan": "A04", "condition": false},
+  {"id_event": "E07", "id_aturan": "A04", "condition": false},
+  {"id_event": "E08", "id_aturan": "A04", "condition": false}
+]

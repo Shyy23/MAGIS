@@ -1,7 +1,23 @@
 [
-  { "id_loot": "L01", "id_item": "I01", "chance": 0.5 },
-  { "id_loot": "L02", "id_item": "I02", "chance": 0.4 },
-  { "id_loot": "L02", "id_item": "I03", "chance": 0.3 },
-  { "id_loot": "L03", "id_item": "I04", "chance": 0.25 },
-  { "id_loot": "L03", "id_item": "I05", "chance": 0.25 }
+  {"id_loot": "L04", "id_item": "I01", "bobot": 40},
+  {"id_loot": "L04", "id_item": "I03", "bobot": 25},
+  {"id_loot": "L04", "id_item": "I05", "bobot": 20},
+  {"id_loot": "L04", "id_item": "I04", "bobot": 15},
+  {"id_loot": "L05", "id_item": "I01", "bobot": 50},
+  {"id_loot": "L05", "id_item": "I03", "bobot": 30},
+  {"id_loot": "L05", "id_item": "I05", "bobot": 10},
+  {"id_loot": "L05", "id_item": "I04", "bobot": 10},
+  {"id_loot": "L06", "id_item": "I01", "bobot": 40},
+  {"id_loot": "L06", "id_item": "I03", "bobot": 25},
+  {"id_loot": "L06", "id_item": "I05", "bobot": 20},
+  {"id_loot": "L06", "id_item": "I04", "bobot": 15},
+  {"id_loot": "L08", "id_item": "I01", "bobot": 100},
+  {"id_loot": "L09", "id_item": "I01", "bobot": 40},
+  {"id_loot": "L09", "id_item": "I03", "bobot": 25},
+  {"id_loot": "L09", "id_item": "I05", "bobot": 20},
+  {"id_loot": "L09", "id_item": "I04", "bobot": 15},
+  {"id_loot": "L10", "id_item": "I01", "bobot": 40},
+  {"id_loot": "L10", "id_item": "I03", "bobot": 25},
+  {"id_loot": "L10", "id_item": "I05", "bobot": 20},
+  {"id_loot": "L10", "id_item": "I04", "bobot": 15}
 ]
