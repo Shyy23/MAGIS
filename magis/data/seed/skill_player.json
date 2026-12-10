@@ -1,4 +1,4 @@
 [
-  {"id_skill": "SP01", "id_tema": "T02", "name": "Tebasan Substitusi", "damage": 25, "price": 50, "description": "Serangan dasar dengan teknik substitusi.", "mp_cost": 15, "id_prasyarat": null},
-  {"id_skill": "SP02", "id_tema": "T02", "name": "Ledakan Eliminasi", "damage": 45, "price": 120, "description": "Menghapus pertahanan lawan dengan teknik eliminasi.", "mp_cost": 30, "id_prasyarat": "SP01"}
+  {"id_skill": "SP01", "id_tema": "T02", "name": "Tebasan Substitusi", "damage": 25, "price": 50, "description": "Serangan dasar dengan teknik substitusi.", "level_min": 1, "tingkat_kesulitan": 1, "mp_cost": 15, "id_prasyarat": null},
+  {"id_skill": "SP02", "id_tema": "T02", "name": "Ledakan Eliminasi", "damage": 45, "price": 120, "description": "Menghapus pertahanan lawan dengan teknik eliminasi.", "level_min": 3, "tingkat_kesulitan": 2, "mp_cost": 30, "id_prasyarat": "SP01"}
 ]
