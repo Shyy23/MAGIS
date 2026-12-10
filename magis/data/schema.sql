@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS Loot (
     gold_min INTEGER NOT NULL DEFAULT 0 CHECK (gold_min >= 0),
     gold_max INTEGER NOT NULL DEFAULT 0 CHECK (gold_max >= gold_min),
     exp INTEGER NOT NULL DEFAULT 0 CHECK (exp >= 0),
-    chance_drop REAL NULL CHECK (chance_drop IS NULL OR (chance_drop >= 0.0 AND chance_drop <= 1.0)) -- [DITAMBAHKAN]
+    chance_drop REAL NULL CHECK (chance_drop IS NULL OR (chance_drop >= 0.0 AND chance_drop <= 1.0))
 );
 
 CREATE TABLE IF NOT EXISTS Player (
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS Item (
 CREATE TABLE IF NOT EXISTS Monster (
     id_monster TEXT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
-    jenis TEXT NOT NULL DEFAULT 'standar' CHECK (jenis IN ('minion', 'standar', 'striker', 'tank', 'elite')), -- [DITAMBAHKAN]
+    jenis TEXT NOT NULL DEFAULT 'standar' CHECK (jenis IN ('minion', 'standar', 'striker', 'tank', 'elite')),
     hp INTEGER NOT NULL DEFAULT 100 CHECK (hp >= 0),
     mp INTEGER NULL CHECK (mp IS NULL OR mp >= 0),
     atk INTEGER NOT NULL DEFAULT 10 CHECK (atk >= 0),
@@ -69,6 +69,8 @@ CREATE TABLE IF NOT EXISTS Misi (
     description TEXT NOT NULL,
     type TEXT NOT NULL CHECK (type IN ('eksplorasi', 'boss')),
     id_tema TEXT NOT NULL,
+    min_level INTEGER NOT NULL DEFAULT 1 CHECK (min_level >= 1),
+    max_level INTEGER NULL,
     id_loot TEXT NULL,
     id_prasyarat TEXT NULL,
 
@@ -86,10 +88,10 @@ CREATE TABLE IF NOT EXISTS Misi (
 CREATE TABLE IF NOT EXISTS Soal (
     id_soal TEXT PRIMARY KEY,
     id_tema TEXT NOT NULL,
-    penjelasan_lengkap TEXT NOT NULL, -- [DIUBAH] null -> NOT NULL agar sinkron dengan str di models.py
+    penjelasan_lengkap TEXT NOT NULL,
     ekspresi_soal TEXT NOT NULL,
     jenis TEXT NOT NULL CHECK (jenis IN ('event', 'skill')),
-    tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3), -- [DITAMBAHKAN]
+    tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3),
 
     FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
         ON UPDATE CASCADE
@@ -103,8 +105,8 @@ CREATE TABLE IF NOT EXISTS SkillPlayer (
     damage INTEGER NOT NULL DEFAULT 0 CHECK (damage >= 0),
     price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
     description TEXT NOT NULL,
-    level_min INTEGER NOT NULL DEFAULT 1 CHECK (level_min >= 1), -- [DITAMBAHKAN]
-    tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3), -- [DITAMBAHKAN]
+    level_min INTEGER NOT NULL DEFAULT 1 CHECK (level_min >= 1),
+    tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3), 
     mp_cost INTEGER NULL CHECK (mp_cost IS NULL OR mp_cost >= 0),
     id_prasyarat TEXT NULL,
 
@@ -128,7 +130,7 @@ CREATE TABLE IF NOT EXISTS SkillMonster (
 CREATE TABLE IF NOT EXISTS ItemLoot (
     id_loot TEXT NOT NULL,
     id_item TEXT NOT NULL,
-    bobot REAL NOT NULL DEFAULT 1.0 CHECK (bobot > 0.0), -- [DIUBAH] menggantikan 'chance'
+    bobot REAL NOT NULL DEFAULT 1.0 CHECK (bobot > 0.0),
 
     PRIMARY KEY (id_loot, id_item),
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
@@ -163,7 +165,7 @@ CREATE TABLE IF NOT EXISTS TahapanSoal (
     opsi_b TEXT NOT NULL,
     opsi_c TEXT NOT NULL,
     opsi_d TEXT NOT NULL,
-    kunci_jawaban TEXT NOT NULL, -- [DIUBAH] hapus CHECK IN ('A','B','C','D') agar cocok dengan str di models.py
+    kunci_jawaban TEXT NOT NULL, 
 
     PRIMARY KEY (id_soal, no_tahap),
     FOREIGN KEY (id_soal) REFERENCES Soal(id_soal)
@@ -231,32 +233,39 @@ CREATE TABLE IF NOT EXISTS Event (
     name TEXT NOT NULL,
     prolog TEXT NOT NULL,
     epilog TEXT NOT NULL,
-    type TEXT NOT NULL CHECK (type IN ('eksplorasi', 'chest', 'battle', 'boss', 'flag')),
+    type TEXT NOT NULL CHECK (type IN ('chalenge', 'chest', 'battle', 'boss', 'flag','rest')),
     id_loot TEXT NULL,
-    id_soal TEXT NULL,
 
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
         ON UPDATE CASCADE
-        ON DELETE SET NULL,
-    FOREIGN KEY (id_soal) REFERENCES Soal(id_soal)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-
-    CHECK (
-        (type IN ('eksplorasi', 'chest', 'boss') AND id_soal IS NOT NULL)
-        OR
-        (type IN ('battle', 'flag') AND id_soal IS NULL)
-    )
+        ON DELETE SET NULL
 );
 
 -- ============ Tingkat 3 ===========
+CREATE TABLE IF NOT EXISTS SoalEvent ( 
+    id_event TEXT NOT NULL,
+    id_soal TEXT NOT NULL,
+    "order" INTEGER NOT NULL CHECK ("order" >= 1),
+
+    PRIMARY KEY (id_event, id_soal),
+    UNIQUE (id_event, "order"),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_soal) REFERENCES Soal(id_soal)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
 
 CREATE TABLE IF NOT EXISTS MonsterEvent (
     id_event TEXT NOT NULL,
     id_monster TEXT NOT NULL,
     amount INTEGER NOT NULL DEFAULT 1 CHECK (amount >= 1),
+    spawn_order INTEGER NOT NULL CHECK (spawn_order >= 1),
 
     PRIMARY KEY (id_event, id_monster),
+    UNIQUE (id_event, spawn_order),
     FOREIGN KEY (id_event) REFERENCES Event(id_event)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
@@ -268,10 +277,8 @@ CREATE TABLE IF NOT EXISTS MonsterEvent (
 CREATE TABLE IF NOT EXISTS BossEvent (
     id_event TEXT NOT NULL,
     id_boss TEXT NOT NULL,
-    "order" INTEGER NOT NULL CHECK ("order" >= 1),
 
     PRIMARY KEY (id_event, id_boss),
-    UNIQUE (id_event, "order"),
     FOREIGN KEY (id_event) REFERENCES Event(id_event)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
@@ -299,7 +306,7 @@ CREATE TABLE IF NOT EXISTS Ruangan (
     no_ruangan INTEGER NOT NULL CHECK (no_ruangan >= 1),
     name TEXT NOT NULL,
     id_event TEXT NOT NULL,
-    lapisan INTEGER NOT NULL DEFAULT 1 CHECK (lapisan >= 1), -- [DITAMBAHKAN]
+    lapisan INTEGER NOT NULL DEFAULT 1 CHECK (lapisan >= 1), 
 
     PRIMARY KEY (id_misi, no_ruangan),
     FOREIGN KEY (id_misi) REFERENCES Misi(id_misi)
@@ -314,7 +321,6 @@ CREATE TABLE IF NOT EXISTS Battle (
     id_battle TEXT PRIMARY KEY,
     id_player TEXT NOT NULL,
     id_event TEXT NOT NULL,
-    id_boss TEXT NULL,
     turn INTEGER NOT NULL DEFAULT 0 CHECK (turn >= 0),
     status INTEGER NULL CHECK (status IS NULL OR status IN (0, 1)), -- NULL = ongoing, 1 = menang, 0 = kalah
 
@@ -322,9 +328,6 @@ CREATE TABLE IF NOT EXISTS Battle (
         ON UPDATE CASCADE
         ON DELETE CASCADE,
     FOREIGN KEY (id_event) REFERENCES Event(id_event)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
@@ -364,16 +367,16 @@ CREATE TABLE IF NOT EXISTS PlayerRuangan (
         ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS MonsterBattle (
+CREATE TABLE IF NOT EXISTS BossAction (
     id_battle TEXT NOT NULL,
-    id_monster TEXT NOT NULL,
+    id_boss TEXT NOT NULL,
     "order" INTEGER NOT NULL CHECK ("order" >= 1),
 
     PRIMARY KEY (id_battle, "order"),
     FOREIGN KEY (id_battle) REFERENCES Battle(id_battle)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
-    FOREIGN KEY (id_monster) REFERENCES Monster(id_monster)
+    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
