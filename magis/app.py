@@ -2,6 +2,7 @@ from magis.contracts.errors import DataTidakDitemukan
 from magis.data.fake.repositories import MisiRepositoryPalsu
 from magis.data.init_db import get_connection, init_db
 from magis.data.repositories.player import PlayerRepositorySqlite
+from magis.data.repositories.katalog import KatalogRepositorySqlite
 
 
 def _uji_misi_palsu() -> None:
@@ -72,7 +73,62 @@ def _uji_player_sqlite() -> None:
         conn.close()
 
 
+def _uji_katalog_sqlite() -> None:
+    print("\n===== TEST KATALOG REPOSITORY (SQLite :memory:) =====")
+    conn = get_connection(":memory:")
+    try:
+        init_db(conn)
+        with conn:
+            conn.execute(
+                "INSERT INTO Tema (id_tema, name) VALUES (?, ?)",
+                ("T01", "Aljabar"),
+            )
+            conn.execute(
+                """
+                INSERT INTO Item (id_item, name, effect_value, effect_type, target, description)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                ("I01", "Apel Hutan", 20, "hp", "self", "Memulihkan 20 HP."),
+            )
+            conn.execute(
+                """
+                INSERT INTO Monster (id_monster, name, jenis, hp, mp, atk, level)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                ("MON01", "Slime Variabel", "normal", 50, 10, 8, 1),
+            )
+            conn.execute(
+                """
+                INSERT INTO Boss (id_boss, name, hp, mp, atk, level)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                ("B01", "Raja Polinomial", 300, 100, 25, 5),
+            )
+
+        repo = KatalogRepositorySqlite(conn)
+
+        print("1. tema('T01'):", repo.tema("T01"))
+        print("2. item('I01'):", repo.item("I01"))
+        print("3. monster('MON01'):", repo.monster("MON01"))
+        print("4. boss('B01'):", repo.boss("B01"))
+
+        # Uji error saat ID tidak ditemukan
+        for nama_uji, aksi in [
+            ("tema", lambda: repo.tema("TIDAK_ADA")),
+            ("item", lambda: repo.item("TIDAK_ADA")),
+            ("monster", lambda: repo.monster("TIDAK_ADA")),
+            ("boss", lambda: repo.boss("TIDAK_ADA")),
+        ]:
+            try:
+                aksi()
+            except DataTidakDitemukan as err:
+                print(f"5. error {nama_uji} tidak ada (sesuai ekspektasi):", err)
+    finally:
+        conn.close()
+
+
 def jalankan() -> None:
     print("===== MAGIS =====")
     _uji_misi_palsu()
     _uji_player_sqlite()
+    _uji_katalog_sqlite()
