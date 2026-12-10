@@ -9,7 +9,7 @@ from pathlib import Path
 from magis.data.seed_loader import _muat_seed
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-DEFAULT_DB_PATH = BASE_DIR / "save" / "magis.db"
+DEFAULT_DB_PATH = Path(__file__).resolve().parents[1] / "save" / "magis.db"
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
 

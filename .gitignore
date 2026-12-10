@@ -8,5 +8,6 @@ venv/
 .env
 *.db
 save/
+magis/save/
 .idea/
 .vscode/
