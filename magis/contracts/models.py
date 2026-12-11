@@ -4,9 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 TipeMisi = Literal['eksplorasi', 'boss']
-TipeEvent = Literal["chalenge", "chest", "battle", "boss", "flag", "rest"]
-StatusMisi = Literal['ongoing', 'selesai', 'gagal']
-StatusRuangan = Literal['gagal', 'berhasil']
+TipeEvent = Literal["challenge", "chest", "monster", "boss", "action", "flag", "rest"]
 JenisSoal = Literal['event', 'skill']
 StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
 EffectTypeItem = Literal['hp','mp','atk']
@@ -56,9 +54,8 @@ class Misi:
 class PlayerMisi:
     id_player: str
     id_misi:str
-    condition: StatusMisi
-    waktu_mulai: str
-    waktu_selesai: str | None = None
+    status: int
+
 # ------------- Item dan Loot ----------------
 @dataclass(frozen=True)
 class Item:
@@ -220,8 +217,6 @@ class PlayerRuangan:
     id_misi : str
     no_ruangan: int
     status: bool
-    waktu_mulai: str
-    waktu_selesai : str | None = None
 
 @dataclass
 class Battle:
