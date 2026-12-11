@@ -176,9 +176,7 @@ CREATE TABLE IF NOT EXISTS TahapanSoal (
 CREATE TABLE IF NOT EXISTS PlayerMisi (
     id_player TEXT NOT NULL,
     id_misi TEXT NOT NULL,
-    condition TEXT NOT NULL DEFAULT 'ongoing' CHECK (condition IN ('ongoing', 'selesai', 'gagal')),
-    waktu_mulai TEXT NOT NULL DEFAULT (datetime('now')),
-    waktu_selesai TEXT NULL,
+    status INTEGER NOT NULL DEFAULT 0 CHECK (status IN (0, 1)), -- 0 = gagal/belum selesai, 1 = berhasil
 
     PRIMARY KEY (id_player, id_misi),
     FOREIGN KEY (id_player) REFERENCES Player(id_player)
@@ -233,7 +231,7 @@ CREATE TABLE IF NOT EXISTS Event (
     name TEXT NOT NULL,
     prolog TEXT NOT NULL,
     epilog TEXT NOT NULL,
-    type TEXT NOT NULL CHECK (type IN ('chalenge', 'chest', 'battle', 'boss', 'flag','rest')),
+    type TEXT NOT NULL CHECK (type IN ('challenge', 'chest', 'monster', 'boss', 'action', 'flag','rest')),
     id_loot TEXT NULL,
 
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
@@ -353,10 +351,8 @@ CREATE TABLE IF NOT EXISTS KoneksiRuangan (
 CREATE TABLE IF NOT EXISTS PlayerRuangan (
     id_player TEXT NOT NULL,
     id_misi TEXT NOT NULL,
-    no_ruangan INTEGER NOT NULL,
     status INTEGER NOT NULL DEFAULT 0 CHECK (status IN (0, 1)), -- 0 = gagal/belum selesai, 1 = berhasil
-    waktu_mulai TEXT NOT NULL DEFAULT (datetime('now')),
-    waktu_selesai TEXT NULL,
+    no_ruangan INTEGER NOT NULL,
 
     PRIMARY KEY (id_player, id_misi, no_ruangan),
     FOREIGN KEY (id_player) REFERENCES Player(id_player)
