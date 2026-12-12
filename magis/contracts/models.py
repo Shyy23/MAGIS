@@ -7,7 +7,7 @@ TipeMisi = Literal['eksplorasi', 'boss']
 TipeEvent = Literal["challenge", "chest", "monster", "boss", "action", "flag", "rest"]
 JenisSoal = Literal['event', 'skill']
 StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
-EffectTypeItem = Literal['hp','mp','atk']
+EffectType= Literal['hp','mp','atk']
 TargetItem = Literal['self','enemy']
 JenisMonster = Literal['minion', 'standar', 'striker', 'tank', 'elite']
 
@@ -44,7 +44,6 @@ class Misi:
     name: str
     description: str
     type: TipeMisi
-    id_tema: str
     min_level: int = 1
     max_level: int | None = None
     id_loot: str | None = None
@@ -62,7 +61,7 @@ class Item:
     id_item : str
     name : str
     effect_value : int
-    effect_type : EffectTypeItem
+    effect_type : EffectType
     target : TargetItem
     description : str
 
@@ -112,6 +111,7 @@ class Monster:
 @dataclass(frozen=True)
 class Boss:
     id_boss: str
+    id_event: str
     name : str
     hp : int = 100
     mp : int | None = None
@@ -177,6 +177,7 @@ class Aturan:
     id_aturan : str
     name : str
     value : int
+    effect_type : EffectType
 
 @dataclass(frozen=True)
 class MonsterEvent:
@@ -184,11 +185,6 @@ class MonsterEvent:
     id_monster: str
     amount: int
     spawn_order: int
-
-@dataclass(frozen=True)
-class BossEvent:
-    id_event: str
-    id_boss: str
 
 @dataclass(frozen=True)
 class AturanEvent:
@@ -228,7 +224,7 @@ class Battle:
 
 @dataclass
 class BossAction:
-    id_battle: str
+    id_event: str
     id_boss: str
     order: int
 
