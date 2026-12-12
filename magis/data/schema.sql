@@ -354,7 +354,7 @@ CREATE TABLE IF NOT EXISTS BossAction (
     id_boss TEXT NOT NULL,
     "order" INTEGER NOT NULL CHECK ("order" >= 1),
 
-    PRIMARY KEY (id_event, "order"),
+    PRIMARY KEY (id_boss, "order"),
     FOREIGN KEY (id_event) REFERENCES Event(id_event)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
