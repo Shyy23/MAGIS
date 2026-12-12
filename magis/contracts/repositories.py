@@ -4,6 +4,7 @@ from typing import Protocol
 
 from magis.contracts.models import (
     Aturan,
+    Battle,
     Boss,
     BossAction,
     Event,
@@ -16,7 +17,6 @@ from magis.contracts.models import (
     MonsterEvent,
     Player,
     Ruangan,
-    SkillBoss,
     SkillMonster,
     SkillPlayer,
     Soal,
@@ -35,14 +35,14 @@ from magis.contracts.models import (
 class PlayerRepository(Protocol):
     """Data player: karakter, inventori, dan skill yang dimiliki."""
 
-    def pemain_tersimpan(self) -> Player | None:
+    def ambil_tersimpan(self) -> Player | None:
         """None berarti belum ada karakter: tampilkan menu game baru."""
         ...
 
     def buat(self, name: str) -> Player:
         """Membuat player baru dengan name inputan.
-        Skill dasar langsung dicatat di PlayerSKill sebagai milik player, tanpa biaya,
-        sehingga id_skill_dimiliki sudah memuatnya sejak awal."""
+        Skill dasar langsung dicatat di PlayerSkill sebagai milik player, tanpa biaya,
+        sehingga daftar_id_skill sudah memuatnya sejak awal."""
         ...
 
     def ambil(self, id_player: str) -> Player:
@@ -50,12 +50,14 @@ class PlayerRepository(Protocol):
         ...
 
     def simpan(self, player: Player) -> None:
-        """Melempar DataTidakDitemukan jika id player tidak ada."""
+        """Melempar DataTidakDitemukan jika id player tidak ada.
+        Setelah buka_skill, ambil ulang player sebelum menyimpan agar gold lama
+        tidak menimpa gold yang sudah dipotong."""
         ...
 
     def hapus_progres(self) -> None:
         """Menghapus player beserta semua data turunannya (inventori, skill,
-        misi selesai, ruangan selesai). Tidak membuat apa-apa.
+        misi selesai, ruangan selesai, battle). Tidak membuat apa-apa.
         Tidak melempar galat bila belum ada player."""
         ...
 
@@ -68,30 +70,30 @@ class PlayerRepository(Protocol):
         Melempar ItemKurang jika player tidak punya item tersebut."""
         ...
 
-    def inventori(self, id_player: str) -> dict[str, int]:
+    def ambil_inventori(self, id_player: str) -> dict[str, int]:
         """Melempar DataTidakDitemukan jika id_player tidak ada.
         Hasilnya dictionary {id_item: jumlah}."""
         ...
 
-    def id_skill_dimiliki(self, id_player: str) -> set[str]:
+    def daftar_id_skill(self, id_player: str) -> set[str]:
         """Melempar DataTidakDitemukan jika id_player tidak ada.
         Hasilnya set id_skill yang dimiliki player."""
         ...
 
-def buka_skill(self, id_player: str, id_skill: str, harga: int) -> None:
-    """Atomik: mengurangi gold sebesar harga dan mencatat skill.
-    Hanya untuk skill yang dibeli (skill dasar sudah diberikan oleh buat).
-    Melempar DataTidakDitemukan jika id_player atau id_skill tidak ada.
-    Melempar GoldKurang jika gold kurang dari harga.
-    Melempar SkillSudahTerbuka jika skill sudah dimiliki.
-    Bila melempar galat, gold dan skill tidak berubah."""
-    ...
+    def buka_skill(self, id_player: str, id_skill: str, harga: int) -> None:
+        """Atomik: mengurangi gold sebesar harga dan mencatat skill.
+        Hanya untuk skill yang dibeli (skill dasar sudah diberikan oleh buat).
+        Melempar DataTidakDitemukan jika id_player atau id_skill tidak ada.
+        Melempar GoldKurang jika gold kurang dari harga.
+        Melempar SkillSudahTerbuka jika skill sudah dimiliki.
+        Bila melempar galat, gold dan skill tidak berubah."""
+        ...
 
 
 class MisiRepository(Protocol):
     """Data misi, navigasi ruangan, dan progres misi player."""
 
-    def daftar(self) -> list[Misi]:
+    def daftar_misi(self) -> list[Misi]:
         """Semua misi, urut menurut id_misi."""
         ...
 
@@ -99,21 +101,21 @@ class MisiRepository(Protocol):
         """Melempar DataTidakDitemukan jika id_misi tidak ada."""
         ...
 
-    def ruangan_awal(self, id_misi: str) -> Ruangan:
-        """Ruangan pertama misi.
+    def ambil_ruangan_awal(self, id_misi: str) -> Ruangan:
+        """Ruangan pertama misi, yaitu ruangan yang tidak menjadi tujuan koneksi mana pun.
         Melempar DataTidakDitemukan jika id_misi tidak ada."""
         ...
 
-    def ruangan(self, id_misi: str, no: int) -> Ruangan:
-        """Melempar DataTidakDitemukan jika id_misi atau ruangan no tidak ada."""
+    def ambil_ruangan(self, id_misi: str, no_ruangan: int) -> Ruangan:
+        """Melempar DataTidakDitemukan jika id_misi atau no_ruangan tidak ada."""
         ...
 
-    def koneksi_dari(self, id_misi: str, no: int) -> list[Koneksi]:
-        """Pilihan arah dari ruangan no, urut menurut tujuan.
-        Melempar DataTidakDitemukan jika id_misi atau ruangan no tidak ada."""
+    def daftar_koneksi(self, id_misi: str, no_ruangan: int) -> list[Koneksi]:
+        """Pilihan arah dari no_ruangan, urut menurut tujuan.
+        Melempar DataTidakDitemukan jika id_misi atau no_ruangan tidak ada."""
         ...
 
-    def misi_selesai(self, id_player: str) -> set[str]:
+    def daftar_misi_selesai(self, id_player: str) -> set[str]:
         """id_misi yang sudah berhasil diselesaikan player.
         Melempar DataTidakDitemukan jika id_player tidak ada."""
         ...
@@ -124,48 +126,49 @@ class MisiRepository(Protocol):
         Melempar DataTidakDitemukan jika id_player atau id_misi tidak ada."""
         ...
 
-    def ruangan_selesai(self, id_player: str, id_misi: str) -> set[int]:
+    def daftar_ruangan_selesai(self, id_player: str, id_misi: str) -> set[int]:
         """Nomor ruangan yang sudah selesai. Dipakai untuk aturan loot ulang:
         ada catatan berarti tidak ada loot.
         Melempar DataTidakDitemukan jika id_player atau id_misi tidak ada."""
         ...
 
-    def catat_ruangan_selesai(self, id_player: str, id_misi: str, no: int) -> None:
+    def catat_ruangan_selesai(self, id_player: str, id_misi: str, no_ruangan: int) -> None:
         """Mencatat ruangan selesai. Mencatat dua kali tidak mengubah apa-apa.
-        Melempar DataTidakDitemukan jika id_player, id_misi, atau ruangan no tidak ada."""
+        Melempar DataTidakDitemukan jika id_player, id_misi, atau no_ruangan tidak ada."""
         ...
 
 
 class EventRepository(Protocol):
     """Data event misi. Hanya dibaca."""
 
-    def event(self, id_event: str) -> Event:
+    def ambil_event(self, id_event: str) -> Event:
         """Melempar DataTidakDitemukan jika id_event tidak ada."""
         ...
 
-    def soal_event(self, id_event: str) -> list[SoalEvent]:
+    def daftar_soal_event(self, id_event: str) -> list[SoalEvent]:
         """Soal yang terpasang di event, urut menurut order.
         Melempar DataTidakDitemukan jika id_event tidak ada."""
         ...
 
-    def monster_event(self, id_event: str) -> list[MonsterEvent]:
+    def daftar_monster_event(self, id_event: str) -> list[MonsterEvent]:
         """Monster di event, urut menurut spawn_order.
         Melempar DataTidakDitemukan jika id_event tidak ada."""
         ...
 
-    def boss_event(self, id_event: str) -> Boss:
+    def ambil_boss_by_event(self, id_event: str) -> Boss:
         """Boss yang terpasang di event (lewat Boss.id_event).
         Melempar DataTidakDitemukan jika id_event tidak ada
         atau event tersebut tidak punya boss."""
         ...
 
-    def boss_action(self, id_event: str) -> list[BossAction]:
+    def daftar_aksi_boss(self, id_event: str) -> list[BossAction]:
         """Aksi boss di event, urut menurut order.
         Melempar DataTidakDitemukan jika id_event tidak ada."""
         ...
 
-    def aturan_event(self, id_event: str) -> list[Aturan]:
-        """Aturan yang berlaku di event, urutan pasti.
+    def daftar_aturan_event(self, id_event: str, condition: int) -> list[Aturan]:
+        """Aturan di event untuk condition tertentu, urutan pasti.
+        challenge/action: 0 = salah, 1 = benar. rest: 0 = HP, 1 = MP.
         Melempar DataTidakDitemukan jika id_event tidak ada."""
         ...
 
@@ -173,32 +176,32 @@ class EventRepository(Protocol):
 class KatalogRepository(Protocol):
     """Pencarian data master yang hanya dibaca."""
 
-    def tema(self, id_tema: str) -> Tema:
+    def ambil_tema(self, id_tema: str) -> Tema:
         """Melempar DataTidakDitemukan jika id tidak ada."""
         ...
 
-    def item(self, id_item: str) -> Item:
+    def ambil_item(self, id_item: str) -> Item:
         """Melempar DataTidakDitemukan jika id tidak ada."""
         ...
 
-    def monster(self, id_monster: str) -> Monster:
+    def ambil_monster(self, id_monster: str) -> Monster:
         """Melempar DataTidakDitemukan jika id tidak ada."""
         ...
 
-    def boss(self, id_boss: str) -> Boss:
+    def ambil_boss(self, id_boss: str) -> Boss:
         """Melempar DataTidakDitemukan jika id tidak ada."""
         ...
 
-    def loot(self, id_loot: str) -> Loot:
+    def ambil_loot(self, id_loot: str) -> Loot:
         """Melempar DataTidakDitemukan jika id_loot tidak ada."""
         ...
 
-    def item_loot(self, id_loot: str) -> list[ItemLoot]:
+    def daftar_item_loot(self, id_loot: str) -> list[ItemLoot]:
         """Isi loot, urutan pasti.
         Melempar DataTidakDitemukan jika id_loot tidak ada."""
         ...
 
-    def skill_player(self, id_skill: str) -> SkillPlayer:
+    def ambil_skill_player(self, id_skill: str) -> SkillPlayer:
         """Melempar DataTidakDitemukan jika id_skill tidak ada."""
         ...
 
@@ -206,34 +209,43 @@ class KatalogRepository(Protocol):
         """Semua skill player untuk toko skill, urut menurut id_skill."""
         ...
 
-    def skill_monster(self, id_monster: str) -> list[SkillMonster]:
+    def daftar_skill_monster(self, id_monster: str) -> list[SkillMonster]:
         """Skill milik monster, urutan pasti.
         Melempar DataTidakDitemukan jika id_monster tidak ada."""
         ...
 
-    def skill_boss(self, id_boss: str) -> list[SkillBoss]:
+    def daftar_skill_boss(self, id_boss: str) -> list[SkillMonster]:
         """Skill milik boss, urutan pasti.
         Melempar DataTidakDitemukan jika id_boss tidak ada."""
         ...
 
-    def soal(self, id_soal: str) -> Soal:
+    def ambil_soal(self, id_soal: str) -> Soal:
         """Melempar DataTidakDitemukan jika id_soal tidak ada."""
         ...
 
-    def tahapan_soal(self, id_soal: str) -> list[TahapanSoal]:
+    def daftar_tahapan_soal(self, id_soal: str) -> list[TahapanSoal]:
         """Tahapan soal, urut menurut urutan tahap.
         Melempar DataTidakDitemukan jika id_soal tidak ada."""
         ...
 
-    def daftar_soal(self, id_tema: str, tingkat_kesulitan: str, jenis: str) -> list[Soal]:
-        """Soal yang cocok dengan ketiga kriteria, urut menurut id_soal.
-        Daftar kosong bila tidak ada yang cocok. Pengacakan dilakukan
-        service dengan rng, bukan di repository, supaya tetap deterministik."""
+    def daftar_soal_battle(self, id_tema: str, tingkat_maks: int) -> list[Soal]:
+        """Soal berjenis battle pada tema tersebut dengan tingkat 1 sampai tingkat_maks,
+        urut menurut id_soal. Daftar kosong bila tidak ada yang cocok.
+        Pengacakan dilakukan service dengan rng, bukan di repository,
+        supaya tetap deterministik."""
         ...
 
-    def aturan(self, id_aturan: str) -> Aturan:
+    def ambil_aturan(self, id_aturan: str) -> Aturan:
         """Efek aturan event.
         Melempar DataTidakDitemukan jika id_aturan tidak ada."""
         ...
 
-## TODO: Battle
+
+class BattleRepository(Protocol):
+    """Riwayat battle player yang sudah berakhir."""
+
+    def catat(self, battle: Battle) -> None:
+        """Dipanggil sekali saat battle berakhir, dengan status victory, lose,
+        atau fleed. Status ongoing tidak pernah dicatat.
+        Melempar DataTidakDitemukan jika id_player atau id_event tidak ada."""
+        ...
