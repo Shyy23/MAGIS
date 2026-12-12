@@ -1,4 +1,5 @@
 [
   {"id_event": "E04", "id_boss": "B01", "order": 1},
-  {"id_event": "E05", "id_boss": "B02", "order": 1}
+  {"id_event": "E05", "id_boss": "B02", "order": 1},
+  {"id_event": "E15", "id_boss": "B03", "order": 1}
 ]

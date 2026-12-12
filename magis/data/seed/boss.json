@@ -1,18 +1,5 @@
 [
-    { 
-        "id_boss": "B01", 
-        "name": "Penjaga Hutan Persamaan", 
-        "hp": 150, 
-        "mp": 60, 
-        "atk": 15, 
-        "level": 5 
-    },
-    { 
-        "id_boss": "B02", 
-        "name": "Raja Lembah Dua Jalur", 
-        "hp": 220, 
-        "mp": 100, 
-        "atk": 20, 
-        "level": 8 
-    }
+  {"id_boss": "B01", "name": "Penjaga Hutan Persamaan", "hp": 150, "mp": 60, "atk": 15, "level": 5},
+  {"id_boss": "B02", "name": "Raja Lembah Dua Jalur", "hp": 220, "mp": 100, "atk": 20, "level": 8},
+  {"id_boss": "B03", "name": "Raja Naga Persamaan", "hp": 300, "mp": 150, "atk": 25, "level": 10}
 ]

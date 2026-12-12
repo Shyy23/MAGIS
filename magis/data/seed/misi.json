@@ -1,5 +1,7 @@
 [
-  {"id_misi": "M01", "name": "Hutan Persamaan (Pintu Masuk)", "description": "Jelajahi pintu masuk hutan dan pecahkan teka-teki persamaan untuk membuka jalur ke sarang monster.", "type": "eksplorasi", "id_tema": "T02", "id_loot": "L07", "id_prasyarat": null},
+  {"id_misi": "M01", "name": "Hutan Persamaan (Tutorial)", "description": "Misi pengenalan: pelajari cara menjawab soal, bertarung, dan membuka peti sambil menjelajahi pintu masuk hutan.", "type": "eksplorasi", "id_tema": "T02", "id_loot": "L07", "id_prasyarat": null},
   {"id_misi": "M02", "name": "Hutan Persamaan (Sarang Monster)", "description": "Kalahkan penjaga hutan dan pecahkan teka-teki persamaan untuk menemukan rahasia.", "type": "boss", "id_tema": "T02", "id_loot": "L07", "id_prasyarat": "M01"},
-  {"id_misi": "M03", "name": "Lembah Dua Jalur", "description": "Telusuri persimpangan lembah dan kalahkan raja lembah untuk membuka jalan keluar.", "type": "boss", "id_tema": "T02", "id_loot": "L07", "id_prasyarat": "M02"}
+  {"id_misi": "M03", "name": "Lembah Dua Jalur", "description": "Telusuri persimpangan lembah dan kalahkan raja lembah untuk membuka jalan keluar.", "type": "boss", "id_tema": "T02", "id_loot": "L07", "id_prasyarat": "M02"},
+  {"id_misi": "M04", "name": "Gua Persamaan", "description": "Telusuri gua yang gelap, jawab teka-teki di dindingnya, dan kalahkan penjaga di ujung gua.", "type": "eksplorasi", "id_tema": "T02", "id_loot": "L07", "id_prasyarat": "M03"},
+  {"id_misi": "M05", "name": "Sarang Naga Persamaan", "description": "Hadapi raja naga di puncak gua dan pecahkan teka-teki terakhirnya.", "type": "boss", "id_tema": "T02", "id_loot": "L07", "id_prasyarat": "M04"}
 ]

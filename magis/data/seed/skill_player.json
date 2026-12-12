@@ -1,4 +1,13 @@
 [
-  {"id_skill": "SP01", "id_tema": "T02", "name": "Tebasan Substitusi", "damage": 25, "price": 50, "description": "Serangan dasar dengan teknik substitusi.", "level_min": 1, "tingkat_kesulitan": 1, "mp_cost": 15, "id_prasyarat": null},
-  {"id_skill": "SP02", "id_tema": "T02", "name": "Ledakan Eliminasi", "damage": 45, "price": 120, "description": "Menghapus pertahanan lawan dengan teknik eliminasi.", "level_min": 3, "tingkat_kesulitan": 2, "mp_cost": 30, "id_prasyarat": "SP01"}
+  {"id_skill": "SP01", "id_tema": "T01", "name": "Pukulan Dasar", "damage": 12, "price": 0, "description": "Serangan dasar (basic attack) tanpa MP.", "level_min": 1, "tingkat_kesulitan": 1, "mp_cost": null, "id_prasyarat": null},
+  {"id_skill": "SP02", "id_tema": "T01", "name": "Tebasan Variabel", "damage": 22, "price": 40, "description": "Tebasan yang mencari nilai variabel.", "level_min": 2, "tingkat_kesulitan": 2, "mp_cost": 10, "id_prasyarat": "SP01"},
+  {"id_skill": "SP03", "id_tema": "T01", "name": "Badai Koefisien", "damage": 35, "price": 90, "description": "Badai serangan dari koefisien yang dihitung tepat.", "level_min": 4, "tingkat_kesulitan": 3, "mp_cost": 20, "id_prasyarat": "SP02"},
+  {"id_skill": "SP04", "id_tema": "T02", "name": "Tebasan Substitusi", "damage": 25, "price": 50, "description": "Serangan dengan teknik substitusi.", "level_min": 1, "tingkat_kesulitan": 1, "mp_cost": 15, "id_prasyarat": "SP01"},
+  {"id_skill": "SP05", "id_tema": "T02", "name": "Ledakan Eliminasi", "damage": 45, "price": 120, "description": "Menghapus pertahanan lawan dengan teknik eliminasi.", "level_min": 3, "tingkat_kesulitan": 2, "mp_cost": 25, "id_prasyarat": "SP04"},
+  {"id_skill": "SP06", "id_tema": "T02", "name": "Badai Persamaan", "damage": 60, "price": 200, "description": "Gabungan substitusi dan eliminasi dalam satu serangan.", "level_min": 5, "tingkat_kesulitan": 3, "mp_cost": 35, "id_prasyarat": "SP05"},
+  {"id_skill": "SP07", "id_tema": "T03", "name": "Panah Tiga Variabel", "damage": 28, "price": 70, "description": "Panah yang menembus tiga lapis pertahanan.", "level_min": 2, "tingkat_kesulitan": 1, "mp_cost": 12, "id_prasyarat": "SP01"},
+  {"id_skill": "SP08", "id_tema": "T03", "name": "Hujan Tiga Arah", "damage": 48, "price": 140, "description": "Hujan serangan dari tiga arah sekaligus.", "level_min": 4, "tingkat_kesulitan": 2, "mp_cost": 22, "id_prasyarat": "SP07"},
+  {"id_skill": "SP09", "id_tema": "T03", "name": "Gerbang Tiga Dimensi", "damage": 65, "price": 220, "description": "Membuka gerbang yang memanggil serangan dari tiga dimensi.", "level_min": 6, "tingkat_kesulitan": 3, "mp_cost": 32, "id_prasyarat": "SP08"},
+  {"id_skill": "SP10", "id_tema": "T04", "name": "Batas Bawah", "damage": 30, "price": 80, "description": "Menahan lawan di bawah batas tertentu.", "level_min": 3, "tingkat_kesulitan": 1, "mp_cost": 18, "id_prasyarat": "SP01"},
+  {"id_skill": "SP11", "id_tema": "T04", "name": "Batas Atas", "damage": 50, "price": 150, "description": "Membatasi gerak lawan dari atas.", "level_min": 5, "tingkat_kesulitan": 2, "mp_cost": 30, "id_prasyarat": "SP10"}
 ]
