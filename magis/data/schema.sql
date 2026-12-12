@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS Monster (
 CREATE TABLE IF NOT EXISTS Boss (
     id_boss TEXT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
+    id_event TEXT NOT NULL,
     hp INTEGER NOT NULL DEFAULT 100 CHECK (hp >= 0),
     mp INTEGER NULL CHECK (mp IS NULL OR mp >= 0),
     atk INTEGER NOT NULL DEFAULT 10 CHECK (atk >= 0),
@@ -59,6 +60,7 @@ CREATE TABLE IF NOT EXISTS Aturan (
     id_aturan TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
+    effect_type TEXT NOT NULL CHECK (effect_type IN ('hp', 'mp', 'atk'))
 );
 
 -- ============= Tingkat 1 ===========
@@ -68,15 +70,11 @@ CREATE TABLE IF NOT EXISTS Misi (
     name TEXT NOT NULL,
     description TEXT NOT NULL,
     type TEXT NOT NULL CHECK (type IN ('eksplorasi', 'boss')),
-    id_tema TEXT NOT NULL,
     min_level INTEGER NOT NULL DEFAULT 1 CHECK (min_level >= 1),
     max_level INTEGER NULL,
     id_loot TEXT NULL,
     id_prasyarat TEXT NULL,
 
-    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
     FOREIGN KEY (id_loot) REFERENCES Loot(id_loot)
         ON UPDATE CASCADE
         ON DELETE SET NULL,
@@ -272,18 +270,6 @@ CREATE TABLE IF NOT EXISTS MonsterEvent (
         ON DELETE RESTRICT
 );
 
-CREATE TABLE IF NOT EXISTS BossEvent (
-    id_event TEXT NOT NULL,
-    id_boss TEXT NOT NULL,
-
-    PRIMARY KEY (id_event, id_boss),
-    FOREIGN KEY (id_event) REFERENCES Event(id_event)
-        ON UPDATE CASCADE
-        ON DELETE CASCADE,
-    FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT
-);
 
 CREATE TABLE IF NOT EXISTS AturanEvent (
     id_event TEXT NOT NULL,
@@ -364,12 +350,12 @@ CREATE TABLE IF NOT EXISTS PlayerRuangan (
 );
 
 CREATE TABLE IF NOT EXISTS BossAction (
-    id_battle TEXT NOT NULL,
+    id_event TEXT NOT NULL,
     id_boss TEXT NOT NULL,
     "order" INTEGER NOT NULL CHECK ("order" >= 1),
 
-    PRIMARY KEY (id_battle, "order"),
-    FOREIGN KEY (id_battle) REFERENCES Battle(id_battle)
+    PRIMARY KEY (id_boss, "order"),
+    FOREIGN KEY (id_event) REFERENCES Event(id_event)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
     FOREIGN KEY (id_boss) REFERENCES Boss(id_boss)
