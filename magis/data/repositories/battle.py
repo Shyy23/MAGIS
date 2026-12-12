@@ -30,8 +30,8 @@ class BattleRepositorySqlite:
         with self._db:
             self._db.execute(
                 """
-                INSERT INTO Battle (id_battle, id_player, id_event, status, total_turn)
-                VALUES (:id_battle, :id_player, :id_event, :status, :total_turn)
+                INSERT INTO Battle (id_battle, id_player, id_event, status, turn)
+                VALUES (:id_battle, :id_player, :id_event, :status, :turn)
                 """,
                 asdict(battle),
             )
