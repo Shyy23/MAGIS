@@ -27,7 +27,7 @@ class EventRepositorySqlite:
         self._db = db
         self._db.execute("PRAGMA foreign_keys = ON")
 
-    def event(self, id_event: str) -> Event:
+    def ambil_event(self, id_event: str) -> Event:
         baris = self._db.execute(
             f"SELECT {_KOLOM_EVENT} FROM Event WHERE id_event = ?",
             (id_event,),
@@ -36,16 +36,16 @@ class EventRepositorySqlite:
             raise DataTidakDitemukan(f"event {id_event} tidak ada")
         return Event(*baris)
 
-    def soal_event(self, id_event: str) -> list[SoalEvent]:
-        self.event(id_event)
+    def daftar_soal_event(self, id_event: str) -> list[SoalEvent]:
+        self.ambil_event(id_event)
         baris = self._db.execute(
             f'SELECT {_KOLOM_SOAL_EVENT} FROM SoalEvent WHERE id_event = ? ORDER BY "order"',
             (id_event,),
         ).fetchall()
         return [SoalEvent(*b) for b in baris]
 
-    def monster_event(self, id_event: str) -> list[MonsterEvent]:
-        self.event(id_event)
+    def daftar_monster_event(self, id_event: str) -> list[MonsterEvent]:
+        self.ambil_event(id_event) #melempar error kalo event tidak ada
         baris = self._db.execute(
             f"""
             SELECT {_KOLOM_MONSTER_EVENT}
@@ -55,24 +55,10 @@ class EventRepositorySqlite:
             """,
             (id_event,),
         ).fetchall()
+        return [MonsterEvent(*b) for b in baris]
 
-        hasil = []
-        urutan = 1
-        for id_ev, id_monster, amount, _spawn_order in baris:
-            for _ in range(amount):
-                hasil.append(
-                    MonsterEvent(
-                        id_event=id_ev,
-                        id_monster=id_monster,
-                        amount=1,
-                        spawn_order=urutan,
-                    )
-                )
-                urutan += 1
-        return hasil
-
-    def boss_event(self, id_event: str) -> Boss:
-        self.event(id_event)
+    def ambil_boss_by_event(self, id_event: str) -> Boss:
+        self.ambil_event(id_event) #melempar error kalo event tidak ada
         baris = self._db.execute(
             f"SELECT {_KOLOM_BOSS} FROM Boss WHERE id_event = ?",
             (id_event,),
@@ -81,26 +67,26 @@ class EventRepositorySqlite:
             raise DataTidakDitemukan(f"boss untuk event {id_event} tidak ada")
         return Boss(*baris)
 
-    def boss_action(self, id_event: str) -> list[BossAction]:
-        self.event(id_event)
+    def daftar_aksi_boss(self, id_event: str) -> list[BossAction]:
+        self.ambil_event(id_event) #melempar error kalo event tidak ada
         baris = self._db.execute(
             f'SELECT {_KOLOM_BOSS_ACTION} FROM BossAction WHERE id_event = ? ORDER BY "order"',
             (id_event,),
         ).fetchall()
         return [BossAction(*b) for b in baris]
 
-    def aturan_event(self, id_event: str) -> list[Aturan]:
-        self.event(id_event)
+    def daftar_aturan_event(self, id_event: str, condition: int) -> list[Aturan]:
+        self.ambil_event(id_event) #melempar error kalo event tidak ada
         baris = self._db.execute(
             f"""
             SELECT {_KOLOM_ATURAN}
             FROM Aturan
             WHERE id_aturan IN (
                 SELECT id_aturan FROM AturanEvent
-                WHERE id_event = ? AND condition = 1
+                WHERE id_event = ? AND condition = ?
             )
             ORDER BY id_aturan
             """,
-            (id_event,),
+            (id_event, condition),
         ).fetchall()
         return [Aturan(*b) for b in baris]

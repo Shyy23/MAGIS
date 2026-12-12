@@ -1,3 +1,4 @@
+from magis.data.repositories.battle import BattleRepositorySqlite
 from magis.data.repositories.event import EventRepositorySqlite
 from magis.data.repositories.katalog import KatalogRepositorySqlite
 from magis.data.repositories.misi import MisiRepositorySqlite
@@ -8,4 +9,5 @@ __all__ = [
     "KatalogRepositorySqlite",
     "MisiRepositorySqlite",
     "PlayerRepositorySqlite",
+    "BattleRepositorySqlite"
 ]
