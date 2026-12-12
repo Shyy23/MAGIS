@@ -10,7 +10,7 @@ from magis.contracts.models import (
     Event,
     Item,
     ItemLoot,
-    Koneksi,
+    KoneksiRuangan,
     Loot,
     Misi,
     Monster,
@@ -110,7 +110,7 @@ class MisiRepository(Protocol):
         """Melempar DataTidakDitemukan jika id_misi atau no_ruangan tidak ada."""
         ...
 
-    def daftar_koneksi(self, id_misi: str, no_ruangan: int) -> list[Koneksi]:
+    def daftar_koneksi(self, id_misi: str, no_ruangan: int) -> list[KoneksiRuangan]:
         """Pilihan arah dari no_ruangan, urut menurut tujuan.
         Melempar DataTidakDitemukan jika id_misi atau no_ruangan tidak ada."""
         ...
