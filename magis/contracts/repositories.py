@@ -35,27 +35,26 @@ from magis.contracts.models import (
 class PlayerRepository(Protocol):
     """Data player: karakter, inventori, dan skill yang dimiliki."""
 
-    def ambil_tersimpan(self) -> Player | None:
+    def ambil_player_tersimpan(self) -> Player | None:
         """None berarti belum ada karakter: tampilkan menu game baru."""
         ...
 
-    def buat(self, name: str) -> Player:
-        """Membuat player baru dengan name inputan.
-        Skill dasar langsung dicatat di PlayerSkill sebagai milik player, tanpa biaya,
-        sehingga daftar_id_skill sudah memuatnya sejak awal."""
+    def buat_player(self, name: str, id_skill_awal: list[str]) -> Player:
+        """Membuat player baru dan mencatat skill awal tanpa biaya.
+        Melempar DataTidakDitemukan jika id_skill_awal tidak ada."""
         ...
 
-    def ambil(self, id_player: str) -> Player:
+    def ambil_player(self, id_player: str) -> Player:
         """Melempar DataTidakDitemukan jika id_player tidak ada. Hasilnya salinan."""
         ...
 
-    def simpan(self, player: Player) -> None:
+    def simpan_player(self, player: Player) -> None:
         """Melempar DataTidakDitemukan jika id player tidak ada.
         Setelah buka_skill, ambil ulang player sebelum menyimpan agar gold lama
         tidak menimpa gold yang sudah dipotong."""
         ...
 
-    def hapus_progres(self) -> None:
+    def hapus_player(self) -> None:
         """Menghapus player beserta semua data turunannya (inventori, skill,
         misi selesai, ruangan selesai, battle). Tidak membuat apa-apa.
         Tidak melempar galat bila belum ada player."""
@@ -97,7 +96,7 @@ class MisiRepository(Protocol):
         """Semua misi, urut menurut id_misi."""
         ...
 
-    def ambil(self, id_misi: str) -> Misi:
+    def ambil_misi(self, id_misi: str) -> Misi:
         """Melempar DataTidakDitemukan jika id_misi tidak ada."""
         ...
 
@@ -132,11 +131,17 @@ class MisiRepository(Protocol):
         Melempar DataTidakDitemukan jika id_player atau id_misi tidak ada."""
         ...
 
+    def daftar_lapisan_selesai(self, id_player: str, id_misi: str) -> set[int]:
+        """Lapisan yang sudah punya ruangan selesai. Dipakai untuk aturan loot ulang:
+        ruangan di lapisan yang sudah tercatat tidak memberi loot, meskipun
+        ruangan itu sendiri belum pernah diselesaikan.
+        Melempar DataTidakDitemukan jika id_player atau id_misi tidak ada."""
+        ...
+
     def catat_ruangan_selesai(self, id_player: str, id_misi: str, no_ruangan: int) -> None:
         """Mencatat ruangan selesai. Mencatat dua kali tidak mengubah apa-apa.
         Melempar DataTidakDitemukan jika id_player, id_misi, atau no_ruangan tidak ada."""
         ...
-
 
 class EventRepository(Protocol):
     """Data event misi. Hanya dibaca."""
@@ -244,7 +249,7 @@ class KatalogRepository(Protocol):
 class BattleRepository(Protocol):
     """Riwayat battle player yang sudah berakhir."""
 
-    def catat(self, battle: Battle) -> None:
+    def catat_battle(self, battle: Battle) -> None:
         """Dipanggil sekali saat battle berakhir, dengan status victory, lose,
         atau fleed. Status ongoing tidak pernah dicatat.
         Melempar DataTidakDitemukan jika id_player atau id_event tidak ada."""

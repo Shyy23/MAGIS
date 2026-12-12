@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import sqlite3
-from typing import TypeVar
 
 from magis.contracts.errors import DataTidakDitemukan
 from magis.contracts.models import (
@@ -17,8 +16,6 @@ from magis.contracts.models import (
     TahapanSoal,
     Tema,
 )
-
-_T = TypeVar("_T")
 
 _KOLOM_TEMA = "id_tema, name"
 _KOLOM_ITEM = "id_item, name, effect_value, effect_type, target, description"
@@ -45,57 +42,68 @@ class KatalogRepositorySqlite:
         self._db = db
         self._db.execute("PRAGMA foreign_keys = ON")
 
-    def _ambil_satu(
-        self,
-        tabel: str,
-        kolom_id: str,
-        kolom: str,
-        nilai_id: str,
-        model_cls: type[_T],
-        label: str,
-    ) -> _T:
+    def ambil_tema(self, id_tema: str) -> Tema:
         baris = self._db.execute(
-            f"SELECT {kolom} FROM {tabel} WHERE {kolom_id} = ?",
-            (nilai_id,),
+            f"SELECT {_KOLOM_TEMA} FROM Tema WHERE id_tema = ?",
+            (id_tema,),
         ).fetchone()
         if baris is None:
-            raise DataTidakDitemukan(f"{label} {nilai_id} tidak ada")
-        return model_cls(*baris)
+            raise DataTidakDitemukan(f"tema {id_tema} tidak ada")
+        return Tema(*baris)
 
-    def tema(self, id_tema: str) -> Tema:
-        return self._ambil_satu("Tema", "id_tema", _KOLOM_TEMA, id_tema, Tema, "tema")
+    def ambil_item(self, id_item: str) -> Item:
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_ITEM} FROM Item WHERE id_item = ?",
+            (id_item,),
+        ).fetchone()
+        if baris is None:
+            raise DataTidakDitemukan(f"item {id_item} tidak ada")
+        return Item(*baris)
 
-    def item(self, id_item: str) -> Item:
-        return self._ambil_satu("Item", "id_item", _KOLOM_ITEM, id_item, Item, "item")
+    def ambil_monster(self, id_monster: str) -> Monster:
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_MONSTER} FROM Monster WHERE id_monster = ?",
+            (id_monster,),
+        ).fetchone()
+        if baris is None:
+            raise DataTidakDitemukan(f"monster {id_monster} tidak ada")
+        return Monster(*baris)
 
-    def monster(self, id_monster: str) -> Monster:
-        return self._ambil_satu(
-            "Monster", "id_monster", _KOLOM_MONSTER, id_monster, Monster, "monster"
-        )
+    def ambil_boss(self, id_boss: str) -> Boss:
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_BOSS} FROM Boss WHERE id_boss = ?",
+            (id_boss,),
+        ).fetchone()
+        if baris is None:
+            raise DataTidakDitemukan(f"boss {id_boss} tidak ada")
+        return Boss(*baris)
 
-    def boss(self, id_boss: str) -> Boss:
-        return self._ambil_satu("Boss", "id_boss", _KOLOM_BOSS, id_boss, Boss, "boss")
+    def ambil_loot(self, id_loot: str) -> Loot:
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_LOOT} FROM Loot WHERE id_loot = ?",
+            (id_loot,),
+        ).fetchone()
+        if baris is None:
+            raise DataTidakDitemukan(f"loot {id_loot} tidak ada")
+        return Loot(*baris)
 
-    def loot(self, id_loot: str) -> Loot:
-        return self._ambil_satu("Loot", "id_loot", _KOLOM_LOOT, id_loot, Loot, "loot")
-
-    def item_loot(self, id_loot: str) -> list[ItemLoot]:
-        self.loot(id_loot)
+    def daftar_item_loot(self, id_loot: str) -> list[ItemLoot]:
+        # Cek loot ada, supaya id yang salah tidak jadi list kosong.
+        self.ambil_loot(id_loot)
         baris = self._db.execute(
             f"SELECT {_KOLOM_ITEM_LOOT} FROM ItemLoot WHERE id_loot = ? ORDER BY id_item",
             (id_loot,),
         ).fetchall()
         return [ItemLoot(*b) for b in baris]
 
-    def skill_player(self, id_skill: str) -> SkillPlayer:
-        return self._ambil_satu(
-            "SkillPlayer",
-            "id_skill",
-            _KOLOM_SKILL_PLAYER,
-            id_skill,
-            SkillPlayer,
-            "skill_player",
-        )
+    def ambil_skill_player(self, id_skill: str) -> SkillPlayer:
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_SKILL_PLAYER} FROM SkillPlayer WHERE id_skill = ?",
+            (id_skill,),
+        ).fetchone()
+        if baris is None:
+            raise DataTidakDitemukan(f"skill_player {id_skill} tidak ada")
+        return SkillPlayer(*baris)
 
     def daftar_skill_player(self) -> list[SkillPlayer]:
         baris = self._db.execute(
@@ -103,8 +111,9 @@ class KatalogRepositorySqlite:
         ).fetchall()
         return [SkillPlayer(*b) for b in baris]
 
-    def skill_monster(self, id_monster: str) -> list[SkillMonster]:
-        self.monster(id_monster)
+    def daftar_skill_monster(self, id_monster: str) -> list[SkillMonster]:
+        # Cek monster ada, supaya id yang salah tidak jadi list kosong.
+        self.ambil_monster(id_monster)
         baris = self._db.execute(
             f"""
             SELECT {_KOLOM_SKILL_MONSTER}
@@ -118,8 +127,9 @@ class KatalogRepositorySqlite:
         ).fetchall()
         return [SkillMonster(*b) for b in baris]
 
-    def skill_boss(self, id_boss: str) -> list[SkillMonster]:
-        self.boss(id_boss)
+    def daftar_skill_boss(self, id_boss: str) -> list[SkillMonster]:
+        # Cek boss ada, supaya id yang salah tidak jadi list kosong.
+        self.ambil_boss(id_boss)
         baris = self._db.execute(
             f"""
             SELECT {_KOLOM_SKILL_MONSTER}
@@ -133,35 +143,42 @@ class KatalogRepositorySqlite:
         ).fetchall()
         return [SkillMonster(*b) for b in baris]
 
-    def soal(self, id_soal: str) -> Soal:
-        return self._ambil_satu("Soal", "id_soal", _KOLOM_SOAL, id_soal, Soal, "soal")
+    def ambil_soal(self, id_soal: str) -> Soal:
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_SOAL} FROM Soal WHERE id_soal = ?",
+            (id_soal,),
+        ).fetchone()
+        if baris is None:
+            raise DataTidakDitemukan(f"soal {id_soal} tidak ada")
+        return Soal(*baris)
 
-    def tahapan_soal(self, id_soal: str) -> list[TahapanSoal]:
-        self.soal(id_soal)
+    def daftar_tahapan_soal(self, id_soal: str) -> list[TahapanSoal]:
+        # Cek soal ada, supaya id yang salah tidak jadi list kosong.
+        self.ambil_soal(id_soal)
         baris = self._db.execute(
             f"SELECT {_KOLOM_TAHAPAN_SOAL} FROM TahapanSoal WHERE id_soal = ? ORDER BY no_tahap",
             (id_soal,),
         ).fetchall()
         return [TahapanSoal(*b) for b in baris]
 
-    def daftar_soal(self, id_tema: str, tingkat_kesulitan: str | int, jenis: str) -> list[Soal]:
-        try:
-            kesulitan = int(tingkat_kesulitan)
-        except (TypeError, ValueError):
-            kesulitan = tingkat_kesulitan
-
+    def daftar_soal_battle(self, id_tema: str, tingkat_maks: int) -> list[Soal]:
+        # Semua soal battle dari tingkat 1 sampai tingkat_maks. Diacak di engine.
         baris = self._db.execute(
             f"""
             SELECT {_KOLOM_SOAL}
             FROM Soal
-            WHERE id_tema = ? AND tingkat_kesulitan = ? AND jenis = ?
+            WHERE id_tema = ? AND jenis = 'battle' AND tingkat_kesulitan <= ?
             ORDER BY id_soal
             """,
-            (id_tema, kesulitan, jenis),
+            (id_tema, tingkat_maks),
         ).fetchall()
         return [Soal(*b) for b in baris]
 
-    def aturan(self, id_aturan: str) -> Aturan:
-        return self._ambil_satu(
-            "Aturan", "id_aturan", _KOLOM_ATURAN, id_aturan, Aturan, "aturan"
-        )
+    def ambil_aturan(self, id_aturan: str) -> Aturan:
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_ATURAN} FROM Aturan WHERE id_aturan = ?",
+            (id_aturan,),
+        ).fetchone()
+        if baris is None:
+            raise DataTidakDitemukan(f"aturan {id_aturan} tidak ada")
+        return Aturan(*baris)

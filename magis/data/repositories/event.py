@@ -37,7 +37,7 @@ class EventRepositorySqlite:
         return Event(*baris)
 
     def daftar_soal_event(self, id_event: str) -> list[SoalEvent]:
-        self.event(id_event)
+        self.ambil_event(id_event)
         baris = self._db.execute(
             f'SELECT {_KOLOM_SOAL_EVENT} FROM SoalEvent WHERE id_event = ? ORDER BY "order"',
             (id_event,),
