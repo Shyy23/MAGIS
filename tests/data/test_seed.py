@@ -81,25 +81,26 @@ def test_tiap_jenis_monster_ada_3(db):
     assert hasil == {"minion": 3, "standar": 3, "striker": 3, "tank": 3, "elite": 3}
 
 
-def test_tujuh_tema_termuat(db):
-    hasil = db.execute("SELECT id_tema FROM Tema ORDER BY id_tema").fetchall()
-    assert hasil == [
-        ("T01",),
-        ("T02",),
-        ("T03",),
-        ("T04",),
-        ("T05",),
-        ("T06",),
-        ("T07",),
-    ]
+def test_isi_game_hanya_memakai_tema_t02(db):
+    # tabel Tema boleh berisi banyak tema, tapi misi dan soal fokus ke T02
+    assert ("T02",) in db.execute("SELECT id_tema FROM Tema").fetchall()
+    for tabel in ("Misi", "Soal"):
+        tema = db.execute(f'SELECT DISTINCT id_tema FROM "{tabel}"').fetchall()
+        assert tema == [("T02",)], f"{tabel} memakai tema selain T02: {tema}"
 
 
-def test_enam_soal_masing_masing_dua_tahap(db):
-    assert _hitung(db, "Soal") == 6
-    sisa = db.execute(
-        "SELECT id_soal, COUNT(*) FROM TahapanSoal GROUP BY id_soal HAVING COUNT(*) != 2"
+# tingkat 1 = 3 soal kecil, tingkat 2 = 2 soal, tingkat 3 = 1 soal dua langkah (cari x lalu y)
+JUMLAH_TAHAP = {1: 3, 2: 2, 3: 2}
+
+
+def test_jumlah_tahap_soal_sesuai_tingkat(db):
+    baris = db.execute(
+        """SELECT s.id_soal, s.tingkat_kesulitan, COUNT(t.no_tahap)
+           FROM Soal s LEFT JOIN TahapanSoal t ON t.id_soal = s.id_soal GROUP BY s.id_soal"""
     ).fetchall()
-    assert sisa == []
+    assert baris
+    for id_soal, tingkat, jumlah in baris:
+        assert jumlah == JUMLAH_TAHAP[tingkat], f"{id_soal}: tingkat {tingkat} harus {JUMLAH_TAHAP[tingkat]} tahap"
 
 
 def test_kunci_jawaban_salah_satu_dari_abcd(db):
@@ -109,8 +110,8 @@ def test_kunci_jawaban_salah_satu_dari_abcd(db):
     assert salah == []
 
 
-def test_ada_8_event(db):
-    assert _hitung(db, "Event") == 8
+def test_ada_15_event(db):
+    assert _hitung(db, "Event") == 15
 
 
 def test_ruangan_dan_koneksi_mengarah_ke_ruangan_yang_ada(db):
@@ -130,3 +131,76 @@ def test_muat_seed_dua_kali_ke_db_yang_sama_gagal_bersih():
     with pytest.raises(sqlite3.IntegrityError):
         _muat_seed(koneksi)
     assert _hitung(koneksi, "Monster") == 15
+
+
+def test_skill_monster_ada_9_dengan_komposisi(db):
+    assert _hitung(db, "SkillMonster") == 9
+    # 1 serangan dasar + 3 tanpa MP = 4 skill tanpa mp_cost, sisanya 5 pakai MP
+    tanpa_mp = db.execute("SELECT COUNT(*) FROM SkillMonster WHERE mp_cost IS NULL").fetchone()[0]
+    assert tanpa_mp == 4
+    # skill khusus boss = dipakai boss, tidak dipakai monster biasa, dan pakai MP
+    khusus_boss = db.execute(
+        """SELECT mp_cost FROM SkillMonster
+           WHERE id_skill IN (SELECT id_skill FROM BossSkill)
+             AND id_skill NOT IN (SELECT id_skill FROM MonsterSkill)"""
+    ).fetchall()
+    assert len(khusus_boss) == 2
+    assert all(mp is not None for (mp,) in khusus_boss)
+
+
+def test_setiap_monster_dan_boss_punya_serangan_dasar_tanpa_mp(db):
+    monster = db.execute(
+        """SELECT m.id_monster FROM Monster m WHERE NOT EXISTS (
+             SELECT 1 FROM MonsterSkill ms JOIN SkillMonster s ON s.id_skill = ms.id_skill
+             WHERE ms.id_monster = m.id_monster AND s.mp_cost IS NULL)"""
+    ).fetchall()
+    boss = db.execute(
+        """SELECT b.id_boss FROM Boss b WHERE NOT EXISTS (
+             SELECT 1 FROM BossSkill bs JOIN SkillMonster s ON s.id_skill = bs.id_skill
+             WHERE bs.id_boss = b.id_boss AND s.mp_cost IS NULL)"""
+    ).fetchall()
+    assert monster == [] and boss == []
+
+
+def test_ada_5_misi_berantai_dan_misi_pertama_tanpa_prasyarat(db):
+    assert _hitung(db, "Misi") == 5
+    assert db.execute("SELECT id_misi FROM Misi WHERE id_prasyarat IS NULL").fetchall() == [("M01",)]
+    bercabang = db.execute(
+        "SELECT id_prasyarat FROM Misi WHERE id_prasyarat IS NOT NULL GROUP BY id_prasyarat HAVING COUNT(*) > 1"
+    ).fetchall()
+    assert bercabang == []
+
+
+def test_soal_misi_tutorial_semua_tingkat_1(db):
+    salah = db.execute(
+        """SELECT e.id_event, s.tingkat_kesulitan FROM Ruangan r
+           JOIN Event e ON e.id_event = r.id_event JOIN Soal s ON s.id_soal = e.id_soal
+           WHERE r.id_misi = 'M01' AND s.tingkat_kesulitan != 1"""
+    ).fetchall()
+    assert salah == []
+
+
+def test_event_memakai_soal_berjenis_event(db):
+    salah = db.execute(
+        "SELECT e.id_event FROM Event e JOIN Soal s ON s.id_soal = e.id_soal WHERE s.jenis != 'event'"
+    ).fetchall()
+    assert salah == []
+
+
+def test_skill_pemain_ada_11_dan_hanya_satu_serangan_dasar(db):
+    assert _hitung(db, "SkillPlayer") == 11
+    # serangan dasar = tanpa MP dan tanpa prasyarat. Skill lain wajib pakai MP dan punya prasyarat
+    kurang = db.execute(
+        "SELECT id_skill FROM SkillPlayer WHERE mp_cost IS NULL OR id_prasyarat IS NULL"
+    ).fetchall()
+    assert len(kurang) == 1
+    assert db.execute(
+        "SELECT COUNT(*) FROM SkillPlayer WHERE mp_cost IS NULL AND id_prasyarat IS NULL"
+    ).fetchone()[0] == 1
+
+
+def test_skill_pemain_maksimal_3_per_tema_dengan_tingkat_berbeda(db):
+    for id_tema, jumlah, beda in db.execute(
+        "SELECT id_tema, COUNT(*), COUNT(DISTINCT tingkat_kesulitan) FROM SkillPlayer GROUP BY id_tema"
+    ):
+        assert jumlah <= 3 and beda == jumlah, id_tema

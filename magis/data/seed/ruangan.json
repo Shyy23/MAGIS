@@ -6,5 +6,12 @@
   {"id_misi": "M01", "no_ruangan": 5, "name": "Penjaga Elit", "id_event": "E07", "lapisan": 4},
   {"id_misi": "M01", "no_ruangan": 6, "name": "Bendera Akhir", "id_event": "E06", "lapisan": 5},
   {"id_misi": "M02", "no_ruangan": 1, "name": "Sarang Monster", "id_event": "E04", "lapisan": 1},
-  {"id_misi": "M03", "no_ruangan": 1, "name": "Singgasana Raja Lembah", "id_event": "E05", "lapisan": 1}
+  {"id_misi": "M03", "no_ruangan": 1, "name": "Singgasana Raja Lembah", "id_event": "E05", "lapisan": 1},
+  {"id_misi": "M04", "no_ruangan": 1, "name": "Gerbang Gua", "id_event": "E09", "lapisan": 1},
+  {"id_misi": "M04", "no_ruangan": 2, "name": "Lorong Kiri", "id_event": "E10", "lapisan": 2},
+  {"id_misi": "M04", "no_ruangan": 3, "name": "Lorong Kanan", "id_event": "E11", "lapisan": 2},
+  {"id_misi": "M04", "no_ruangan": 4, "name": "Peti Batu", "id_event": "E12", "lapisan": 3},
+  {"id_misi": "M04", "no_ruangan": 5, "name": "Penjaga Elit", "id_event": "E13", "lapisan": 4},
+  {"id_misi": "M04", "no_ruangan": 6, "name": "Bendera Gua", "id_event": "E14", "lapisan": 5},
+  {"id_misi": "M05", "no_ruangan": 1, "name": "Singgasana Naga", "id_event": "E15", "lapisan": 1}
 ]

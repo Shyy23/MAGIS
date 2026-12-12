@@ -6,5 +6,12 @@
   {"id_event": "E05", "id_aturan": "A04", "condition": true},
   {"id_event": "E06", "id_aturan": "A04", "condition": false},
   {"id_event": "E07", "id_aturan": "A04", "condition": false},
-  {"id_event": "E08", "id_aturan": "A04", "condition": false}
+  {"id_event": "E08", "id_aturan": "A04", "condition": false},
+  {"id_event": "E09", "id_aturan": "A04", "condition": true},
+  {"id_event": "E10", "id_aturan": "A04", "condition": false},
+  {"id_event": "E11", "id_aturan": "A04", "condition": false},
+  {"id_event": "E12", "id_aturan": "A04", "condition": true},
+  {"id_event": "E13", "id_aturan": "A04", "condition": false},
+  {"id_event": "E14", "id_aturan": "A04", "condition": false},
+  {"id_event": "E15", "id_aturan": "A04", "condition": true}
 ]

@@ -4,5 +4,11 @@
   {"id_misi": "M01", "no_ruangan_asal": 2, "no_ruangan_tujuan": 4, "direction": "utara"},
   {"id_misi": "M01", "no_ruangan_asal": 3, "no_ruangan_tujuan": 4, "direction": "utara"},
   {"id_misi": "M01", "no_ruangan_asal": 4, "no_ruangan_tujuan": 5, "direction": "utara"},
-  {"id_misi": "M01", "no_ruangan_asal": 5, "no_ruangan_tujuan": 6, "direction": "utara"}
+  {"id_misi": "M01", "no_ruangan_asal": 5, "no_ruangan_tujuan": 6, "direction": "utara"},
+  {"id_misi": "M04", "no_ruangan_asal": 1, "no_ruangan_tujuan": 2, "direction": "barat"},
+  {"id_misi": "M04", "no_ruangan_asal": 1, "no_ruangan_tujuan": 3, "direction": "timur"},
+  {"id_misi": "M04", "no_ruangan_asal": 2, "no_ruangan_tujuan": 4, "direction": "utara"},
+  {"id_misi": "M04", "no_ruangan_asal": 3, "no_ruangan_tujuan": 4, "direction": "utara"},
+  {"id_misi": "M04", "no_ruangan_asal": 4, "no_ruangan_tujuan": 5, "direction": "utara"},
+  {"id_misi": "M04", "no_ruangan_asal": 5, "no_ruangan_tujuan": 6, "direction": "utara"}
 ]

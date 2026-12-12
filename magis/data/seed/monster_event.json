@@ -2,5 +2,9 @@
   {"id_event": "E03", "id_monster": "MN01", "amount": 2},
   {"id_event": "E07", "id_monster": "MN13", "amount": 1},
   {"id_event": "E08", "id_monster": "MN04", "amount": 1},
-  {"id_event": "E08", "id_monster": "MN01", "amount": 1}
+  {"id_event": "E08", "id_monster": "MN01", "amount": 1},
+  {"id_event": "E10", "id_monster": "MN10", "amount": 1},
+  {"id_event": "E11", "id_monster": "MN05", "amount": 1},
+  {"id_event": "E11", "id_monster": "MN02", "amount": 1},
+  {"id_event": "E13", "id_monster": "MN14", "amount": 1}
 ]

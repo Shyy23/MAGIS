@@ -1,6 +1,11 @@
 [
   {"id_boss": "B01", "id_skill": "SM01"},
   {"id_boss": "B01", "id_skill": "SM02"},
-  {"id_boss": "B02", "id_skill": "SM02"},
-  {"id_boss": "B02", "id_skill": "SM03"}
+  {"id_boss": "B01", "id_skill": "SM09"},
+  {"id_boss": "B02", "id_skill": "SM01"},
+  {"id_boss": "B02", "id_skill": "SM07"},
+  {"id_boss": "B02", "id_skill": "SM03"},
+  {"id_boss": "B03", "id_skill": "SM01"},
+  {"id_boss": "B03", "id_skill": "SM08"},
+  {"id_boss": "B03", "id_skill": "SM03"}
 ]

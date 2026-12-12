@@ -1,5 +1,11 @@
 [
-  {"id_skill": "SM01", "name": "Gigitan", "damage": 8, "description": "Serangan gigitan biasa.", "mp_cost": null},
+  {"id_skill": "SM01", "name": "Gigitan", "damage": 8, "description": "Serangan dasar (basic attack) yang dimiliki semua monster dan boss.", "mp_cost": null},
   {"id_skill": "SM02", "name": "Sihir Pengacau", "damage": 18, "description": "Sihir yang mengacaukan hitungan.", "mp_cost": 10},
-  {"id_skill": "SM03", "name": "Amukan Lembah", "damage": 30, "description": "Serangan besar penguasa lembah.", "mp_cost": 25}
+  {"id_skill": "SM03", "name": "Amukan Lembah", "damage": 30, "description": "Serangan besar khusus penguasa lembah.", "mp_cost": 25},
+  {"id_skill": "SM04", "name": "Cakaran", "damage": 10, "description": "Cakaran cepat tanpa butuh MP.", "mp_cost": null},
+  {"id_skill": "SM05", "name": "Seruduk", "damage": 12, "description": "Menyeruduk lawan dengan seluruh badan tanpa butuh MP.", "mp_cost": null},
+  {"id_skill": "SM06", "name": "Pukulan Berat", "damage": 14, "description": "Pukulan keras tanpa butuh MP.", "mp_cost": null},
+  {"id_skill": "SM07", "name": "Racun Variabel", "damage": 22, "description": "Racun yang meracuni pikiran dengan variabel acak.", "mp_cost": 15},
+  {"id_skill": "SM08", "name": "Kilatan Eliminasi", "damage": 26, "description": "Kilatan sihir yang menghapus pertahanan lawan.", "mp_cost": 20},
+  {"id_skill": "SM09", "name": "Murka Penjaga Hutan", "damage": 24, "description": "Serangan besar khusus penjaga hutan.", "mp_cost": 20}
 ]
