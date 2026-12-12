@@ -59,7 +59,7 @@ CREATE TABLE IF NOT EXISTS Boss (
 CREATE TABLE IF NOT EXISTS Aturan (
     id_aturan TEXT PRIMARY KEY,
     name TEXT NOT NULL,
-    value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
+    value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0),
     effect_type TEXT NOT NULL CHECK (effect_type IN ('hp', 'mp', 'atk'))
 );
 
