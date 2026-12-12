@@ -92,6 +92,29 @@ def create_database(
     finally:
         conn.close()
 
+def ensure_database(
+    db_path: Path | str = DEFAULT_DB_PATH,
+    seed_fn: Callable[[sqlite3.Connection], None] | None = None,
+) -> bool:
+    """Memastikan database siap digunakan.
+
+    Return:
+        True  -> database baru dibuat
+        False -> database sudah ada
+    """
+    path = Path(db_path)
+
+    if path.exists():
+        return False
+
+    try:
+        create_database(path, seed_fn=seed_fn)
+    except Exception:
+        # Seed gagal hapus database.
+        path.unlink(missing_ok=True)
+        raise
+
+    return True
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Inisialisasi dan validasi database Magis.")
