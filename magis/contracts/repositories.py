@@ -30,6 +30,11 @@ from magis.contracts.models import (
 # - Fungsi yang mencari satu data melempar DataTidakDitemukan bila id tidak ada.
 # - Fungsi yang mengembalikan daftar selalu punya urutan pasti.
 # - Daftar yang kosong dikembalikan sebagai list/set/dict kosong, bukan galat.
+# - Semua galat berasal dari magis.contracts.errors.
+# - Protocol ini @runtime_checkable: isinstance(repo, PlayerRepository) memeriksa bahwa semua
+#   method kontrak ada (tidak memeriksa tanda tangannya). Dipakai tests/test_kontrak.py.
+# - Hanya ada satu save player (ambil_player_tersimpan mengambil satu baris, hapus_player
+#   menghapus semuanya).
 
 
 class PlayerRepository(Protocol):
