@@ -7,7 +7,7 @@ from magis.contracts.models import KoneksiRuangan, Misi, Ruangan
 from magis.contracts.repositories import PlayerRepository
 
 _KOLOM_MISI = "id_misi, name, description, type, min_level, max_level, id_loot, id_prasyarat"
-_KOLOM_RUANGAN = "id_misi, no_ruangan, name, id_event, lapisan"
+_KOLOM_RUANGAN = "id_misi, no_ruangan, name, id_event, lapisan, id_tema, tingkat_kesulitan"
 _KOLOM_KONEKSI = "id_misi, no_ruangan_asal, no_ruangan_tujuan, direction"
 
 

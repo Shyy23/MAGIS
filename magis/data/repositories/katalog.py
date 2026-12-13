@@ -24,8 +24,8 @@ _KOLOM_BOSS = "id_boss, id_event, name, hp, mp, atk, level"
 _KOLOM_LOOT = "id_loot, gold_min, gold_max, exp, chance_drop"
 _KOLOM_ITEM_LOOT = "id_loot, id_item, bobot"
 _KOLOM_SKILL_PLAYER = (
-    "id_skill, id_tema, name, damage, price, description, "
-    "level_min, tingkat_kesulitan, mp_cost, id_prasyarat"
+    "id_skill, name, damage, price, description, "
+    "level_min, mp_cost, id_prasyarat"
 )
 _KOLOM_SKILL_MONSTER = "id_skill, name, damage, description, mp_cost"
 _KOLOM_SOAL = "id_soal, id_tema, penjelasan_lengkap, ekspresi_soal, jenis, tingkat_kesulitan"
