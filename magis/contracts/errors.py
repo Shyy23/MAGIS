@@ -31,3 +31,6 @@ class SaveSudahAda(MagisError):
 
 class MisiTerkunci(MagisError):
     """Dipakai saat misi dimulai padahal misi prasyaratnya belum selesai."""
+
+class JawabanTidakValid(MagisError):
+    """Dipakai saat jawaban di luar A-D, sudah dicoret, atau soal sudah selesai."""

@@ -1,6 +1,7 @@
 """Halaman ekspedisi: memainkan ruangan demi ruangan."""
 from magis.engine.ekspedisi import mulai_ekspedisi
 from magis.engine.ruangan import pilihan_jalur, selesaikan_misi
+from magis.ui.challenge import jalankan_challenge
 from magis.ui.chest import jalankan_chest
 from magis.ui.inventori import jalankan_inventori
 from magis.ui.rest import jalankan_rest
@@ -9,7 +10,7 @@ from magis.ui.status import jalankan_status
 
 
 def _sementara(event, *, bisa_kabur, tanya, tulis) -> str:
-    """Pengganti Challenge dan Battle sampai modulnya jadi."""
+    """Pengganti Battle sampai modulnya jadi."""
     tulis(f"({event.type} belum tersedia)")
     menu = "[M] Anggap berhasil" + ("  [F] Kabur" if bisa_kabur else "")
     while True:
@@ -31,6 +32,11 @@ def _mainkan(ruangan, ekspedisi, *, katalog, player_repo, misi_repo, event_repo,
         jalankan_chest(event, ruangan, ekspedisi.id_player, katalog=katalog,
                        player_repo=player_repo, misi_repo=misi_repo, rng=rng,
                        tanya=tanya, tulis=tulis)
+        return "selesai"
+    if event.type == "challenge":
+        jalankan_challenge(event, ruangan, ekspedisi.id_player, katalog=katalog,
+                           player_repo=player_repo, misi_repo=misi_repo,
+                           event_repo=event_repo, rng=rng, tanya=tanya, tulis=tulis)
         return "selesai"
     if event.type == "rest":
         jalankan_rest(event, ruangan, ekspedisi, event_repo=event_repo,
@@ -76,15 +82,6 @@ def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
             return jalur[int(pilihan) - 1][1]
         else:
             tulis("Pilihan tidak valid.")
-
-
-def _tampilkan_hadiah_misi(loot, katalog, tanya, tulis) -> None:
-    tulis("\n*** MISI SELESAI ***")
-    if loot:
-        tulis(f"+{loot.gold} gold, +{loot.exp} exp")
-        if loot.id_item:
-            tulis(f"Kamu mendapat: {katalog.ambil_item(loot.id_item).name}")
-    tanya("[Enter] untuk kembali ke Jurnal Misi...")
 
 
 def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, event_repo,
