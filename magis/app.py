@@ -21,7 +21,7 @@ from magis.data.repositories import (
     MisiRepositorySqlite,
     PlayerRepositorySqlite,
 )
-from magis.data.seed_loader import _muat_seed
+from magis.data.seed_loader import muat_seed
 from magis.engine.sesi import SesiGame
 from magis.ui.menu import jalankan_menu
 
@@ -30,7 +30,7 @@ def jalankan(db_path: Path | str = DEFAULT_DB_PATH) -> None:
     try:
         ensure_database(
             db_path=db_path,
-            seed_fn=_muat_seed,
+            seed_fn=muat_seed,
         )
     except Exception as exc:
         print(

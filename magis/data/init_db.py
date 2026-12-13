@@ -6,7 +6,7 @@ import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
-from magis.data.seed_loader import _muat_seed
+from magis.data.seed_loader import muat_seed
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_DB_PATH = Path(__file__).resolve().parents[1] / "save" / "magis.db"
@@ -98,23 +98,35 @@ def ensure_database(
 ) -> bool:
     """Memastikan database siap digunakan.
 
+     Skema dan seed selalu diperiksa; seed_fn harus aman dipanggil berulang
+        (muat_seed melewati tabel yang sudah terisi). File yang ada tetapi masih
+        kosong (tanpa seed) ikut terisi, dan data player tidak disentuh.
+
     Return:
         True  -> database baru dibuat
         False -> database sudah ada
     """
     path = Path(db_path)
 
-    if path.exists():
-        return False
+    if not path.exists():
+        try:
+            create_database(path, seed_fn=seed_fn)
+        except Exception:
+            # Seed gagal hapus database.
+            path.unlink(missing_ok=True)
+            raise
+        return True
 
+    conn = get_connection(path)
     try:
-        create_database(path, seed_fn=seed_fn)
-    except Exception:
-        # Seed gagal hapus database.
-        path.unlink(missing_ok=True)
-        raise
-
-    return True
+        init_db(conn)
+        if seed_fn is not None:
+            seed_fn(conn)
+            conn.commit()
+        validasi_database(conn)
+    finally:
+        conn.close()
+    return False
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Inisialisasi dan validasi database Magis.")
@@ -145,7 +157,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.reset:
         print("      Mode reset aktif: database lama akan dibuat ulang.")
 
-    seed_fn = _muat_seed if args.seed else None
+    seed_fn = muat_seed if args.seed else None
     try:
         tables = create_database(db_path=args.db_path, seed_fn=seed_fn, reset=args.reset)
     except Exception as exc:
