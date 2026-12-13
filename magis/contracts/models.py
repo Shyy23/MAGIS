@@ -270,3 +270,17 @@ class HasilRest:
     dipulihkan: int   # yang benar-benar bertambah
     sebelum: int
     sesudah: int
+
+@dataclass(frozen=True)
+class HasilTahap:
+    benar: bool
+    huruf_kunci: str
+    teks_kunci: str
+    selesai: bool  # True bila soal sudah berakhir (tahap terakhir, atau gagal)
+
+
+@dataclass(frozen=True)
+class HasilSoal:
+    id_soal: str
+    tahap_benar: int
+    total_tahap: int

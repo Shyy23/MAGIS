@@ -28,3 +28,6 @@ class ValidasiNamaError(MagisError):
 
 class SaveSudahAda(MagisError):
     """Dipakai saat sudah ada save player dan timpa=False."""
+
+class MisiTerkunci(MagisError):
+    """Dipakai saat misi dimulai padahal misi prasyaratnya belum selesai."""

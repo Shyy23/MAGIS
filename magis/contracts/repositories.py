@@ -112,6 +112,12 @@ class MisiRepository(Protocol):
         Melempar DataTidakDitemukan jika id_misi tidak ada."""
         ...
 
+    def daftar_ruangan(self, id_misi: str) -> list[Ruangan]:
+        """Semua ruangan milik misi, urut menurut no_ruangan.
+        Dipakai peta (total ruangan, persen jelajah).
+        Melempar DataTidakDitemukan jika id_misi tidak ada."""
+        ...
+        
     def ambil_ruangan(self, id_misi: str, no_ruangan: int) -> Ruangan:
         """Melempar DataTidakDitemukan jika id_misi atau no_ruangan tidak ada."""
         ...
