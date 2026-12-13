@@ -1,11 +1,8 @@
 
-from magis.contracts.models import HasilLoot, HasilChest
 from magis.contracts.errors import TipeEventSalah
-from magis.engine.loot import (
-    beri_loot,
-    boleh_loot_ruangan,
-    undi_loot
-)
+from magis.contracts.models import HasilChest
+from magis.engine.loot import beri_loot, boleh_loot_ruangan, undi_loot
+
 
 def buka_chest(event, ruangan, id_player, *, katalog, player_repo, misi_repo, rng) -> HasilChest:
     if event.type != "chest":
