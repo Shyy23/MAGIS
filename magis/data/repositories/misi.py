@@ -50,6 +50,15 @@ class MisiRepositorySqlite:
             raise DataTidakDitemukan(f"ruangan awal misi {id_misi} tidak ada")
         return Ruangan(*baris)
 
+    def daftar_ruangan(self, id_misi: str) -> list[Ruangan]:
+        # Cek misi ada, supaya id yang salah tidak jadi list kosong.
+        self.ambil_misi(id_misi)
+        baris = self._db.execute(
+            f"SELECT {_KOLOM_RUANGAN} FROM Ruangan WHERE id_misi = ? ORDER BY no_ruangan",
+            (id_misi,),
+        ).fetchall()
+        return [Ruangan(*b) for b in baris]
+
     def ambil_ruangan(self, id_misi: str, no_ruangan: int) -> Ruangan:
         baris = self._db.execute(
             f"SELECT {_KOLOM_RUANGAN} FROM Ruangan WHERE id_misi = ? AND no_ruangan = ?",

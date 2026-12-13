@@ -112,6 +112,12 @@ class MisiRepository(Protocol):
         Melempar DataTidakDitemukan jika id_misi tidak ada."""
         ...
 
+    def daftar_ruangan(self, id_misi: str) -> list[Ruangan]:
+        """Semua ruangan milik misi, urut menurut no_ruangan.
+        Dipakai peta (total ruangan, persen jelajah).
+        Melempar DataTidakDitemukan jika id_misi tidak ada."""
+        ...
+        
     def ambil_ruangan(self, id_misi: str, no_ruangan: int) -> Ruangan:
         """Melempar DataTidakDitemukan jika id_misi atau no_ruangan tidak ada."""
         ...
@@ -163,6 +169,10 @@ class EventRepository(Protocol):
         Melempar DataTidakDitemukan jika id_event tidak ada."""
         ...
 
+    def daftar_aksi_by_boss(self, id_boss: str) -> list[BossAction]:
+        """Aksi khusus milik boss, urut menurut order."""
+        ...
+
     def daftar_monster_event(self, id_event: str) -> list[MonsterEvent]:
         """Monster di event, urut menurut spawn_order.
         Melempar DataTidakDitemukan jika id_event tidak ada."""
@@ -172,11 +182,6 @@ class EventRepository(Protocol):
         """Boss yang terpasang di event (lewat Boss.id_event).
         Melempar DataTidakDitemukan jika id_event tidak ada
         atau event tersebut tidak punya boss."""
-        ...
-
-    def daftar_aksi_boss(self, id_event: str) -> list[BossAction]:
-        """Aksi boss di event, urut menurut order.
-        Melempar DataTidakDitemukan jika id_event tidak ada."""
         ...
 
     def daftar_aturan_event(self, id_event: str, condition: int) -> list[Aturan]:

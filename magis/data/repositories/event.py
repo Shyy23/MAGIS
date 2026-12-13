@@ -67,11 +67,10 @@ class EventRepositorySqlite:
             raise DataTidakDitemukan(f"boss untuk event {id_event} tidak ada")
         return Boss(*baris)
 
-    def daftar_aksi_boss(self, id_event: str) -> list[BossAction]:
-        self.ambil_event(id_event) #melempar error kalo event tidak ada
+    def daftar_aksi_by_boss(self, id_boss: str) -> list[BossAction]:
         baris = self._db.execute(
-            f'SELECT {_KOLOM_BOSS_ACTION} FROM BossAction WHERE id_event = ? ORDER BY "order"',
-            (id_event,),
+            f'SELECT {_KOLOM_BOSS_ACTION} FROM BossAction WHERE id_boss = ? ORDER BY "order"',
+            (id_boss,),
         ).fetchall()
         return [BossAction(*b) for b in baris]
 

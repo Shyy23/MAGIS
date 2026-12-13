@@ -28,3 +28,16 @@ class ValidasiNamaError(MagisError):
 
 class SaveSudahAda(MagisError):
     """Dipakai saat sudah ada save player dan timpa=False."""
+
+class MisiTerkunci(MagisError):
+    """Dipakai saat misi dimulai padahal misi prasyaratnya belum selesai."""
+
+class JawabanTidakValid(MagisError):
+    """Dipakai saat jawaban di luar A-D, sudah dicoret, atau soal sudah selesai."""
+
+
+class MPKurang(MagisError):
+    """Dipakai saat MP tidak cukup untuk memakai skill."""
+
+class ItemTidakBerguna(MagisError):
+    """Dipakai saat item tidak akan berefek, misalnya HP sudah penuh."""

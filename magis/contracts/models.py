@@ -270,3 +270,33 @@ class HasilRest:
     dipulihkan: int   # yang benar-benar bertambah
     sebelum: int
     sesudah: int
+
+@dataclass(frozen=True)
+class HasilTahap:
+    benar: bool
+    huruf_kunci: str
+    teks_kunci: str
+    selesai: bool  # True bila soal sudah berakhir (tahap terakhir, atau gagal)
+
+
+@dataclass(frozen=True)
+class HasilSoal:
+    id_soal: str
+    tahap_benar: int
+    total_tahap: int
+
+    @property
+    def tuntas(self) -> bool:
+        return self.tahap_benar == self.total_tahap
+
+# ------------- Battle (hanya di memori) ----------------
+@dataclass
+class Musuh:
+    name: str
+    level: int
+    hp: int
+    atk: int
+    skills: list[SkillMonster]
+    mp: int = 0
+    is_boss: bool = False
+    debuff: int = 0   # persen pengurang damage akhir
