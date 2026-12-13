@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from magis.contracts import models
-from magis.data.seed_loader import SEED_DEFAULT, URUTAN_TABEL, _muat_seed
+from magis.data.seed_loader import SEED_DEFAULT, URUTAN_TABEL, muat_seed
 
 SCHEMA = Path(__file__).resolve().parents[2] / "magis" / "data" / "schema.sql"
 
@@ -18,7 +18,7 @@ KELAS = {tabel: getattr(models, tabel) for _, tabel in URUTAN_TABEL}
 def db():
     koneksi = sqlite3.connect(":memory:")
     koneksi.executescript(SCHEMA.read_text(encoding="utf-8"))
-    _muat_seed(koneksi)
+    muat_seed(koneksi)
     yield koneksi
     koneksi.close()
 
@@ -38,9 +38,8 @@ def test_urutan_tabel_mencakup_semua_berkas_json():
     assert ada == terdaftar
 
 
-def test_tujuh_tabel_data_main_tidak_di_seed(db):
-    for tabel in ("Player", "PlayerMisi", "PlayerItem", "PlayerSkill",
-                  "PlayerRuangan", "Battle", "MonsterBattle"):
+def test_enam_tabel_data_player_tidak_di_seed(db):
+    for tabel in ("Player", "PlayerMisi", "PlayerItem", "PlayerSkill", "PlayerRuangan", "Battle"):
         assert _hitung(db, tabel) == 0
 
 
@@ -82,9 +81,9 @@ def test_tiap_jenis_monster_ada_3(db):
 
 
 def test_isi_game_hanya_memakai_tema_t02(db):
-    # tabel Tema boleh berisi banyak tema, tapi misi dan soal fokus ke T02
+    # tabel Tema boleh berisi banyak tema, tapi soal fokus ke T02
     assert ("T02",) in db.execute("SELECT id_tema FROM Tema").fetchall()
-    for tabel in ("Misi", "Soal"):
+    for tabel in ("Soal",):
         tema = db.execute(f'SELECT DISTINCT id_tema FROM "{tabel}"').fetchall()
         assert tema == [("T02",)], f"{tabel} memakai tema selain T02: {tema}"
 
@@ -124,12 +123,11 @@ def test_ruangan_dan_koneksi_mengarah_ke_ruangan_yang_ada(db):
     assert yatim == []
 
 
-def test_muat_seed_dua_kali_ke_db_yang_sama_gagal_bersih():
+def test_muat_seed_dua_kali_aman_dan_tidak_menggandakan():
     koneksi = sqlite3.connect(":memory:")
     koneksi.executescript(SCHEMA.read_text(encoding="utf-8"))
-    _muat_seed(koneksi)
-    with pytest.raises(sqlite3.IntegrityError):
-        _muat_seed(koneksi)
+    assert muat_seed(koneksi) is True
+    assert muat_seed(koneksi) is False  # kedua kali dilewati, tidak error
     assert _hitung(koneksi, "Monster") == 15
 
 
@@ -174,7 +172,8 @@ def test_ada_5_misi_berantai_dan_misi_pertama_tanpa_prasyarat(db):
 def test_soal_misi_tutorial_semua_tingkat_1(db):
     salah = db.execute(
         """SELECT e.id_event, s.tingkat_kesulitan FROM Ruangan r
-           JOIN Event e ON e.id_event = r.id_event JOIN Soal s ON s.id_soal = e.id_soal
+           JOIN Event e ON e.id_event = r.id_event
+           JOIN SoalEvent se ON se.id_event = e.id_event JOIN Soal s ON s.id_soal = se.id_soal
            WHERE r.id_misi = 'M01' AND s.tingkat_kesulitan != 1"""
     ).fetchall()
     assert salah == []
@@ -182,7 +181,7 @@ def test_soal_misi_tutorial_semua_tingkat_1(db):
 
 def test_event_memakai_soal_berjenis_event(db):
     salah = db.execute(
-        "SELECT e.id_event FROM Event e JOIN Soal s ON s.id_soal = e.id_soal WHERE s.jenis != 'event'"
+        "SELECT se.id_event FROM SoalEvent se JOIN Soal s ON s.id_soal = se.id_soal WHERE s.jenis != 'event'"
     ).fetchall()
     assert salah == []
 
@@ -204,3 +203,47 @@ def test_skill_pemain_maksimal_3_per_tema_dengan_tingkat_berbeda(db):
         "SELECT id_tema, COUNT(*), COUNT(DISTINCT tingkat_kesulitan) FROM SkillPlayer GROUP BY id_tema"
     ):
         assert jumlah <= 3 and beda == jumlah, id_tema
+
+
+def test_event_challenge_chest_boss_punya_soal_urut_dari_1(db):
+    tanpa = db.execute(
+        """SELECT e.id_event FROM Event e
+           WHERE e.type IN ('challenge', 'chest', 'boss')
+             AND NOT EXISTS (SELECT 1 FROM SoalEvent se WHERE se.id_event = e.id_event)"""
+    ).fetchall()
+    assert tanpa == []
+    for id_event, jumlah, terbesar in db.execute(
+        'SELECT id_event, COUNT(*), MAX("order") FROM SoalEvent GROUP BY id_event'
+    ):
+        assert terbesar == jumlah, f"{id_event}: urutan soal harus 1 sampai {jumlah}"
+
+
+def test_event_monster_dan_flag_tidak_punya_soal(db):
+    salah = db.execute(
+        """SELECT e.id_event FROM Event e JOIN SoalEvent se ON se.id_event = e.id_event
+           WHERE e.type IN ('monster', 'flag')"""
+    ).fetchall()
+    assert salah == []
+
+
+def test_spawn_order_monster_urut_dari_1(db):
+    for id_event, jumlah, terbesar in db.execute(
+        "SELECT id_event, COUNT(*), MAX(spawn_order) FROM MonsterEvent GROUP BY id_event"
+    ):
+        assert terbesar == jumlah, f"{id_event}: spawn_order harus 1 sampai {jumlah}"
+
+
+def test_boss_id_event_sama_dengan_boss_action(db):
+    beda = db.execute(
+        """SELECT b.id_boss FROM Boss b
+           LEFT JOIN BossAction ba ON ba.id_boss = b.id_boss
+           WHERE ba.id_event IS NULL OR ba.id_event != b.id_event"""
+    ).fetchall()
+    assert beda == []
+
+
+def test_boss_punya_maksimal_3_skill(db):
+    banyak = db.execute(
+        "SELECT id_boss, COUNT(*) FROM BossSkill GROUP BY id_boss HAVING COUNT(*) > 3"
+    ).fetchall()
+    assert banyak == []

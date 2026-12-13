@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from magis.data.seed_loader import _muat_seed
+from magis.data.seed_loader import muat_seed
 
 SCHEMA = Path(__file__).resolve().parents[2] / "magis" / "data" / "schema.sql"
 
-# pengali jenis monster, dikali 10 supaya hitungannya bilangan bulat
+# pengali jenis monster, dikali 10 biar hitungannya bilangan bulat
 PENGALI_X10 = {"minion": 6, "standar": 10, "striker": 10, "tank": 12, "elite": 25}
 
 
@@ -42,7 +42,7 @@ def peluang_menurut_rasio(exp_total):
 def db():
     koneksi = sqlite3.connect(":memory:")
     koneksi.executescript(SCHEMA.read_text(encoding="utf-8"))
-    _muat_seed(koneksi)
+    muat_seed(koneksi)
     yield koneksi
     koneksi.close()
 
@@ -67,7 +67,7 @@ def _punya_elite(db, id_event):
 
 def test_event_eksplorasi_chest_battle_boss_punya_loot(db):
     kosong = db.execute(
-        "SELECT id_event FROM Event WHERE type IN ('eksplorasi','chest','battle','boss') AND id_loot IS NULL"
+        "SELECT id_event FROM Event WHERE type IN ('challenge','chest','monster','boss') AND id_loot IS NULL"
     ).fetchall()
     assert kosong == []
 
@@ -78,7 +78,7 @@ def test_event_flag_tanpa_loot(db):
 
 
 def test_loot_eksplorasi_stage1(db):
-    for id_event, _, gmin, gmax, exp, chance in _loot_event(db, "eksplorasi"):
+    for id_event, _, gmin, gmax, exp, chance in _loot_event(db, "challenge"):
         assert (exp, gmin, gmax, chance) == (10, 4, 6, 0.1), id_event
 
 
@@ -99,19 +99,19 @@ def test_loot_bonus_misi_stage1(db):
 
 
 def test_exp_loot_battle_sama_dengan_jumlah_exp_monster(db):
-    for id_event, _, _, _, exp, _ in _loot_event(db, "battle"):
+    for id_event, _, _, _, exp, _ in _loot_event(db, "monster"):
         assert exp == exp_dari_monster(db, id_event), id_event
 
 
 def test_peluang_item_battle_biasa_menurut_rasio_exp(db):
-    for id_event, _, _, _, exp, chance in _loot_event(db, "battle"):
+    for id_event, _, _, _, exp, chance in _loot_event(db, "monster"):
         if _punya_elite(db, id_event):
             continue
         assert round(chance, 2) == peluang_menurut_rasio(exp), id_event
 
 
 def test_elit_tunggal_dan_peluang_100(db):
-    for id_event, _, _, _, _, chance in _loot_event(db, "battle"):
+    for id_event, _, _, _, _, chance in _loot_event(db, "monster"):
         if not _punya_elite(db, id_event):
             continue
         baris = db.execute("SELECT amount FROM MonsterEvent WHERE id_event = ?", (id_event,)).fetchall()
@@ -147,7 +147,7 @@ def test_lapisan_chest_elit_flag_hanya_satu_ruangan(db):
            FROM Ruangan r JOIN Event e ON e.id_event = r.id_event"""
     ).fetchall()
     for id_misi, lapisan, id_event, tipe in baris:
-        khusus = tipe in ("chest", "flag") or (tipe == "battle" and _punya_elite(db, id_event))
+        khusus = tipe in ("chest", "flag") or (tipe == "monster" and _punya_elite(db, id_event))
         if not khusus:
             continue
         isi = db.execute(
