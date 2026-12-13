@@ -5,8 +5,8 @@ from typing import Literal
 
 TipeMisi = Literal['eksplorasi', 'boss']
 TipeEvent = Literal["challenge", "chest", "monster", "boss", "action", "flag", "rest"]
-JenisSoal = Literal['event', 'skill']
-StatusBattle = Literal['ongoing', 'victory', 'lose', 'fled']
+JenisSoal = Literal['event', 'battle']
+StatusBattle = Literal['victory', 'lose', 'fleed']
 EffectType= Literal['hp','mp','atk']
 TargetItem = Literal['self','enemy']
 JenisMonster = Literal['minion', 'standar', 'striker', 'tank', 'elite']
@@ -122,13 +122,11 @@ class Boss:
 @dataclass(frozen=True)
 class SkillPlayer:
     id_skill: str
-    id_tema: str
     name: str
     damage: int
     price: int
     description: str 
     level_min: int = 1
-    tingkat_kesulitan: int = 1  # rentang 1 - 3
     mp_cost: int | None = None
     id_prasyarat: str | None = None
 
@@ -199,6 +197,8 @@ class Ruangan:
     name: str
     id_event: str 
     lapisan: int
+    id_tema: str | None = None
+    tingkat_kesulitan: int | None = None
 
 @dataclass(frozen=True)
 class KoneksiRuangan:
@@ -220,7 +220,7 @@ class Battle:
     id_player: str
     id_event: str
     turn: int = 0
-    status: bool | None = None
+    status: StatusBattle = 'victory'
 
 @dataclass(frozen=True)
 class BossAction:

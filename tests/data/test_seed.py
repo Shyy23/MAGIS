@@ -198,11 +198,14 @@ def test_skill_pemain_ada_11_dan_hanya_satu_serangan_dasar(db):
     ).fetchone()[0] == 1
 
 
-def test_skill_pemain_maksimal_3_per_tema_dengan_tingkat_berbeda(db):
-    for id_tema, jumlah, beda in db.execute(
-        "SELECT id_tema, COUNT(*), COUNT(DISTINCT tingkat_kesulitan) FROM SkillPlayer GROUP BY id_tema"
-    ):
-        assert jumlah <= 3 and beda == jumlah, id_tema
+def test_ruangan_battle_punya_tema_dan_tingkat_kesulitan(db):
+    kosong = db.execute(
+        """SELECT r.id_misi, r.no_ruangan
+           FROM Ruangan r JOIN Event e ON e.id_event = r.id_event
+           WHERE e.type IN ('monster', 'boss')
+             AND (r.id_tema IS NULL OR r.tingkat_kesulitan IS NULL)"""
+    ).fetchall()
+    assert kosong == []
 
 
 def test_event_challenge_chest_boss_punya_soal_urut_dari_1(db):

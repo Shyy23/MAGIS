@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS Soal (
     id_tema TEXT NOT NULL,
     penjelasan_lengkap TEXT NOT NULL,
     ekspresi_soal TEXT NOT NULL,
-    jenis TEXT NOT NULL CHECK (jenis IN ('event', 'skill')),
+    jenis TEXT NOT NULL CHECK (jenis IN ('event', 'battle')),
     tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3),
 
     FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
@@ -98,19 +98,14 @@ CREATE TABLE IF NOT EXISTS Soal (
 
 CREATE TABLE IF NOT EXISTS SkillPlayer (
     id_skill TEXT PRIMARY KEY,
-    id_tema TEXT NOT NULL,
     name TEXT NOT NULL UNIQUE,
     damage INTEGER NOT NULL DEFAULT 0 CHECK (damage >= 0),
     price INTEGER NOT NULL DEFAULT 0 CHECK (price >= 0),
     description TEXT NOT NULL,
     level_min INTEGER NOT NULL DEFAULT 1 CHECK (level_min >= 1),
-    tingkat_kesulitan INTEGER NOT NULL DEFAULT 1 CHECK (tingkat_kesulitan BETWEEN 1 AND 3), 
     mp_cost INTEGER NULL CHECK (mp_cost IS NULL OR mp_cost >= 0),
     id_prasyarat TEXT NULL,
 
-    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
     FOREIGN KEY (id_prasyarat) REFERENCES SkillPlayer(id_skill)
         ON UPDATE CASCADE
         ON DELETE SET NULL,
@@ -290,13 +285,20 @@ CREATE TABLE IF NOT EXISTS Ruangan (
     no_ruangan INTEGER NOT NULL CHECK (no_ruangan >= 1),
     name TEXT NOT NULL,
     id_event TEXT NOT NULL,
-    lapisan INTEGER NOT NULL DEFAULT 1 CHECK (lapisan >= 1), 
+    lapisan INTEGER NOT NULL DEFAULT 1 CHECK (lapisan >= 1),
+    id_tema TEXT NULL,
+    tingkat_kesulitan INTEGER NULL CHECK (
+        tingkat_kesulitan IS NULL OR tingkat_kesulitan BETWEEN 1 AND 3
+    ),
 
     PRIMARY KEY (id_misi, no_ruangan),
     FOREIGN KEY (id_misi) REFERENCES Misi(id_misi)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
     FOREIGN KEY (id_event) REFERENCES Event(id_event)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_tema) REFERENCES Tema(id_tema)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
@@ -306,7 +308,7 @@ CREATE TABLE IF NOT EXISTS Battle (
     id_player TEXT NOT NULL,
     id_event TEXT NOT NULL,
     turn INTEGER NOT NULL DEFAULT 0 CHECK (turn >= 0),
-    status INTEGER NULL CHECK (status IS NULL OR status IN (0, 1)), -- NULL = ongoing, 1 = menang, 0 = kalah
+    status TEXT NOT NULL CHECK (status IN ('victory', 'lose', 'fleed')),
 
     FOREIGN KEY (id_player) REFERENCES Player(id_player)
         ON UPDATE CASCADE

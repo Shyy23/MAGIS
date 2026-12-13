@@ -1,140 +1,104 @@
+"""Menu utama dan alur navigasi awal terminal MAGIS."""
+
 import os
 
 from magis.contracts.errors import (
     DataTidakDitemukan,
-    MagisError,
     SaveSudahAda,
     ValidasiNamaError,
 )
+from magis.ui.credits import jalankan_credits
+from magis.ui.misi import jalankan_daftar_misi
+from magis.ui.prolog import jalankan_prolog
 
 
-def bersihkan_layar():
-    # Membersihkan layar terminal di Windows (cls) maupun Linux/macOS (clear)
+def bersihkan_layar() -> None:
     os.system("cls" if os.name == "nt" else "clear")
 
 
-def tampilkan_header():
-    print("========================================")
-    print("                 MAGIS                  ")
-    print("========================================")
-
-
-def tanya_konfirmasi(pesan):
-    # Mengulang pertanyaan sampai user menjawab y atau n
+def tanya_konfirmasi(pesan, *, tanya=input, tulis=print) -> bool:
     while True:
-        jawaban = input(pesan).strip().lower()
+        jawaban = tanya(pesan).strip().lower()
         if jawaban == "y":
             return True
         if jawaban == "n":
             return False
-        print("[Peringatan] Masukkan 'y' untuk ya atau 'n' untuk tidak.")
+        tulis("[Peringatan] Masukkan 'y' untuk ya atau 'n' untuk tidak.")
 
 
-def tampilkan_info_player(sesi):
-    player = sesi.player
-    if player is None:
-        return
-
-    skills = sorted(sesi.daftar_id_skill())
-    print("\n--- Status Player ---")
-    print(f"Nama   : {player.name} (Lv.{player.level})")
-    print(f"HP/MP  : {player.hp} / {player.mp} | ATK: {player.atk}")
-    print(f"Gold   : {player.gold} | EXP: {player.exp}")
-    print(f"Skill  : {', '.join(skills) if skills else '-'}")
-
-    misi = sesi.misi_aktif
-    if misi is not None:
-        print(f"Misi   : {misi.id_misi} (status={misi.status})")
-
-    ruangan = sesi.ruangan_aktif
-    if ruangan is not None:
-        status_ruangan = 1 if ruangan.status else 0
-        print(
-            f"Ruangan: {ruangan.id_misi} - No.{ruangan.no_ruangan} "
-            f"(status={status_ruangan})"
-        )
-
-
-def menu_sesi_aktif(sesi):
-    # Menu sederhana setelah pemain masuk ke dalam sesi permainan
+def proses_buat_player(sesi, *, timpa=False, tanya=input, tulis=print):
     while True:
-        tampilkan_info_player(sesi)
-        print("\n[1] Simpan Game")
-        print("[0] Kembali ke Menu Utama")
-
-        pilihan = input("Pilih aksi: ").strip()
-        if pilihan == "1":
-            try:
-                sesi.simpan()
-                print("Progress permainan berhasil disimpan.")
-            except MagisError as err:
-                print(f"[Error] {err}")
-        elif pilihan == "0":
-            break
-        else:
-            print("[Peringatan] Pilihan tidak valid. Masukkan 1 atau 0.")
-
-
-def proses_buat_player(sesi, timpa=False):
-    # Meminta nama karakter baru sampai valid atau dibatalkan oleh error save
-    while True:
-        nama = input("Masukkan nama player (maks 20 karakter): ")
+        nama = tanya("Masukkan nama player (maks 20 karakter): ")
         try:
             player = sesi.baru_game(nama, timpa=timpa)
-            print(f"\nKarakter '{player.name}' berhasil dibuat!")
+            tulis(f"\nKarakter '{player.name}' berhasil dibuat!")
             return player
         except ValidasiNamaError as err:
-            print(f"[Peringatan] {err}")
+            tulis(f"[Peringatan] {err}")
         except SaveSudahAda as err:
-            print(f"[Peringatan] {err}")
+            tulis(f"[Peringatan] {err}")
             return None
 
 
-def jalankan_menu(sesi):
+def _mulai_permainan(sesi, player_tersimpan, *, tanya=input, tulis=print) -> None:
+    timpa = False
+    if player_tersimpan is not None:
+        tulis(
+            f"[Peringatan] Save lama ({player_tersimpan.name} - "
+            f"Lv.{player_tersimpan.level}) akan ditimpa."
+        )
+        if not tanya_konfirmasi("Yakin ingin menimpa save lama? (y/n): ", tanya=tanya, tulis=tulis):
+            return
+        timpa = True
+
+    player = proses_buat_player(sesi, timpa=timpa, tanya=tanya, tulis=tulis)
+    if player is None:
+        return
+
+    jalankan_prolog(tanya=tanya, tulis=tulis)
+    jalankan_daftar_misi(player.id_player, misi_repo=sesi.misi_repo, tanya=tanya, tulis=tulis)
+
+
+def _muat_permainan(sesi, *, tanya=input, tulis=print) -> None:
+    try:
+        player = sesi.lanjut()
+    except DataTidakDitemukan as err:
+        tulis(f"[Peringatan] {err}")
+        return
+
+    jalankan_daftar_misi(player.id_player, misi_repo=sesi.misi_repo, tanya=tanya, tulis=tulis)
+
+
+def jalankan_menu(sesi, *, tanya=None, tulis=None) -> None:
+    tanya = input if tanya is None else tanya
+    tulis = print if tulis is None else tulis
+
     bersihkan_layar()
     while True:
         player_tersimpan = sesi.pemain_tersimpan()
-        print()
-        tampilkan_header()
+        tulis("\n========================================")
+        tulis("                 MAGIS                  ")
+        tulis("========================================")
 
         if player_tersimpan is None:
-            # Tampilan saat database masih kosong
-            print("[1] Game Baru")
-            print("[0] Keluar")
-            pilihan = input("Pilih menu: ").strip()
-
-            if pilihan == "1":
-                player = proses_buat_player(sesi, timpa=False)
-                if player is not None:
-                    menu_sesi_aktif(sesi)
-            elif pilihan == "0":
-                print("Sampai jumpa di MAGIS!")
-                break
-            else:
-                print("[Peringatan] Input tidak valid. Pilih angka 1 atau 0.")
+            label_muat = "(belum ada save)"
         else:
-            # Tampilan saat sudah ada data save
-            nama_save = player_tersimpan.name
-            level_save = player_tersimpan.level
-            print(f"[1] Lanjutkan ({nama_save} - Lv.{level_save})")
-            print("[2] Game Baru")
-            print("[0] Keluar")
-            pilihan = input("Pilih menu: ").strip()
+            label_muat = f"({player_tersimpan.name} - Lv.{player_tersimpan.level})"
 
-            if pilihan == "1":
-                try:
-                    sesi.lanjut()
-                    menu_sesi_aktif(sesi)
-                except DataTidakDitemukan as err:
-                    print(f"[Error] {err}")
-            elif pilihan == "2":
-                print(f"[Peringatan] Save lama ({nama_save} - Lv.{level_save}) akan ditimpa.")
-                if tanya_konfirmasi("Yakin ingin menimpa save lama? (y/n): "):
-                    player = proses_buat_player(sesi, timpa=True)
-                    if player is not None:
-                        menu_sesi_aktif(sesi)
-            elif pilihan == "0":
-                print("Sampai jumpa di MAGIS!")
-                break
-            else:
-                print("[Peringatan] Input tidak valid. Pilih angka 1, 2, atau 0.")
+        tulis("[1] Mulai Permainan")
+        tulis(f"[2] Muat Permainan {label_muat}")
+        tulis("[3] Credits")
+        tulis("[0] Keluar")
+
+        pilihan = tanya("Pilih menu: ").strip()
+        if pilihan == "1":
+            _mulai_permainan(sesi, player_tersimpan, tanya=tanya, tulis=tulis)
+        elif pilihan == "2":
+            _muat_permainan(sesi, tanya=tanya, tulis=tulis)
+        elif pilihan == "3":
+            jalankan_credits(tanya=tanya, tulis=tulis)
+        elif pilihan == "0":
+            tulis("Sampai jumpa di MAGIS!")
+            break
+        else:
+            tulis("[Peringatan] Input tidak valid. Pilih angka 1, 2, 3, atau 0.")
