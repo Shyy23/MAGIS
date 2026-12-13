@@ -222,9 +222,26 @@ class Battle:
     turn: int = 0
     status: bool | None = None
 
-@dataclass
+@dataclass(frozen=True)
 class BossAction:
     id_event: str
     id_boss: str
     order: int
 
+# ------------- Hasil dari engine (tidak disimpan di database) ----------------
+@dataclass(frozen=True)
+class HasilLoot:
+    gold: int
+    exp : int
+    id_item: str | None = None
+
+@dataclass(frozen=True)
+class HasilChest:
+    loot: HasilLoot | None #None gadikasih loot kalo udah pernah selesai
+    nama_item: str | None = None
+
+@dataclass(frozen=True)
+class BarisSkill:
+    skill: object  # SkillPlayer
+    status: str    # "dimiliki", "terkunci", "gold_kurang", "bisa_dibuka"
+    alasan: tuple[str, ...] = ()
