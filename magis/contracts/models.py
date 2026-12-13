@@ -233,3 +233,8 @@ class HasilLoot:
     gold: int
     exp : int
     id_item: str | None = None
+
+@dataclass
+class HasilChest:
+    loot: HasilLoot | None #None gadikasih loot kalo udah pernah selesai
+    nama_item: str | None = None
