@@ -41,3 +41,19 @@ class MPKurang(MagisError):
 
 class ItemTidakBerguna(MagisError):
     """Dipakai saat item tidak akan berefek, misalnya HP sudah penuh."""
+
+
+class StatTidakValid(MagisError):
+    """Dipakai saat nama stat bukan hp atau mp."""
+
+
+class JumlahPemulihanTidakValid(MagisError):
+    """Dipakai saat jumlah pemulihan bernilai negatif."""
+
+
+class PilihanRestTidakValid(MagisError):
+    """Dipakai saat pilihan event rest bukan pilihan HP atau MP."""
+
+
+class DatabaseTidakValid(MagisError):
+    """Dipakai saat database tidak lolos pemeriksaan integritas atau skema."""

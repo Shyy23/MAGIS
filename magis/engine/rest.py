@@ -6,7 +6,7 @@ Aturan.value dibaca sebagai PERSEN dari maksimum (25 = 25%), dibulatkan ke bawah
 """
 from __future__ import annotations
 
-from magis.contracts.errors import DataTidakDitemukan, TipeEventSalah
+from magis.contracts.errors import DataTidakDitemukan, PilihanRestTidakValid, TipeEventSalah
 from magis.contracts.models import Ekspedisi, HasilRest, OpsiRest
 from magis.engine.ekspedisi import pulihkan
 
@@ -42,7 +42,7 @@ def istirahat(
     """Terapkan pilihan Rest ke ekspedisi lalu catat ruangan selesai."""
     _cek_tipe(event)
     if pilihan not in PILIHAN_STAT:
-        raise ValueError("pilihan rest harus 0 (HP) atau 1 (MP)")
+        raise PilihanRestTidakValid("pilihan rest harus 0 (HP) atau 1 (MP)")
 
     stat = PILIHAN_STAT[pilihan]
     persen = _persen(event, pilihan, event_repo)

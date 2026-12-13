@@ -52,7 +52,7 @@ def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
         for nomor, (arah, tujuan) in enumerate(jalur, 1):
             tulis(f"[{nomor}] {arah.title()} - {tujuan.name}")
         tulis("[I] Inventori  [S] Status  [B] Buku Skill")
-        tulis("[0] Keluar misi (mulai lagi dari awal)")
+        tulis("[0] Simpan & Keluar ke menu utama")
 
         pilihan = tanya("Pilihan: ").strip().lower()
         if pilihan == "0":
@@ -72,29 +72,72 @@ def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
             tulis("Pilihan tidak valid.")
 
 
+def _siapkan_ekspedisi(id_player, id_misi, lanjutan, ekspedisi_repo, *,
+                       player_repo, misi_repo):
+    if lanjutan is not None:
+        return lanjutan
+    if ekspedisi_repo:
+        ekspedisi_repo.hapus()
+    return mulai_ekspedisi(id_player, id_misi, player_repo=player_repo,
+                           misi_repo=misi_repo)
+
+
+def _proses_ruangan(id_misi, ekspedisi, asal, *, katalog, player_repo, misi_repo,
+                    event_repo, battle_repo, rng, tanya, tulis) -> str | None:
+    """Memainkan ruangan saat ini. Mengembalikan 'kalah'/'kabur' jika ekspedisi berhenti."""
+    ruangan = misi_repo.ambil_ruangan(id_misi, ekspedisi.no_ruangan)
+    hasil = _mainkan(ruangan, ekspedisi, katalog=katalog, player_repo=player_repo,
+                     misi_repo=misi_repo, event_repo=event_repo,
+                     battle_repo=battle_repo, rng=rng, tanya=tanya, tulis=tulis)
+    if hasil == "kalah":
+        return "kalah"
+    if hasil == "kabur":
+        if asal is None:  # tidak ada ruangan sebelumnya
+            return "kabur"
+        ekspedisi.no_ruangan = asal
+    return None
+
+
+def _tampilkan_hadiah_misi(loot, katalog, tanya, tulis) -> None:
+    tulis("\n*** MISI SELESAI ***")
+    if loot:
+        tulis(f"+{loot.gold} gold, +{loot.exp} exp")
+        if loot.id_item:
+            tulis(f"Kamu mendapat: {katalog.ambil_item(loot.id_item).name}")
+    tanya("[Enter] untuk kembali ke Jurnal Misi...")
+
+
 def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, event_repo,
-                       battle_repo, rng, tanya=input, tulis=print) -> str:
+                       battle_repo, rng, ekspedisi_repo=None, lanjutan=None,
+                       tanya=input, tulis=print) -> str:
     """Mengembalikan "selesai", "keluar", "kalah", atau "kabur" (dari ruangan awal)."""
-    ekspedisi = mulai_ekspedisi(id_player, id_misi, player_repo=player_repo,
-                                misi_repo=misi_repo)
+    def hapus_simpanan():
+        if ekspedisi_repo:
+            ekspedisi_repo.hapus()
+
+    ekspedisi = _siapkan_ekspedisi(id_player, id_misi, lanjutan, ekspedisi_repo,
+                                   player_repo=player_repo, misi_repo=misi_repo)
+    mainkan = lanjutan is None
     asal = None
 
     while True:
-        ruangan = misi_repo.ambil_ruangan(id_misi, ekspedisi.no_ruangan)
-        hasil = _mainkan(ruangan, ekspedisi, katalog=katalog, player_repo=player_repo,
-                         misi_repo=misi_repo, event_repo=event_repo,
-                         battle_repo=battle_repo, rng=rng, tanya=tanya, tulis=tulis)
-        if hasil == "kalah":  # ekspedisi dibuang: mulai lagi dengan HP/MP penuh
-            return "kalah"
-        if hasil == "kabur":
-            if asal is None:  # tidak ada ruangan sebelumnya
-                return "kabur"
-            ekspedisi.no_ruangan = asal
+        if mainkan:
+            status_henti = _proses_ruangan(
+                id_misi, ekspedisi, asal, katalog=katalog, player_repo=player_repo,
+                misi_repo=misi_repo, event_repo=event_repo, battle_repo=battle_repo,
+                rng=rng, tanya=tanya, tulis=tulis,
+            )
+            if status_henti:
+                hapus_simpanan()
+                return status_henti
+        mainkan = True
 
         jalur = pilihan_jalur(ekspedisi, misi_repo=misi_repo)
         if not jalur:
             break
 
+        if ekspedisi_repo:  # otomatis tersimpan, aman jika program tertutup
+            ekspedisi_repo.simpan(ekspedisi)
         pilihan = _pilih_jalur(jalur, ekspedisi, katalog=katalog, player_repo=player_repo,
                                tanya=tanya, tulis=tulis)
         if pilihan is None:
@@ -103,12 +146,8 @@ def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, e
         asal = ekspedisi.no_ruangan
         ekspedisi.no_ruangan = pilihan.no_ruangan
 
+    hapus_simpanan()
     loot = selesaikan_misi(id_player, id_misi, katalog=katalog, player_repo=player_repo,
                            misi_repo=misi_repo, rng=rng)
-    tulis("\n*** MISI SELESAI ***")
-    if loot:
-        tulis(f"+{loot.gold} gold, +{loot.exp} exp")
-        if loot.id_item:
-            tulis(f"Kamu mendapat: {katalog.ambil_item(loot.id_item).name}")
-    tanya("[Enter] untuk kembali ke Jurnal Misi...")
+    _tampilkan_hadiah_misi(loot, katalog, tanya, tulis)
     return "selesai"

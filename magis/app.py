@@ -18,11 +18,13 @@ from magis.data.init_db import (
     get_connection,
 )
 from magis.data.repositories import (
+    BattleRepositorySqlite,
     KatalogRepositorySqlite,
     MisiRepositorySqlite,
     EventRepositorySqlite,
     PlayerRepositorySqlite,
 )
+from magis.data.repositories.ekspedisi import EkspedisiRepositoryJson
 from magis.data.seed_loader import muat_seed
 from magis.engine.sesi import SesiGame
 from magis.ui.menu import jalankan_menu
@@ -48,12 +50,16 @@ def jalankan(db_path: Path | str = DEFAULT_DB_PATH) -> None:
         player = PlayerRepositorySqlite(conn, katalog)
         misi = MisiRepositorySqlite(conn, player)
         event = EventRepositorySqlite(conn)
+        battle = BattleRepositorySqlite(conn, player, event)
+        ekspedisi = EkspedisiRepositoryJson(Path(db_path).with_name("ekspedisi.json"))
         sesi = SesiGame(player, misi)
         repo = {
             "katalog": katalog,
             "player_repo": player,
             "misi_repo": misi,
             "event_repo": event,
+            "battle_repo": battle,
+            "ekspedisi_repo": ekspedisi,
             "rng": random.Random(),
         }
         jalankan_menu(sesi, repo=repo)

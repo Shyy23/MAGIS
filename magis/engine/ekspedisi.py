@@ -5,6 +5,7 @@ State ini hidup di memori selama satu ekspedisi; belum disimpan ke database.
 """
 from __future__ import annotations
 
+from magis.contracts.errors import JumlahPemulihanTidakValid, StatTidakValid
 from magis.contracts.models import Ekspedisi
 
 STAT_VALID = ("hp", "mp")
@@ -36,9 +37,9 @@ def pulihkan(ekspedisi: Ekspedisi, stat: str, jumlah: int) -> int:
     Mengembalikan jumlah yang benar-benar bertambah (kelebihan dibuang).
     """
     if stat not in STAT_VALID:
-        raise ValueError(f"stat harus salah satu dari {STAT_VALID}, bukan {stat!r}")
+        raise StatTidakValid(f"stat harus salah satu dari {STAT_VALID}, bukan {stat!r}")
     if jumlah < 0:
-        raise ValueError("jumlah pemulihan tidak boleh negatif")
+        raise JumlahPemulihanTidakValid("jumlah pemulihan tidak boleh negatif")
 
     sekarang = getattr(ekspedisi, stat)
     maks = getattr(ekspedisi, f"{stat}_maks")

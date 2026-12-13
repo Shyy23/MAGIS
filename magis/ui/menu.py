@@ -47,7 +47,9 @@ def _jurnal_misi(sesi, id_player, repo, *, tanya, tulis) -> None:
                                        tanya=tanya, tulis=tulis)
         if id_misi is None or repo is None:
             return
-        jalankan_ekspedisi(id_player, id_misi, tanya=tanya, tulis=tulis, **repo)
+        hasil = jalankan_ekspedisi(id_player, id_misi, tanya=tanya, tulis=tulis, **repo)
+        if hasil == "keluar":  # Simpan & Keluar: ke menu utama
+            return
 
 
 def _mulai_permainan(sesi, player_tersimpan, *, repo=None, tanya=input, tulis=print) -> None:
@@ -65,6 +67,8 @@ def _mulai_permainan(sesi, player_tersimpan, *, repo=None, tanya=input, tulis=pr
     if player is None:
         return
 
+    if repo and repo.get("ekspedisi_repo"):
+        repo["ekspedisi_repo"].hapus()  # simpanan milik karakter lama
     jalankan_prolog(tanya=tanya, tulis=tulis)
     _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
 
@@ -75,6 +79,15 @@ def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> None:
     except DataTidakDitemukan as err:
         tulis(f"[Peringatan] {err}")
         return
+
+    simpanan = None
+    if repo and repo.get("ekspedisi_repo"):
+        simpanan = repo["ekspedisi_repo"].ambil(player.id_player)
+    if simpanan is not None:
+        hasil = jalankan_ekspedisi(player.id_player, simpanan.id_misi, lanjutan=simpanan,
+                                   tanya=tanya, tulis=tulis, **repo)
+        if hasil == "keluar":
+            return
 
     _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
 

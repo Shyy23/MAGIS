@@ -72,7 +72,7 @@ def siapkan_aksi_boss(event, *, event_repo) -> list:
     if event.type != "boss":
         return []
     boss = event_repo.ambil_boss_by_event(event.id_event)
-    return event_repo.daftar_aksi_boss_milik(boss.id_boss)
+    return event_repo.daftar_aksi_by_boss(boss.id_boss)
 
 
 class SesiBattle:
