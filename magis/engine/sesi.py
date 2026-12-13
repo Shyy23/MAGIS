@@ -1,108 +1,111 @@
-import uuid
+from __future__ import annotations
 
-from magis.contracts.errors import DataTidakDitemukan
+from magis.contracts.errors import DataTidakDitemukan, SaveSudahAda, ValidasiNamaError
+from magis.contracts.models import Player, PlayerMisi, PlayerRuangan
+from magis.contracts.repositories import MisiRepository, PlayerRepository
 
 NAMA_MAKS_KARAKTER = 20
-SKILL_AWAL = ["SP01"]
-MISI_AWAL_ID = "M01"
-RUANGAN_AWAL_NO = 1
-
-
-class ValidasiNamaError(Exception):
-    """Error saat nama player kosong, hanya spasi, atau melebihi batas karakter."""
-
-
-class NamaDuplikatError(Exception):
-    """Error saat nama player sudah dipakai di database."""
+SKILL_AWAL = ("SP01",)
 
 
 class SesiGame:
-    """Mengelola logika sesi player: baru_game, lanjut, dan simpan."""
+    """Pengelola siklus sesi satu pemain: game baru, lanjut, dan simpan."""
 
-    def __init__(self, repo):
-        # Menerima objek repository lewat dependency injection (SQLite atau Fake Repo)
-        self.repo = repo
-        self.player = None
-        self.player_aktif = None
+    def __init__(self, player_repo: PlayerRepository, misi_repo: MisiRepository) -> None:
+        self._player_repo = player_repo
+        self._misi_repo = misi_repo
+        self.player: Player | None = None
+        self.misi_aktif: PlayerMisi | None = None
+        self.ruangan_aktif: PlayerRuangan | None = None
 
-    def cek_save_tersedia(self):
-        return self.pemain_tersimpan()
+    def pemain_tersimpan(self) -> Player | None:
+        return self._player_repo.ambil_player_tersimpan()
 
-    def pemain_tersimpan(self):
-        # Mengembalikan dictionary player yang tersimpan atau None jika database kosong
-        return self.repo.pemain_tersimpan()
+    def cek_save_tersedia(self) -> bool:
+        return self.pemain_tersimpan() is not None
 
-    def validasi_nama(self, nama_input):
-        if not isinstance(nama_input, str):
+    def validasi_nama(self, nama: str) -> str:
+        if not isinstance(nama, str):
             raise ValidasiNamaError("Nama tidak boleh kosong atau hanya spasi.")
 
-        nama = nama_input.strip()
-        if nama == "":
+        nama_bersih = nama.strip()
+        if nama_bersih == "":
             raise ValidasiNamaError("Nama tidak boleh kosong atau hanya spasi.")
-        if len(nama) > NAMA_MAKS_KARAKTER:
+        if len(nama_bersih) > NAMA_MAKS_KARAKTER:
             raise ValidasiNamaError(
                 f"Nama terlalu panjang (maksimal {NAMA_MAKS_KARAKTER} karakter)."
             )
-        return nama
+        return nama_bersih
 
-    def baru_game(self, nama, timpa=False, timpa_semua=False):
-        # Validasi nama dilakukan lebih dulu sebelum menghapus save lama
+    def _mulai_sesi(self, player: Player) -> None:
+        self.player = player
+        selesai = self._misi_repo.daftar_misi_selesai(player.id_player)
+
+        misi_terpilih = None
+        for misi in self._misi_repo.daftar_misi():
+            if misi.id_misi in selesai:
+                continue
+            if misi.id_prasyarat is None or misi.id_prasyarat in selesai:
+                misi_terpilih = misi
+                break
+
+        if misi_terpilih is None:
+            self.misi_aktif = None
+            self.ruangan_aktif = None
+            return
+
+        ruangan_awal = self._misi_repo.ambil_ruangan_awal(misi_terpilih.id_misi)
+        self.misi_aktif = PlayerMisi(player.id_player, misi_terpilih.id_misi, status=0)
+        self.ruangan_aktif = PlayerRuangan(
+            player.id_player,
+            misi_terpilih.id_misi,
+            ruangan_awal.no_ruangan,
+            False,
+        )
+
+    def baru_game(self, nama: str, timpa: bool = False) -> Player:
         nama_bersih = self.validasi_nama(nama)
 
-        duplikat = self.repo.cari_nama(nama_bersih)
-        if duplikat is not None and not timpa:
-            raise NamaDuplikatError(
-                f"Nama '{nama_bersih}' sudah digunakan. Pilih nama lain atau timpa save lama."
-            )
+        if self.pemain_tersimpan() is not None:
+            if not timpa:
+                raise SaveSudahAda("Sudah ada save player tersimpan.")
+            self._player_repo.hapus_player()
 
-        # Membuat data awal player memakai struktur dictionary dan list standar
-        player_baru = {
-            "id_player": str(uuid.uuid4()),
-            "name": nama_bersih,
-            "level": 1,
-            "gold": 0,
-            "exp": 0,
-            "hp": 100,
-            "mp": 100,
-            "atk": 10,
-            "skills": list(SKILL_AWAL),
-            "misi": {
-                "id_misi": MISI_AWAL_ID,
-                "status": 0,
-            },
-            "ruangan": {
-                "id_misi": MISI_AWAL_ID,
-                "no_ruangan": RUANGAN_AWAL_NO,
-                "status": 0,
-            },
-        }
+        player = self._player_repo.buat_player(nama_bersih, list(SKILL_AWAL))
+        self._mulai_sesi(player)
+        return player
 
-        if timpa_semua:
-            self.repo.hapus_semua()
-        elif timpa and duplikat is not None:
-            self.repo.hapus(duplikat["id_player"])
-
-        self.repo.buat(player_baru)
-        self.player = player_baru
-        self.player_aktif = player_baru
-        return player_baru
-
-    def lanjut(self):
-        # Memuat data player tersimpan dari repository
-        player = self.repo.pemain_tersimpan()
+    def lanjut(self) -> Player:
+        player = self.pemain_tersimpan()
         if player is None:
             raise DataTidakDitemukan("Belum ada data player tersimpan.")
 
-        self.player = player
-        self.player_aktif = player
+        self._mulai_sesi(player)
         return player
 
-    def simpan(self, player=None):
-        # Menyimpan perubahan data player ke repository
+    def simpan(self, player: Player | None = None) -> None:
         target = player if player is not None else self.player
         if target is None:
             raise DataTidakDitemukan("Tidak ada player aktif untuk disimpan.")
 
-        self.repo.simpan(target)
+        self._player_repo.simpan_player(target)
         self.player = target
-        self.player_aktif = target
+
+    def segarkan_player(self) -> Player:
+        if self.player is None:
+            raise DataTidakDitemukan("Tidak ada player aktif.")
+
+        self.player = self._player_repo.ambil_player(self.player.id_player)
+        return self.player
+
+    def daftar_id_skill(self) -> set[str]:
+        if self.player is None:
+            raise DataTidakDitemukan("Tidak ada player aktif.")
+
+        return self._player_repo.daftar_id_skill(self.player.id_player)
+
+    def ambil_inventori(self) -> dict[str, int]:
+        if self.player is None:
+            raise DataTidakDitemukan("Tidak ada player aktif.")
+
+        return self._player_repo.ambil_inventori(self.player.id_player)
