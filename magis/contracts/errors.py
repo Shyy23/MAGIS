@@ -16,3 +16,10 @@ class GoldKurang(MagisError):
 
 class SkillSudahTerbuka(MagisError):
     """Dipakai saat skill sudah dimiliki player."""
+
+class TipeEventSalah(MagisError):
+    """Dipakai saat event dijalankan oleh handler tipe yang berbeda."""
+
+class SkillTerkunci(MagisError):
+    """Dipakai saat level atau skill prasyarat belum terpenuhi."""
+
