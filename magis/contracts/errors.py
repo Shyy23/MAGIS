@@ -23,3 +23,8 @@ class TipeEventSalah(MagisError):
 class SkillTerkunci(MagisError):
     """Dipakai saat level atau skill prasyarat belum terpenuhi."""
 
+class ValidasiNamaError(MagisError):
+    """Dipakai saat nama kosong, hanya spasi, bukan str, atau lebih dari 20 karakter."""
+
+class SaveSudahAda(MagisError):
+    """Dipakai saat sudah ada save player dan timpa=False."""
