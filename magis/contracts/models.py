@@ -245,3 +245,28 @@ class BarisSkill:
     skill: object  # SkillPlayer
     status: str    # "dimiliki", "terkunci", "gold_kurang", "bisa_dibuka"
     alasan: tuple[str, ...] = ()
+
+@dataclass
+class Ekspedisi:
+    id_player: str
+    id_misi: str
+    no_ruangan: int
+    hp: int
+    mp: int
+    hp_maks: int
+    mp_maks: int
+
+@dataclass(frozen=True)
+class OpsiRest:
+    pilihan: int      # 0 = HP, 1 = MP (sama dengan condition di AturanEvent)
+    stat: str         # "hp" / "mp"
+    persen: int
+
+
+@dataclass(frozen=True)
+class HasilRest:
+    stat: str
+    persen: int
+    dipulihkan: int   # yang benar-benar bertambah
+    sebelum: int
+    sesudah: int

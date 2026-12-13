@@ -1,8 +1,9 @@
 """Logika Buku Skill."""
 from __future__ import annotations
 
-from magis.contracts.models import BarisSkill
 from magis.contracts.errors import SkillTerkunci
+from magis.contracts.models import BarisSkill
+
 
 def _nilai(skill, player, dimiliki, katalog) -> BarisSkill:
     if skill.id_skill in dimiliki:

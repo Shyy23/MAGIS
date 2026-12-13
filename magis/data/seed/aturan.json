@@ -1,5 +1,32 @@
 [
-  {"id_aturan": "A02", "name": "hp_naik_per_level", "value": 10, "effect_type": "hp"},
-  {"id_aturan": "A03", "name": "atk_naik_per_level", "value": 2, "effect_type": "atk"},
-  {"id_aturan": "A04", "name": "damage_jawaban_salah", "value": 10, "effect_type": "hp"}
+  {
+    "id_aturan": "A02",
+    "name": "hp_naik_per_level",
+    "value": 10,
+    "effect_type": "hp"
+  },
+  {
+    "id_aturan": "A03",
+    "name": "atk_naik_per_level",
+    "value": 2,
+    "effect_type": "atk"
+  },
+  {
+    "id_aturan": "A04",
+    "name": "damage_jawaban_salah",
+    "value": 10,
+    "effect_type": "hp"
+  },
+  {
+    "id_aturan": "A05",
+    "name": "rest_pulihkan_hp_persen",
+    "value": 25,
+    "effect_type": "hp"
+  },
+  {
+    "id_aturan": "A06",
+    "name": "rest_pulihkan_mp_persen",
+    "value": 40,
+    "effect_type": "mp"
+  }
 ]

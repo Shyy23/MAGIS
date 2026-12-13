@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import random
+
 from magis.contracts.models import HasilLoot
+
 
 def undi_loot(katalog, id_loot: str, rng: random.Random) -> HasilLoot:
     loot = katalog.ambil_loot(id_loot)
