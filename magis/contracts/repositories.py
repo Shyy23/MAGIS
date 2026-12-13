@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from magis.contracts.models import (
     Aturan,
@@ -37,6 +37,7 @@ from magis.contracts.models import (
 #   menghapus semuanya).
 
 
+@runtime_checkable
 class PlayerRepository(Protocol):
     """Data player: karakter, inventori, dan skill yang dimiliki."""
 
@@ -94,6 +95,7 @@ class PlayerRepository(Protocol):
         ...
 
 
+@runtime_checkable
 class MisiRepository(Protocol):
     """Data misi, navigasi ruangan, dan progres misi player."""
 
@@ -148,6 +150,7 @@ class MisiRepository(Protocol):
         Melempar DataTidakDitemukan jika id_player, id_misi, atau no_ruangan tidak ada."""
         ...
 
+@runtime_checkable
 class EventRepository(Protocol):
     """Data event misi. Hanya dibaca."""
 
@@ -183,6 +186,7 @@ class EventRepository(Protocol):
         ...
 
 
+@runtime_checkable
 class KatalogRepository(Protocol):
     """Pencarian data master yang hanya dibaca."""
 
@@ -251,6 +255,7 @@ class KatalogRepository(Protocol):
         ...
 
 
+@runtime_checkable
 class BattleRepository(Protocol):
     """Riwayat battle player yang sudah berakhir."""
 
