@@ -1,6 +1,7 @@
 """Halaman ekspedisi: memainkan ruangan demi ruangan."""
 from magis.engine.ekspedisi import mulai_ekspedisi
 from magis.engine.ruangan import pilihan_jalur, selesaikan_misi
+from magis.ui.battle import jalankan_battle
 from magis.ui.challenge import jalankan_challenge
 from magis.ui.chest import jalankan_chest
 from magis.ui.inventori import jalankan_inventori
@@ -9,22 +10,9 @@ from magis.ui.skill import jalankan_buku_skill
 from magis.ui.status import jalankan_status
 
 
-def _sementara(event, *, bisa_kabur, tanya, tulis) -> str:
-    """Pengganti Battle sampai modulnya jadi."""
-    tulis(f"({event.type} belum tersedia)")
-    menu = "[M] Anggap berhasil" + ("  [F] Kabur" if bisa_kabur else "")
-    while True:
-        pilihan = tanya(menu + " : ").strip().lower()
-        if pilihan == "m":
-            return "selesai"
-        if pilihan == "f" and bisa_kabur:
-            return "kabur"
-        tulis("Pilihan tidak valid.")
-
-
 def _mainkan(ruangan, ekspedisi, *, katalog, player_repo, misi_repo, event_repo,
-             rng, tanya, tulis) -> str:
-    """Mengembalikan "selesai" atau "kabur"."""
+             battle_repo, rng, tanya, tulis) -> str:
+    """Mengembalikan "selesai", "kabur", atau "kalah"."""
     event = event_repo.ambil_event(ruangan.id_event)
     tulis(f"\n##### {ruangan.name} #####")
 
@@ -44,12 +32,12 @@ def _mainkan(ruangan, ekspedisi, *, katalog, player_repo, misi_repo, event_repo,
         return "selesai"
 
     tulis(event.prolog)
-    if event.type != "flag":
-        hasil = _sementara(event, bisa_kabur=event.type in ("monster", "boss"),
-                           tanya=tanya, tulis=tulis)
-        if hasil == "kabur":
-            tulis("Kamu kabur.")
-            return "kabur"
+    if event.type in ("monster", "boss"):
+        # battle memberi loot dan mencatat ruangan sendiri
+        return jalankan_battle(event, ruangan, ekspedisi, katalog=katalog,
+                               player_repo=player_repo, misi_repo=misi_repo,
+                               event_repo=event_repo, battle_repo=battle_repo,
+                               rng=rng, tanya=tanya, tulis=tulis)
 
     tulis(event.epilog)
     misi_repo.catat_ruangan_selesai(ekspedisi.id_player, ruangan.id_misi, ruangan.no_ruangan)
@@ -85,8 +73,8 @@ def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
 
 
 def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, event_repo,
-                       rng, tanya=input, tulis=print) -> str:
-    """Mengembalikan "selesai", "keluar", atau "kabur" (kabur dari ruangan awal)."""
+                       battle_repo, rng, tanya=input, tulis=print) -> str:
+    """Mengembalikan "selesai", "keluar", "kalah", atau "kabur" (dari ruangan awal)."""
     ekspedisi = mulai_ekspedisi(id_player, id_misi, player_repo=player_repo,
                                 misi_repo=misi_repo)
     asal = None
@@ -94,8 +82,10 @@ def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, e
     while True:
         ruangan = misi_repo.ambil_ruangan(id_misi, ekspedisi.no_ruangan)
         hasil = _mainkan(ruangan, ekspedisi, katalog=katalog, player_repo=player_repo,
-                         misi_repo=misi_repo, event_repo=event_repo, rng=rng,
-                         tanya=tanya, tulis=tulis)
+                         misi_repo=misi_repo, event_repo=event_repo,
+                         battle_repo=battle_repo, rng=rng, tanya=tanya, tulis=tulis)
+        if hasil == "kalah":  # ekspedisi dibuang: mulai lagi dengan HP/MP penuh
+            return "kalah"
         if hasil == "kabur":
             if asal is None:  # tidak ada ruangan sebelumnya
                 return "kabur"

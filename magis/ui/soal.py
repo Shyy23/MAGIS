@@ -23,7 +23,7 @@ def _tampilkan_hasil(hasil, tulis, tunjukkan_kunci: bool) -> None:
 
 
 def jalankan_soal(sesi_soal: SesiSoal, *, tanya=input, tulis=print,
-                  tunjukkan_kunci: bool = True) -> HasilSoal:
+                  tunjukkan_kunci: bool = True, selingan: str | None = None) -> HasilSoal:
     """Menampilkan semua tahap sampai tuntas atau gagal. Mengembalikan HasilSoal.
 
     tunjukkan_kunci: tampilkan jawaban benar setelah salah (bahan belajar). Matikan bila
@@ -31,6 +31,8 @@ def jalankan_soal(sesi_soal: SesiSoal, *, tanya=input, tulis=print,
     """
     while not sesi_soal.selesai:
         tahap = sesi_soal.tahap_sekarang
+        if selingan and sesi_soal.nomor_tahap == sesi_soal.total_tahap:
+            tulis(f"\n{selingan}")
         tulis(f"\n--- Soal, tahap {sesi_soal.nomor_tahap}/{sesi_soal.total_tahap} ---")
         
         ekspresi = sesi_soal.ekspresi_tampil()

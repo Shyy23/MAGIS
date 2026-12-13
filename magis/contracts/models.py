@@ -288,3 +288,15 @@ class HasilSoal:
     @property
     def tuntas(self) -> bool:
         return self.tahap_benar == self.total_tahap
+
+# ------------- Battle (hanya di memori) ----------------
+@dataclass
+class Musuh:
+    name: str
+    level: int
+    hp: int
+    atk: int
+    skills: list[SkillMonster]
+    mp: int = 0
+    is_boss: bool = False
+    debuff: int = 0   # persen pengurang damage akhir
