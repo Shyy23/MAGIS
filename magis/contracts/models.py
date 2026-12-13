@@ -228,3 +228,8 @@ class BossAction:
     id_boss: str
     order: int
 
+@dataclass
+class HasilLoot:
+    gold: int
+    exp : int
+    id_item: str | None = None
