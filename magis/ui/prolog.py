@@ -1,16 +1,35 @@
 """Cutscene awal (prolog) 4 bagian di terminal."""
 
-# (judul, narasi) - teks sementara, ganti dengan naskah asli
+# (judul, narasi) - naskah prolog MAGIS, mudah diedit di satu tempat
 ADEGAN = (
-    ("Sang Suar", "[Narasi bagian 1]"),
-    ("Judul Bagian 2", "[Narasi bagian 2]"),
-    ("Judul Bagian 3", "[Narasi bagian 3]"),
-    ("Judul Bagian 4", "[Narasi bagian 4]"),
+    (
+        "Sang Suar",
+        "Suar kuno di menara Aljabar tiba-tiba meredup. Keseimbangan angka dan "
+        "persamaan di seluruh negeri mulai goyah.",
+    ),
+    (
+        "Jejak di Hutan Persamaan",
+        "Para penjaga hutan menghilang ditelan kabut variabel. Hanya seorang "
+        "petualang yang memahami logika persamaan yang mampu menembusnya.",
+    ),
+    (
+        "Ujian Para Penjaga",
+        "Monster dan penjaga gerbang kini mengunci jalan dengan teka-teki. "
+        "Setiap jawaban tepat menjadi kekuatan, dan kesalahan menguras tenaga.",
+    ),
+    (
+        "Langkah Pertama",
+        "Berbekal tekad dan teknik dasar, perjalananmu dimulai dari gerbang "
+        "Hutan Persamaan untuk menyalakan kembali Sang Suar.",
+    ),
 )
 
 
-def jalankan_prolog(*, tanya=input, tulis=print) -> bool:
+def jalankan_prolog(*, tanya=None, tulis=None) -> bool:
     """True jika dibaca sampai akhir, False jika dilewati."""
+    tanya = input if tanya is None else tanya
+    tulis = print if tulis is None else tulis
+
     posisi = 0
     while posisi < len(ADEGAN):
         judul, narasi = ADEGAN[posisi]

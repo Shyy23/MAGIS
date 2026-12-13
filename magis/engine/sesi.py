@@ -18,6 +18,10 @@ class SesiGame:
         self.misi_aktif: PlayerMisi | None = None
         self.ruangan_aktif: PlayerRuangan | None = None
 
+    @property
+    def misi_repo(self) -> MisiRepository:
+        return self._misi_repo
+
     def pemain_tersimpan(self) -> Player | None:
         return self._player_repo.ambil_player_tersimpan()
 
