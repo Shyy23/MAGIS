@@ -8,6 +8,7 @@ Pembagian tugas:
 
 from __future__ import annotations
 
+import random
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from magis.data.init_db import (
 from magis.data.repositories import (
     KatalogRepositorySqlite,
     MisiRepositorySqlite,
+    EventRepositorYSqlite,
     PlayerRepositorySqlite,
 )
 from magis.data.seed_loader import muat_seed
@@ -45,8 +47,16 @@ def jalankan(db_path: Path | str = DEFAULT_DB_PATH) -> None:
         katalog = KatalogRepositorySqlite(conn)
         player = PlayerRepositorySqlite(conn, katalog)
         misi = MisiRepositorySqlite(conn, player)
+        event = EventRepositorYSqlite(conn)
         sesi = SesiGame(player, misi)
-        jalankan_menu(sesi)
+        repo = {
+            "katalog": katalog,
+            "player_repo": player,
+            "misi_repo": misi,
+            "event_repo": event,
+            "rng": random.Random(),
+        }
+        jalankan_menu(sesi, repo)
 
     finally:
         conn.close()

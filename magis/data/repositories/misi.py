@@ -43,7 +43,7 @@ class MisiRepositorySqlite:
         self.ambil_misi(id_misi)
         # Ruangan awal = nomor paling kecil.
         baris = self._db.execute(
-            f"SELECT {_KOLOM_RUANGAN} FROM Ruangan WHERE id_misi = ? AND type = 'flag'",
+            f"SELECT {_KOLOM_RUANGAN} FROM Ruangan WHERE id_misi = ? ORDER BY no_ruangan LIMIT 1",
             (id_misi,),
         ).fetchone()
         if baris is None:

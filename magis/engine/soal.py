@@ -17,9 +17,6 @@ from magis.contracts.errors import DataTidakDitemukan
 from magis.contracts.models import Soal, TahapanSoal, HasilTahap, HasilSoal
 
 HURUF = ("A", "B", "C", "D")
-@property
-def tuntas(self) -> bool:
-    return self.tahap_benar == self.total_tahap
 
 def opsi_tahap(tahap: TahapanSoal) -> dict[str, str]:
     return {"A": tahap.opsi_a, "B": tahap.opsi_b, "C": tahap.opsi_c, "D": tahap.opsi_d}

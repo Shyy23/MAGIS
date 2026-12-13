@@ -284,3 +284,7 @@ class HasilSoal:
     id_soal: str
     tahap_benar: int
     total_tahap: int
+
+    @property
+    def tuntas(self) -> bool:
+        return self.tahap_benar == self.total_tahap

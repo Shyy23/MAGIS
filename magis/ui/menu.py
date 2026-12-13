@@ -10,6 +10,7 @@ from magis.contracts.errors import (
 from magis.ui.credits import jalankan_credits
 from magis.ui.misi import jalankan_daftar_misi
 from magis.ui.prolog import jalankan_prolog
+from magis.ui.ruangan import jalankan_ekspedisi
 
 
 def bersihkan_layar() -> None:
@@ -40,7 +41,16 @@ def proses_buat_player(sesi, *, timpa=False, tanya=input, tulis=print):
             return None
 
 
-def _mulai_permainan(sesi, player_tersimpan, *, tanya=input, tulis=print) -> None:
+def _jurnal_misi(sesi, id_player, repo, *, tanya, tulis) -> None:
+    while True:
+        id_misi = jalankan_daftar_misi(id_player, misi_repo=sesi.misi_repo,
+                                       tanya=tanya, tulis=tulis)
+        if id_misi is None or repo is None:
+            return
+        jalankan_ekspedisi(id_player, id_misi, tanya=tanya, tulis=tulis, **repo)
+
+
+def _mulai_permainan(sesi, player_tersimpan, *, repo=None, tanya=input, tulis=print) -> None:
     timpa = False
     if player_tersimpan is not None:
         tulis(
@@ -56,20 +66,20 @@ def _mulai_permainan(sesi, player_tersimpan, *, tanya=input, tulis=print) -> Non
         return
 
     jalankan_prolog(tanya=tanya, tulis=tulis)
-    jalankan_daftar_misi(player.id_player, misi_repo=sesi.misi_repo, tanya=tanya, tulis=tulis)
+    _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
 
 
-def _muat_permainan(sesi, *, tanya=input, tulis=print) -> None:
+def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> None:
     try:
         player = sesi.lanjut()
     except DataTidakDitemukan as err:
         tulis(f"[Peringatan] {err}")
         return
 
-    jalankan_daftar_misi(player.id_player, misi_repo=sesi.misi_repo, tanya=tanya, tulis=tulis)
+    _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
 
 
-def jalankan_menu(sesi, *, tanya=None, tulis=None) -> None:
+def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
     tanya = input if tanya is None else tanya
     tulis = print if tulis is None else tulis
 
@@ -92,9 +102,9 @@ def jalankan_menu(sesi, *, tanya=None, tulis=None) -> None:
 
         pilihan = tanya("Pilih menu: ").strip()
         if pilihan == "1":
-            _mulai_permainan(sesi, player_tersimpan, tanya=tanya, tulis=tulis)
+            _mulai_permainan(sesi, player_tersimpan, repo=repo, tanya=tanya, tulis=tulis)
         elif pilihan == "2":
-            _muat_permainan(sesi, tanya=tanya, tulis=tulis)
+            _muat_permainan(sesi, repo=repo, tanya=tanya, tulis=tulis)
         elif pilihan == "3":
             jalankan_credits(tanya=tanya, tulis=tulis)
         elif pilihan == "0":
