@@ -101,43 +101,64 @@ def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> bool:
     return _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
 
 
+def _tampilkan_menu(player_tersimpan, tulis) -> None:
+    tulis("\n========================================")
+    tulis("                 MAGIS                  ")
+    tulis("========================================")
+
+    label_muat = (
+        "(belum ada save)"
+        if player_tersimpan is None
+        else f"({player_tersimpan.name} - Lv.{player_tersimpan.level})"
+    )
+
+    tulis("[1] Mulai Permainan")
+    tulis(f"[2] Muat Permainan {label_muat}")
+    tulis("[3] Credits")
+    tulis("[0] Keluar")
+
+
+def _tampilkan_menu(player_tersimpan, tulis) -> None:
+    tulis("\n========================================")
+    tulis("                 MAGIS                  ")
+    tulis("========================================")
+
+    label_muat = (
+        "(belum ada save)"
+        if player_tersimpan is None
+        else f"({player_tersimpan.name} - Lv.{player_tersimpan.level})"
+    )
+
+    tulis("[1] Mulai Permainan")
+    tulis(f"[2] Muat Permainan {label_muat}")
+    tulis("[3] Credits")
+    tulis("[0] Keluar")
+
+
 def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
-    tanya = input if tanya is None else tanya
-    tulis = print if tulis is None else tulis
+    tanya = tanya or input
+    tulis = tulis or print
 
     bersih = True
     while True:
         if bersih:  # tidak dibersihkan jika baru ada pesan peringatan yang perlu dibaca
             bersihkan_layar()
         bersih = True
+
         player_tersimpan = sesi.pemain_tersimpan()
-        tulis("\n========================================")
-        tulis("                 MAGIS                  ")
-        tulis("========================================")
+        _tampilkan_menu(player_tersimpan, tulis)
 
-        if player_tersimpan is None:
-            label_muat = "(belum ada save)"
-        else:
-            label_muat = f"({player_tersimpan.name} - Lv.{player_tersimpan.level})"
-
-        tulis("[1] Mulai Permainan")
-        tulis(f"[2] Muat Permainan {label_muat}")
-        tulis("[3] Credits")
-        tulis("[0] Keluar")
+        aksi_menu = {
+            "1": lambda p=player_tersimpan: _mulai_permainan(sesi, p, repo=repo, tanya=tanya, tulis=tulis),
+            "2": lambda: _muat_permainan(sesi, repo=repo, tanya=tanya, tulis=tulis),
+            "3": lambda: jalankan_credits(tanya=tanya, tulis=tulis),
+            "0": lambda: (tulis("Sampai jumpa di MAGIS!"), True)[1],
+        }
 
         pilihan = tanya("Pilih menu: ").strip()
-        if pilihan in ("1", "2"):
-            if pilihan == "1":
-                tamat = _mulai_permainan(sesi, player_tersimpan, repo=repo, tanya=tanya, tulis=tulis)
-            else:
-                tamat = _muat_permainan(sesi, repo=repo, tanya=tanya, tulis=tulis)
-            if tamat:  # misi terakhir selesai: game ditutup
-                break
-        elif pilihan == "3":
-            jalankan_credits(tanya=tanya, tulis=tulis)
-        elif pilihan == "0":
-            tulis("Sampai jumpa di MAGIS!")
-            break
-        else:
+        aksi = aksi_menu.get(pilihan)
+        if aksi is None:
             tulis("[Peringatan] Input tidak valid. Pilih angka 1, 2, 3, atau 0.")
             bersih = False
+        elif aksi():
+            break
