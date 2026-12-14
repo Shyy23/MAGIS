@@ -1218,5 +1218,95 @@
     "opsi_c": "x = 36",
     "opsi_d": "x = 5",
     "kunci_jawaban": "A"
+  },
+  {
+    "id_soal": "S065",
+    "no_tahap": 1,
+    "perintah": "Ukiran pertama berpendar dan berbisik: 'Lepaskan x dari ikatan koefisiennya.' Rapalkan mantra pembagi: bagi kedua ruas dengan 6 agar x berdiri sendiri. Berapa nilai x?",
+    "opsi_a": "x = 48",
+    "opsi_b": "x = 9",
+    "opsi_c": "x = 324",
+    "opsi_d": "x = 60",
+    "kunci_jawaban": "B"
+  },
+  {
+    "id_soal": "S066",
+    "no_tahap": 1,
+    "perintah": "Ukiran kedua bergetar dan menuntut dua mantra berurutan. Pertama, bisikkan mantra penyingkir: kurangi kedua ruas dengan 6 untuk melenyapkan konstanta. Kedua, rapalkan mantra pembagi: bagi kedua ruas dengan 7 hingga x tersingkap. Berapa nilai x?",
+    "opsi_a": "x = 56",
+    "opsi_b": "x = 68",
+    "opsi_c": "x = 8",
+    "opsi_d": "x = 9",
+    "kunci_jawaban": "C"
+  },
+  {
+    "id_soal": "S067",
+    "no_tahap": 1,
+    "perintah": "Ukiran terakhir menyatukan dua persamaan dan memakai nilai x yang sama dengan ukiran kedua. Panggil roh penyubstitusi: temukan x dari persamaan pertama, lalu tempatkan nilainya ke x + y = 19 agar y menyingkap diri. Berapa nilai y?",
+    "opsi_a": "y = 11",
+    "opsi_b": "y = 8",
+    "opsi_c": "y = 27",
+    "opsi_d": "y = 13",
+    "kunci_jawaban": "A"
+  },
+  {
+    "id_soal": "S068",
+    "no_tahap": 1,
+    "perintah": "Rapalkan mantra penguraian: kalikan 2 ke setiap suku di dalam kurung. Bentuk apa yang muncul?",
+    "opsi_a": "2x + 3 + 4 = 24",
+    "opsi_b": "2x + 6 - 4 = 24",
+    "opsi_c": "2x + 6 + 4 = 24",
+    "opsi_d": "2x + 6 + 4 = 28",
+    "kunci_jawaban": "C"
+  },
+  {
+    "id_soal": "S068",
+    "no_tahap": 2,
+    "perintah": "Ucapkan mantra penyatu: satukan konstanta 6 dan 4, lalu kurangi kedua ruas dengan 10. Persamaan apa yang tersisa?",
+    "opsi_a": "2x = 14",
+    "opsi_b": "2x = 24",
+    "opsi_c": "2x = 10",
+    "opsi_d": "2x = 34",
+    "kunci_jawaban": "A"
+  },
+  {
+    "id_soal": "S068",
+    "no_tahap": 3,
+    "perintah": "Mantra penutup, padamkan api: bagi kedua ruas dengan 2 agar x tersingkap. Berapa nilai x?",
+    "opsi_a": "x = 14",
+    "opsi_b": "x = 12",
+    "opsi_c": "x = 5",
+    "opsi_d": "x = 7",
+    "kunci_jawaban": "D"
+  },
+  {
+    "id_soal": "S069",
+    "no_tahap": 1,
+    "perintah": "Cengkeraman naga mengikat dua persamaan sekaligus! Mulailah dari persamaan pertama dan bisikkan mantra penyingkir: kurangi kedua ruas dengan 8. Persamaan apa yang tersisa?",
+    "opsi_a": "5x = 46",
+    "opsi_b": "5x = 30",
+    "opsi_c": "5x = 38",
+    "opsi_d": "5x = 22",
+    "kunci_jawaban": "B"
+  },
+  {
+    "id_soal": "S069",
+    "no_tahap": 2,
+    "perintah": "Rapalkan mantra pembagi: bagi kedua ruas dengan 5 agar x berdiri sendiri. Berapa nilai x?",
+    "opsi_a": "x = 25",
+    "opsi_b": "x = 150",
+    "opsi_c": "x = 7",
+    "opsi_d": "x = 6",
+    "kunci_jawaban": "D"
+  },
+  {
+    "id_soal": "S069",
+    "no_tahap": 3,
+    "perintah": "Mantra penutup, panggil roh penyubstitusi: tempatkan nilai x tadi ke persamaan x + y = 14, lalu selesaikan untuk y. Berapa nilai y?",
+    "opsi_a": "y = 20",
+    "opsi_b": "y = 14",
+    "opsi_c": "y = 8",
+    "opsi_d": "y = 6",
+    "kunci_jawaban": "C"
   }
 ]

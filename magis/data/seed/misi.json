@@ -32,7 +32,7 @@
   {
     "id_misi": "M04",
     "name": "Gua Persamaan",
-    "description": "Telusuri gua yang gelap, jawab teka-teki di dindingnya, dan kalahkan penjaga di ujung gua.",
+    "description": "Masuki gua yang gelap dan pilih satu dari tiga jalur: peti batu, lorong monster, atau dinding teka-teki. Setelah itu, putuskan apakah beristirahat dulu atau langsung menghadapi penjaga elit di ujung gua.",
     "type": "eksplorasi",
     "min_level": 7,
     "max_level": 9,
@@ -42,7 +42,7 @@
   {
     "id_misi": "M05",
     "name": "Sarang Naga Persamaan",
-    "description": "Hadapi raja naga di puncak gua dan pecahkan teka-teki terakhirnya.",
+    "description": "Hadapi Raja Naga Persamaan di puncak gua, pecahkan teka-teki terakhirnya, dan rebut Pecahan Suar Aljabar untuk menyalakan kembali Sang Suar.",
     "type": "boss",
     "min_level": 10,
     "max_level": 10,

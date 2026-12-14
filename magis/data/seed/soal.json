@@ -510,5 +510,45 @@
     "ekspresi_soal": "6(x + 2) + 4 = 52",
     "jenis": "event",
     "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S065",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Ukiran pertama hanya mengikat x dengan koefisien. Bagi kedua ruas dengan 6 untuk melepaskannya: x = 54 : 6 = 9.",
+    "ekspresi_soal": "6x = 54",
+    "jenis": "event",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S066",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Ukiran kedua memuat konstanta dan koefisien. Kurangi kedua ruas dengan 6 sehingga 7x = 56, lalu bagi kedua ruas dengan 7: x = 56 : 7 = 8.",
+    "ekspresi_soal": "7x + 6 = 62",
+    "jenis": "event",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S067",
+    "id_tema": "T02",
+    "penjelasan_lengkap": "Pola yang ditemukan: jika ada konstanta pada persamaan, hilangkan lebih dulu dengan operasi kebalikan pada kedua ruas, lalu bagi kedua ruas dengan koefisien x. Jika ada dua persamaan, selesaikan persamaan yang hanya memuat satu variabel terlebih dahulu, kemudian substitusikan nilainya ke persamaan yang lain. Contohnya, 2x + 5 = 17 menjadi 2x = 12, kemudian x = 6; pada x + y = 10, substitusi x = 6 memberi 6 + y = 10 sehingga y = 4. Langkah yang sama berlaku pada tiga ukiran di ruangan ini.",
+    "ekspresi_soal": "7x + 6 = 62\nx + y = 19",
+    "jenis": "event",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S068",
+    "id_tema": "T01",
+    "jenis": "event",
+    "tingkat_kesulitan": 3,
+    "ekspresi_soal": "2(x + 3) + 4 = 24",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 2(x + 3) menjadi 2x + 6. Persamaan berubah menjadi 2x + 6 + 4 = 24. Gabungkan konstanta 6 dan 4, lalu kurangi kedua ruas dengan 10 sehingga 2x = 14. Terakhir, bagi kedua ruas dengan 2: x = 14 : 2 = 7."
+  },
+  {
+    "id_soal": "S069",
+    "id_tema": "T02",
+    "jenis": "event",
+    "tingkat_kesulitan": 3,
+    "ekspresi_soal": "5x + 8 = 38\nx + y = 14",
+    "penjelasan_lengkap": "Selesaikan persamaan yang hanya memuat satu variabel lebih dulu. Kurangi kedua ruas pada 5x + 8 = 38 dengan 8 sehingga 5x = 30, lalu bagi kedua ruas dengan 5: x = 30 : 5 = 6. Substitusikan x = 6 ke x + y = 14 sehingga 6 + y = 14, lalu kurangi kedua ruas dengan 6: y = 14 - 6 = 8."
   }
 ]

@@ -109,7 +109,7 @@
     "gold_min": 32,
     "gold_max": 48,
     "exp": 0,
-    "chance_drop": 0.0
+    "chance_drop": 1.0
   },
   {
     "id_loot": "L02_challenge",

@@ -57,40 +57,40 @@
   },
   {
     "id_event": "E09",
-    "name": "Gerbang Ruang Bawah Tanah",
-    "prolog": "Lorong dungeon berakhir pada pintu batu berlapis. Debu menutupi rangkaian simbol di dinding, sementara mekanisme penguncinya tersusun dari beberapa bagian. Perhatikan perubahan pada setiap persamaan dan temukan langkah yang membuat mekanisme itu bergerak.",
-    "epilog": "Dua lapis mekanisme telah bergeser. Satu pengunci terakhir masih menahan pintu ruang bawah tanah.",
+    "name": "Gerbang Gua",
+    "prolog": "Mulut gua menganga di hadapanmu, gelap dan lembap. Di dalamnya terbentang tiga jalur: sebuah peti batu di sisi barat, lorong berisi monster di sisi utara, dan dinding berukir teka-teki di sisi timur. Pilih satu jalur yang paling sesuai dengan strateginya.",
+    "epilog": "Kamu menyalakan obor dan melangkah masuk ke dalam gua.",
+    "type": "flag",
+    "id_loot": null
+  },
+  {
+    "id_event": "E10",
+    "name": "Dinding Teka-teki",
+    "prolog": "Tiga ukiran bercahaya redup muncul di dinding gua. Tiap ukiran hanya bisa dijawab satu kali dan tidak bisa diulang. Jawaban yang salah membuat hadiahmu berkurang, tetapi dinding tetap bergeser ke ukiran berikutnya.",
+    "epilog": "Dua ukiran pertama telah menyala. Ukiran terakhir menyimpan dua persamaan yang memakai nilai x dari ukiran kedua.",
     "type": "challenge",
     "id_loot": "L04_challenge"
   },
   {
-    "id_event": "E10",
-    "name": "Lorong Kiri",
-    "prolog": "Seekor monster besar menghadang di lorong kiri.",
-    "epilog": "Lorong kiri kembali sunyi.",
-    "type": "monster",
-    "id_loot": "L04_monster"
-  },
-  {
     "id_event": "E11",
-    "name": "Lorong Kanan",
-    "prolog": "Sekawanan monster bersembunyi di lorong kanan.",
-    "epilog": "Lorong kanan aman kembali.",
+    "name": "Lorong Monster",
+    "prolog": "Sekawanan monster bersembunyi di lorong utara. Kalahkan mereka satu per satu.",
+    "epilog": "Lorong kembali sunyi. Dua jalan terbuka di depanmu.",
     "type": "monster",
     "id_loot": "L04_monster"
   },
   {
     "id_event": "E12",
     "name": "Peti Batu",
-    "prolog": "Di sudut lorong gua berdiri sebuah peti batu. Kunci pada tutupnya sudah aus dimakan waktu dan tinggal dibuka.",
-    "epilog": "Peti batu terbuka dan isinya jadi milikmu.",
+    "prolog": "Di sisi barat gua berdiri sebuah peti batu. Kunci pada tutupnya sudah aus dimakan waktu dan tinggal dibuka.",
+    "epilog": "Peti batu terbuka dan isinya jadi milikmu. Dua jalan terbuka di depanmu.",
     "type": "chest",
     "id_loot": "L04_chest"
   },
   {
     "id_event": "E13",
     "name": "Penjaga Elit Gua",
-    "prolog": "Seorang ksatria penjaga gua menghalangi jalan menuju bendera. Kalahkan dia.",
+    "prolog": "Seorang ksatria penjaga gua menghalangi jalan menuju bendera. Kalahkan dia untuk menyelesaikan penjelajahan gua.",
     "epilog": "Ksatria itu tumbang dan jalan terbuka.",
     "type": "monster",
     "id_loot": "L04_elite"
@@ -106,8 +106,8 @@
   {
     "id_event": "E15",
     "name": "Raja Naga Persamaan",
-    "prolog": "Di ruang terdalam dungeon, seekor naga menjaga gerbang menuju inti reruntuhan. Gema suaranya memenuhi ruangan ketika ia menguji kemampuanmu. Tetap tenang dan selesaikan setiap langkah dengan teliti.",
-    "epilog": "Cahaya pada sisik sang naga meredup. Ruang terdalam kembali sunyi dan jalan menuju inti dungeon terbuka.",
+    "prolog": "Di ruang terdalam dungeon, seekor naga melingkar menjaga gerbang menuju inti reruntuhan. Di balik cakarnya, sebuah pecahan cahaya berdenyut: Pecahan Suar Aljabar yang kamu cari. Gema suara sang naga memenuhi ruangan ketika ia menguji seluruh kemampuanmu, dari tanda kurung, persamaan dua langkah, hingga dua persamaan yang saling terhubung. Tetap tenang dan selesaikan setiap langkah dengan teliti.",
+    "epilog": "Cahaya pada sisik sang naga meredup, lalu tubuhnya luruh menjadi debu berkilau. Pecahan Suar Aljabar melayang ke tanganmu. Jalan menuju menara Aljabar kini terbuka.",
     "type": "boss",
     "id_loot": "L05_boss"
   },
@@ -262,5 +262,29 @@
     "epilog": "Pusaran mana mereda dan aula kembali hening sesaat.",
     "type": "action",
     "id_loot": null
+  },
+  {
+    "id_event": "E35",
+    "name": "Celah Istirahat",
+    "type": "rest",
+    "id_loot": null,
+    "prolog": "Di sebuah celah gua yang kering, sisa api unggun penjelajah terdahulu masih menyala kecil. Beristirahatlah sebelum menghadapi penjaga di ujung gua.",
+    "epilog": "Tenagamu pulih. Penjaga gua menunggu di depan."
+  },
+  {
+    "id_event": "E36",
+    "name": "Napas Api Variabel",
+    "type": "action",
+    "id_loot": null,
+    "prolog": "Sang naga menarik napas panjang. Napas api berbentuk persamaan bertanda kurung menyembur ke arahmu. Padamkan api itu dengan menguraikannya dengan benar!",
+    "epilog": "Api persamaan padam dan asapnya memudar."
+  },
+  {
+    "id_event": "E37",
+    "name": "Cengkeraman Dua Persamaan",
+    "type": "action",
+    "id_loot": null,
+    "prolog": "Cakar sang naga mencengkeram dua persamaan sekaligus dan mulai menyedot mana-mu. Lepaskan cengkeraman itu dengan mencari x lebih dulu, lalu substitusikan ke persamaan kedua!",
+    "epilog": "Cengkeraman terlepas dan mana-mu berhenti terkuras."
   }
 ]

@@ -35,16 +35,6 @@
     "condition": false
   },
   {
-    "id_event": "E09",
-    "id_aturan": "A04",
-    "condition": true
-  },
-  {
-    "id_event": "E10",
-    "id_aturan": "A04",
-    "condition": false
-  },
-  {
     "id_event": "E11",
     "id_aturan": "A04",
     "condition": false
@@ -181,6 +171,36 @@
   },
   {
     "id_event": "E34",
+    "id_aturan": "A08",
+    "condition": false
+  },
+  {
+    "id_event": "E09",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E10",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E35",
+    "id_aturan": "A05",
+    "condition": false
+  },
+  {
+    "id_event": "E35",
+    "id_aturan": "A06",
+    "condition": true
+  },
+  {
+    "id_event": "E36",
+    "id_aturan": "A07",
+    "condition": false
+  },
+  {
+    "id_event": "E37",
     "id_aturan": "A08",
     "condition": false
   }

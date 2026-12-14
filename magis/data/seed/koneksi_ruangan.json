@@ -87,19 +87,37 @@
     "id_misi": "M04",
     "no_ruangan_asal": 1,
     "no_ruangan_tujuan": 3,
+    "direction": "utara"
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan_asal": 1,
+    "no_ruangan_tujuan": 4,
     "direction": "timur"
   },
   {
     "id_misi": "M04",
     "no_ruangan_asal": 2,
-    "no_ruangan_tujuan": 4,
+    "no_ruangan_tujuan": 5,
+    "direction": "utara"
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan_asal": 2,
+    "no_ruangan_tujuan": 6,
+    "direction": "timur"
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan_asal": 3,
+    "no_ruangan_tujuan": 5,
     "direction": "utara"
   },
   {
     "id_misi": "M04",
     "no_ruangan_asal": 3,
-    "no_ruangan_tujuan": 4,
-    "direction": "utara"
+    "no_ruangan_tujuan": 6,
+    "direction": "timur"
   },
   {
     "id_misi": "M04",
@@ -109,8 +127,20 @@
   },
   {
     "id_misi": "M04",
+    "no_ruangan_asal": 4,
+    "no_ruangan_tujuan": 6,
+    "direction": "timur"
+  },
+  {
+    "id_misi": "M04",
     "no_ruangan_asal": 5,
     "no_ruangan_tujuan": 6,
+    "direction": "utara"
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan_asal": 6,
+    "no_ruangan_tujuan": 7,
     "direction": "utara"
   },
   {

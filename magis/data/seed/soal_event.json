@@ -15,28 +15,8 @@
     "order": 3
   },
   {
-    "id_event": "E09",
-    "id_soal": "S026",
-    "order": 1
-  },
-  {
-    "id_event": "E09",
-    "id_soal": "S027",
-    "order": 2
-  },
-  {
-    "id_event": "E09",
-    "id_soal": "S028",
-    "order": 3
-  },
-  {
     "id_event": "E04",
     "id_soal": "S029",
-    "order": 1
-  },
-  {
-    "id_event": "E15",
-    "id_soal": "S060",
     "order": 1
   },
   {
@@ -77,6 +57,31 @@
   {
     "id_event": "E34",
     "id_soal": "S064",
+    "order": 1
+  },
+  {
+    "id_event": "E10",
+    "id_soal": "S065",
+    "order": 1
+  },
+  {
+    "id_event": "E10",
+    "id_soal": "S066",
+    "order": 2
+  },
+  {
+    "id_event": "E10",
+    "id_soal": "S067",
+    "order": 3
+  },
+  {
+    "id_event": "E36",
+    "id_soal": "S068",
+    "order": 1
+  },
+  {
+    "id_event": "E37",
+    "id_soal": "S069",
     "order": 1
   }
 ]

@@ -137,42 +137,51 @@
   {
     "id_misi": "M04",
     "no_ruangan": 2,
-    "name": "Lorong Kiri",
-    "id_event": "E10",
+    "name": "Peti Batu",
+    "id_event": "E12",
     "lapisan": 2,
-    "id_tema": "T01",
-    "tingkat_kesulitan": 2
+    "id_tema": null,
+    "tingkat_kesulitan": null
   },
   {
     "id_misi": "M04",
     "no_ruangan": 3,
-    "name": "Lorong Kanan",
+    "name": "Lorong Monster",
     "id_event": "E11",
     "lapisan": 2,
     "id_tema": "T01",
-    "tingkat_kesulitan": 2
+    "tingkat_kesulitan": 3
   },
   {
     "id_misi": "M04",
     "no_ruangan": 4,
-    "name": "Peti Batu",
-    "id_event": "E12",
+    "name": "Dinding Teka-teki",
+    "id_event": "E10",
+    "lapisan": 2,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 5,
+    "name": "Celah Istirahat",
+    "id_event": "E35",
     "lapisan": 3,
     "id_tema": null,
     "tingkat_kesulitan": null
   },
   {
     "id_misi": "M04",
-    "no_ruangan": 5,
+    "no_ruangan": 6,
     "name": "Penjaga Elit",
     "id_event": "E13",
     "lapisan": 4,
     "id_tema": "T01",
-    "tingkat_kesulitan": 2
+    "tingkat_kesulitan": 3
   },
   {
     "id_misi": "M04",
-    "no_ruangan": 6,
+    "no_ruangan": 7,
     "name": "Bendera Gua",
     "id_event": "E14",
     "lapisan": 5,
