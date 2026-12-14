@@ -12,7 +12,7 @@ def buka_chest(event, ruangan, id_player, *, katalog, player_repo, misi_repo, rn
     nama_item = None
     if event.id_loot and boleh_loot_ruangan(misi_repo, id_player, ruangan):
         loot = undi_loot(katalog, event.id_loot, rng)
-        beri_loot(player_repo, id_player, loot)
+        beri_loot(player_repo, id_player, loot, katalog=katalog)
         if loot.id_item:
             nama_item = katalog.ambil_item(loot.id_item).name
 

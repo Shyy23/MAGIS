@@ -8,7 +8,7 @@
   {
     "id_aturan": "A03",
     "name": "atk_naik_per_level",
-    "value": 2,
+    "value": 1,
     "effect_type": "atk"
   },
   {

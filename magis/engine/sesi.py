@@ -5,7 +5,7 @@ from magis.contracts.models import Player, PlayerMisi, PlayerRuangan
 from magis.contracts.repositories import MisiRepository, PlayerRepository
 
 NAMA_MAKS_KARAKTER = 20
-SKILL_AWAL = ("SP01",)
+SKILL_AWAL = ("SP01", "SP02")  # Fireball dan Ice Spear: tidak ada skill tanpa MP
 
 
 class SesiGame:

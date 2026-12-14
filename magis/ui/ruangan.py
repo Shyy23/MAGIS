@@ -1,5 +1,5 @@
 """Halaman ekspedisi: memainkan ruangan demi ruangan."""
-from magis.engine.ekspedisi import mulai_ekspedisi
+from magis.engine.ekspedisi import mulai_ekspedisi, selaraskan_stat
 from magis.engine.ruangan import pilihan_jalur, selesaikan_misi
 from magis.ui.battle import jalankan_battle
 from magis.ui.challenge import jalankan_challenge
@@ -24,7 +24,8 @@ def _mainkan(ruangan, ekspedisi, *, katalog, player_repo, misi_repo, event_repo,
     if event.type == "challenge":
         jalankan_challenge(event, ruangan, ekspedisi.id_player, katalog=katalog,
                            player_repo=player_repo, misi_repo=misi_repo,
-                           event_repo=event_repo, rng=rng, tanya=tanya, tulis=tulis)
+                           event_repo=event_repo, rng=rng, ekspedisi=ekspedisi,
+                           tanya=tanya, tulis=tulis)
         return "selesai"
     if event.type == "rest":
         jalankan_rest(event, ruangan, ekspedisi, event_repo=event_repo,
@@ -82,13 +83,28 @@ def _siapkan_ekspedisi(id_player, id_misi, lanjutan, ekspedisi_repo, *,
                            misi_repo=misi_repo)
 
 
+def _umumkan_naik_level(level_lama, id_player, player_repo, tulis, ekspedisi=None) -> None:
+    """Jika level bertambah: umumkan dan (di dalam ekspedisi) selaraskan HP/MP berjalan."""
+    player = player_repo.ambil_player(id_player)
+    if player.level == level_lama:
+        return
+    tulis(f"\n*** NAIK LEVEL! Lv.{level_lama} -> Lv.{player.level} ***")
+    tulis(f"HP maks {player.hp} | MP maks {player.mp} | ATK {player.atk}")
+    if ekspedisi is not None:
+        tambah = selaraskan_stat(ekspedisi, player)
+        if tambah:
+            tulis(f"HP kamu bertambah {tambah} (sekarang {ekspedisi.hp}/{ekspedisi.hp_maks}).")
+
+
 def _proses_ruangan(id_misi, ekspedisi, asal, *, katalog, player_repo, misi_repo,
                     event_repo, battle_repo, rng, tanya, tulis) -> str | None:
     """Memainkan ruangan saat ini. Mengembalikan 'kalah'/'kabur' jika ekspedisi berhenti."""
     ruangan = misi_repo.ambil_ruangan(id_misi, ekspedisi.no_ruangan)
+    level_lama = player_repo.ambil_player(ekspedisi.id_player).level
     hasil = _mainkan(ruangan, ekspedisi, katalog=katalog, player_repo=player_repo,
                      misi_repo=misi_repo, event_repo=event_repo,
                      battle_repo=battle_repo, rng=rng, tanya=tanya, tulis=tulis)
+    _umumkan_naik_level(level_lama, ekspedisi.id_player, player_repo, tulis, ekspedisi)
     if hasil == "kalah":
         return "kalah"
     if hasil == "kabur":
@@ -98,12 +114,14 @@ def _proses_ruangan(id_misi, ekspedisi, asal, *, katalog, player_repo, misi_repo
     return None
 
 
-def _tampilkan_hadiah_misi(loot, katalog, tanya, tulis) -> None:
+def _tampilkan_hadiah_misi(loot, katalog, tanya, tulis, setelah_hadiah=None) -> None:
     tulis("\n*** MISI SELESAI ***")
     if loot:
         tulis(f"+{loot.gold} gold, +{loot.exp} exp")
         if loot.id_item:
             tulis(f"Kamu mendapat: {katalog.ambil_item(loot.id_item).name}")
+    if setelah_hadiah:
+        setelah_hadiah()
     tanya("[Enter] untuk kembali ke Jurnal Misi...")
 
 
@@ -147,7 +165,10 @@ def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, e
         ekspedisi.no_ruangan = pilihan.no_ruangan
 
     hapus_simpanan()
+    level_lama = player_repo.ambil_player(id_player).level
     loot = selesaikan_misi(id_player, id_misi, katalog=katalog, player_repo=player_repo,
                            misi_repo=misi_repo, rng=rng)
-    _tampilkan_hadiah_misi(loot, katalog, tanya, tulis)
+    _tampilkan_hadiah_misi(
+        loot, katalog, tanya, tulis,
+        setelah_hadiah=lambda: _umumkan_naik_level(level_lama, id_player, player_repo, tulis))
     return "selesai"

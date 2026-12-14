@@ -1,6 +1,6 @@
 """Halaman Event Challenge di terminal."""
-from magis.engine.challenge import (SesiSoalUlang, mode_event, persen_reward,
-                                    selesaikan_challenge)
+from magis.engine.challenge import (SesiSoalUlang, beri_buff_challenge, mode_event,
+                                    persen_reward, selesaikan_challenge)
 from magis.engine.soal import HURUF, daftar_id_soal_event, mulai_soal, opsi_tahap
 from magis.ui.soal import jalankan_soal, tampilkan_penjelasan
 
@@ -32,8 +32,8 @@ def _kerjakan_ulang(sesi, *, selingan=None, tanya, tulis) -> None:
         tulis("Benar!" if sesi.jawab(jawaban).benar else "Belum tepat, coba lagi.")
 
 def jalankan_challenge(event, ruangan, id_player, *, katalog, player_repo, misi_repo,
-                       event_repo, rng, mode=None, tanya=input, tulis=print):
-    """Urutan: prolog, soal awal, epilog, soal terakhir, penjelasan, loot."""
+                       event_repo, rng, ekspedisi=None, mode=None, tanya=input, tulis=print):
+    """Urutan: prolog, soal awal, epilog, soal terakhir, penjelasan, loot, buff."""
     mode = mode or mode_event(event.id_event)
     daftar = daftar_id_soal_event(event.id_event, event_repo=event_repo)
     benar = 0
@@ -62,5 +62,9 @@ def jalankan_challenge(event, ruangan, id_player, *, katalog, player_repo, misi_
         tulis(f"\nReward {persen}%: +{loot.gold} gold, +{loot.exp} exp")
         if loot.id_item:
             tulis(f"Kamu mendapat: {katalog.ambil_item(loot.id_item).name}")
+    if ekspedisi is not None:
+        buff = beri_buff_challenge(ekspedisi)
+        tulis(f"Buff challenge: damage +{buff}% sampai misi selesai "
+              f"(total {ekspedisi.bonus_challenge}%).")
     tanya("[Enter] untuk lanjut...")
     return loot

@@ -27,9 +27,16 @@ def _pilih_nomor(judul, baris, *, tanya, tulis):
 def _aksi_skill(sesi, id_player, *, katalog, player_repo, tanya, tulis) -> bool:
     dimiliki = player_repo.daftar_id_skill(id_player)
     skill = [s for s in katalog.daftar_skill_player() if s.id_skill in dimiliki]
+    terjangkau = sesi.skill_terjangkau(skill)
+    if not terjangkau:
+        termurah = min((s.mp_cost or 0) for s in skill)
+        tulis(f"MP tidak cukup untuk skill apa pun (MP {sesi.ekspedisi.mp}, "
+              f"termurah butuh {termurah}). Pakai item pemulih MP atau kabur.")
+        return False
     i = _pilih_nomor(
         f"Skill (MP {sesi.ekspedisi.mp})",
-        [f"{s.name} - damage {s.damage}, MP {s.mp_cost or 0}" for s in skill],
+        [f"{s.name} - damage {s.damage}, MP {s.mp_cost or 0}"
+         + ("" if s in terjangkau else "  (MP kurang)") for s in skill],
         tanya=tanya,
         tulis=tulis,
     )
@@ -126,7 +133,7 @@ def _jalankan_fase_soal(sesi, aksi, undi, *, katalog, event_repo, tanya, tulis) 
     hukuman = sesi.catat_jawaban(hasil)
     if hukuman:
         tulis(f"Salah di tahap pertama: -{hukuman} HP")
-    return hasil.benar
+    return hasil.tuntas
 
 
 def _giliran_musuh(sesi, aksi, benar: bool, *, event_repo, rng, tulis) -> None:
@@ -168,7 +175,9 @@ def jalankan_battle(event, ruangan, ekspedisi, *, katalog, player_repo, misi_rep
         musuh = sesi.musuh
         tulis(f"\n{musuh.name} Lv.{musuh.level} - HP {musuh.hp}"
               f" (antrean: {len(sesi.antrean) - 1})")
-        tulis(f"HP kamu {ekspedisi.hp}/{ekspedisi.hp_maks} | Math bonus {sesi.math_bonus}%")
+        tulis(f"HP kamu {ekspedisi.hp}/{ekspedisi.hp_maks} | MP {ekspedisi.mp}/{ekspedisi.mp_maks}"
+              f" | Math bonus {sesi.math_bonus}%"
+              + (f" | Buff challenge {ekspedisi.bonus_challenge}%" if ekspedisi.bonus_challenge else ""))
         sesi.mulai_turn()
         aksi = sesi.aksi_turn_ini
 

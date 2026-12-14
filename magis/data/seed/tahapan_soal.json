@@ -18,5 +18,15 @@
   {"id_soal": "S08", "no_tahap": 1, "perintah": "2a + 10 = 30. Berapa a?", "opsi_a": "a = 20", "opsi_b": "a = 5", "opsi_c": "a = 10", "opsi_d": "a = 40", "kunci_jawaban": "C"},
   {"id_soal": "S08", "no_tahap": 2, "perintah": "5b - 5 = 20. Berapa b?", "opsi_a": "b = 3", "opsi_b": "b = 5", "opsi_c": "b = 25", "opsi_d": "b = 4", "kunci_jawaban": "B"},
   {"id_soal": "S09", "no_tahap": 1, "perintah": "Dari 3x + 7 = 22, tentukan x.", "opsi_a": "x = 7", "opsi_b": "x = 29", "opsi_c": "x = 5", "opsi_d": "x = 15", "kunci_jawaban": "C"},
-  {"id_soal": "S09", "no_tahap": 2, "perintah": "Substitusikan x ke 2x + 3y = 31. Tentukan y.", "opsi_a": "y = 7", "opsi_b": "y = 8", "opsi_c": "y = 6", "opsi_d": "y = 21", "kunci_jawaban": "A"}
+  {"id_soal": "S09", "no_tahap": 2, "perintah": "Substitusikan x ke 2x + 3y = 31. Tentukan y.", "opsi_a": "y = 7", "opsi_b": "y = 8", "opsi_c": "y = 6", "opsi_d": "y = 21", "kunci_jawaban": "A"},
+  {"id_soal": "S10", "no_tahap": 1, "perintah": "x + 4 = 9. Berapa x?", "opsi_a": "x = 13", "opsi_b": "x = 5", "opsi_c": "x = 4", "opsi_d": "x = 36", "kunci_jawaban": "B"},
+  {"id_soal": "S10", "no_tahap": 2, "perintah": "y - 3 = 5. Berapa y?", "opsi_a": "y = 2", "opsi_b": "y = 15", "opsi_c": "y = 8", "opsi_d": "y = 3", "kunci_jawaban": "C"},
+  {"id_soal": "S11", "no_tahap": 1, "perintah": "2x = 12. Berapa x?", "opsi_a": "x = 10", "opsi_b": "x = 14", "opsi_c": "x = 24", "opsi_d": "x = 6", "kunci_jawaban": "D"},
+  {"id_soal": "S11", "no_tahap": 2, "perintah": "3y = 21. Berapa y?", "opsi_a": "y = 7", "opsi_b": "y = 18", "opsi_c": "y = 24", "opsi_d": "y = 63", "kunci_jawaban": "A"},
+  {"id_soal": "S12", "no_tahap": 1, "perintah": "x - 6 = 4. Berapa x?", "opsi_a": "x = 2", "opsi_b": "x = 24", "opsi_c": "x = 10", "opsi_d": "x = 6", "kunci_jawaban": "C"},
+  {"id_soal": "S12", "no_tahap": 2, "perintah": "5y = 30. Berapa y?", "opsi_a": "y = 25", "opsi_b": "y = 35", "opsi_c": "y = 150", "opsi_d": "y = 6", "kunci_jawaban": "D"},
+  {"id_soal": "S13", "no_tahap": 1, "perintah": "x + 7 = 15. Berapa x?", "opsi_a": "x = 8", "opsi_b": "x = 22", "opsi_c": "x = 105", "opsi_d": "x = 7", "kunci_jawaban": "A"},
+  {"id_soal": "S13", "no_tahap": 2, "perintah": "4y = 28. Berapa y?", "opsi_a": "y = 24", "opsi_b": "y = 7", "opsi_c": "y = 32", "opsi_d": "y = 112", "kunci_jawaban": "B"},
+  {"id_soal": "S14", "no_tahap": 1, "perintah": "3x = 27. Berapa x?", "opsi_a": "x = 24", "opsi_b": "x = 9", "opsi_c": "x = 30", "opsi_d": "x = 81", "kunci_jawaban": "B"},
+  {"id_soal": "S14", "no_tahap": 2, "perintah": "y + 9 = 20. Berapa y?", "opsi_a": "y = 29", "opsi_b": "y = 180", "opsi_c": "y = 11", "opsi_d": "y = 10", "kunci_jawaban": "C"}
 ]

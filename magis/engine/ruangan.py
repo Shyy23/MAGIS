@@ -24,6 +24,6 @@ def selesaikan_misi(id_player, id_misi, *, katalog, player_repo, misi_repo, rng)
     hasil = None
     if misi.id_loot and boleh_loot_misi(misi_repo, id_player, id_misi):
         hasil = undi_loot(katalog, misi.id_loot, rng)
-        beri_loot(player_repo, id_player, hasil)
+        beri_loot(player_repo, id_player, hasil, katalog=katalog)
     misi_repo.catat_misi_selesai(id_player, id_misi)
     return hasil
