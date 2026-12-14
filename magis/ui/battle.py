@@ -4,6 +4,7 @@ from magis.engine.battle import (SesiBattle, akhiri_battle, siapkan_aksi_boss,
                                  siapkan_musuh)
 from magis.engine.inventori import daftar_inventori
 from magis.engine.soal import daftar_id_soal_event, mulai_soal, undi_soal_battle
+from magis.ui.layar import bersihkan_layar
 from magis.ui.soal import jalankan_soal
 
 KE_RUANGAN = {"victory": "selesai", "lose": "kalah", "fleed": "kabur"}
@@ -24,7 +25,7 @@ def _pilih_nomor(judul, baris, *, tanya, tulis):
         tulis("Pilihan tidak valid.")
 
 
-def _aksi_skill(sesi, id_player, *, katalog, player_repo, tanya, tulis) -> bool:
+def _aksi_skill(sesi, id_player, *, katalog, player_repo, tanya, tulis, lapor) -> bool:
     dimiliki = player_repo.daftar_id_skill(id_player)
     skill = [s for s in katalog.daftar_skill_player() if s.id_skill in dimiliki]
     terjangkau = sesi.skill_terjangkau(skill)
@@ -45,13 +46,13 @@ def _aksi_skill(sesi, id_player, *, katalog, player_repo, tanya, tulis) -> bool:
 
     musuh = sesi.musuh
     damage = sesi.serang(skill[i])
-    tulis(f"{musuh.name} menerima {damage} damage.")
+    lapor(f"{musuh.name} menerima {damage} damage.")
     if musuh.hp == 0:
-        tulis(f"{musuh.name} kalah!")
+        lapor(f"{musuh.name} kalah!")
     return True
 
 
-def _aksi_item(sesi, id_player, *, katalog, player_repo, tanya, tulis) -> bool:
+def _aksi_item(sesi, id_player, *, katalog, player_repo, tanya, tulis, lapor) -> bool:
     isi = daftar_inventori(id_player, katalog=katalog, player_repo=player_repo)
     if not isi:
         tulis("Inventori masih kosong.")
@@ -66,11 +67,11 @@ def _aksi_item(sesi, id_player, *, katalog, player_repo, tanya, tulis) -> bool:
     if i is None:
         return False
 
-    tulis(sesi.pakai_item(isi[i][0], player_repo=player_repo))
+    lapor(sesi.pakai_item(isi[i][0], player_repo=player_repo))
     return True
 
 
-def _fase_aksi(sesi, *, katalog, player_repo, tanya, tulis) -> bool:
+def _fase_aksi(sesi, *, katalog, player_repo, tanya, tulis, lapor) -> bool:
     """Satu aksi: skill, item, atau kabur. Mengembalikan True jika kabur."""
     id_player = sesi.ekspedisi.id_player
     while True:
@@ -80,11 +81,11 @@ def _fase_aksi(sesi, *, katalog, player_repo, tanya, tulis) -> bool:
             return True
         try:
             if pilihan == "1":
-                if _aksi_skill(sesi, id_player, katalog=katalog, player_repo=player_repo, tanya=tanya, tulis=tulis):
+                if _aksi_skill(sesi, id_player, katalog=katalog, player_repo=player_repo, tanya=tanya, tulis=tulis, lapor=lapor):
                     return False
                 continue
             if pilihan == "2":
-                if _aksi_item(sesi, id_player, katalog=katalog, player_repo=player_repo, tanya=tanya, tulis=tulis):
+                if _aksi_item(sesi, id_player, katalog=katalog, player_repo=player_repo, tanya=tanya, tulis=tulis, lapor=lapor):
                     return False
                 continue
         except (MPKurang, ItemTidakBerguna) as err:
@@ -120,7 +121,7 @@ def _soal_aksi(aksi, *, katalog, event_repo, tanya, tulis) -> bool:
     return True
 
 
-def _jalankan_fase_soal(sesi, aksi, undi, *, katalog, event_repo, tanya, tulis) -> bool:
+def _jalankan_fase_soal(sesi, aksi, undi, *, katalog, event_repo, tanya, tulis, lapor) -> bool:
     """Menjalankan fase soal (khusus aksi boss atau soal acak). Mengembalikan status benar."""
     tulis(f"\n-- Turn {sesi.turn}: Fase Soal --")
     if aksi:  # soal dari event, bukan acak; tanpa math bonus dan hukuman -5
@@ -132,22 +133,22 @@ def _jalankan_fase_soal(sesi, aksi, undi, *, katalog, event_repo, tanya, tulis) 
                           tanya=tanya, tulis=tulis)
     hukuman = sesi.catat_jawaban(hasil)
     if hukuman:
-        tulis(f"Salah di tahap pertama: -{hukuman} HP")
+        lapor(f"Salah di tahap pertama: -{hukuman} HP")
     return hasil.tuntas
 
 
-def _giliran_musuh(sesi, aksi, benar: bool, *, event_repo, rng, tulis) -> None:
+def _giliran_musuh(sesi, aksi, benar: bool, *, event_repo, rng, lapor) -> None:
     """Menjalankan serangan musuh (aksi khusus boss atau serangan reguler)."""
     penyerang = sesi.musuh
     if aksi:
         damage = sesi.aksi_khusus(
             benar, event_repo.daftar_aturan_event(aksi.id_event, 0))
-        tulis("Kamu menghindari aksi boss!" if benar
+        lapor("Kamu menghindari aksi boss!" if benar
               else f"Aksi {penyerang.name} mengenaimu: -{damage} HP")
         return
 
     nama, damage = sesi.serang_player(rng)
-    tulis(f"{penyerang.name} memakai {nama}: -{damage} HP")
+    lapor(f"{penyerang.name} memakai {nama}: -{damage} HP")
 
 
 def jalankan_battle(event, ruangan, ekspedisi, *, katalog, player_repo, misi_repo,
@@ -170,8 +171,22 @@ def jalankan_battle(event, ruangan, ekspedisi, *, katalog, player_repo, misi_rep
         siapkan_musuh(event, misi, katalog=katalog, event_repo=event_repo, rng=rng),
         siapkan_aksi_boss(event, event_repo=event_repo),
     )
+    catatan: list[str] = []  # kejadian turn ini, dibawa ke layar turn berikutnya
+
+    def lapor(teks):
+        catatan.append(teks)
+        tulis(teks)
+
     status = None
+    giliran = 0
     while status is None:
+        giliran += 1
+        if giliran > 1:  # turn pertama: prolog ruangan masih perlu terbaca
+            bersihkan_layar()
+            tulis(f"-- Hasil turn {giliran - 1} --")
+            for baris in catatan:
+                tulis(baris)
+        catatan.clear()
         musuh = sesi.musuh
         tulis(f"\n{musuh.name} Lv.{musuh.level} - HP {musuh.hp}"
               f" (antrean: {len(sesi.antrean) - 1})")
@@ -182,15 +197,15 @@ def jalankan_battle(event, ruangan, ekspedisi, *, katalog, player_repo, misi_rep
         aksi = sesi.aksi_turn_ini
 
         benar = _jalankan_fase_soal(sesi, aksi, undi, katalog=katalog,
-                                    event_repo=event_repo, tanya=tanya, tulis=tulis)
+                                    event_repo=event_repo, tanya=tanya, tulis=tulis, lapor=lapor)
 
         if sesi.status is None and _fase_aksi(sesi, katalog=katalog, player_repo=player_repo,
-                                              tanya=tanya, tulis=tulis):
+                                              tanya=tanya, tulis=tulis, lapor=lapor):
             status = "fleed"
             break
 
         if sesi.status is None:
-            _giliran_musuh(sesi, aksi, benar, event_repo=event_repo, rng=rng, tulis=tulis)
+            _giliran_musuh(sesi, aksi, benar, event_repo=event_repo, rng=rng, lapor=lapor)
         status = sesi.status
 
     loot = akhiri_battle(sesi, status, event, ruangan, katalog=katalog,

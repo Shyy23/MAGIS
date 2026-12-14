@@ -18,7 +18,7 @@
   {
     "id_event": "E03",
     "name": "Serangan Mendadak",
-    "prolog": "Monster melompat dari semak.",
+    "prolog": "Semak di jalur setapak bergoyang, lalu dua monster melompat keluar menghadangmu. Kalahkan mereka satu per satu.",
     "epilog": "Jalur kembali aman.",
     "type": "monster",
     "id_loot": "L01_monster"

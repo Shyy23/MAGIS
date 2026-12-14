@@ -1,10 +1,12 @@
 """Halaman Status Pemain di terminal."""
 from magis.engine.level import exp_dibutuhkan
 from magis.engine.status import ambil_status
+from magis.ui.layar import bersihkan_layar
 
 
 def jalankan_status(id_player, *, ekspedisi=None, tanya=input, tulis=print, **repo):
     player, jumlah_skill = ambil_status(id_player, **repo)
+    bersihkan_layar()
     tulis("\n=== STATUS PEMAIN ===")
     tulis(f"Nama  : {player.name}")
     butuh = exp_dibutuhkan(player.level)
