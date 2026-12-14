@@ -18,7 +18,7 @@ if [ "${1:-}" = "test" ]; then
     exec .venv/bin/python -m pytest "$@"
 fi
 
-echo "[MAGIS] Memeriksa dependensi (pygame-ce)..."
+echo "[MAGIS] Memeriksa dependensi (pygame)..."
 .venv/bin/python -m pip install --quiet -e .
 
 # "$@" meneruskan semua argumen (mis. --reset, -y) ke python -m magis
