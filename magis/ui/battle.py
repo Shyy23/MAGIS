@@ -71,27 +71,45 @@ def _aksi_item(sesi, id_player, *, katalog, player_repo, tanya, tulis, lapor) ->
     return True
 
 
+def _konfirmasi_kabur(*, tanya, tulis) -> bool:
+    """Minta konfirmasi y/n sebelum kabur. True jika pemain yakin."""
+    tulis("Kabur mengakhiri battle ini tanpa hadiah apa pun.")
+    while True:
+        jawaban = tanya("Yakin ingin kabur? (y/n): ").strip().lower()
+        if jawaban == "y":
+            return True
+        if jawaban == "n":
+            return False
+        tulis("[Peringatan] Masukkan 'y' untuk ya atau 'n' untuk tidak.")
+
+
 def _fase_aksi(sesi, *, katalog, player_repo, tanya, tulis, lapor) -> bool:
     """Satu aksi: skill, item, atau kabur. Mengembalikan True jika kabur."""
     id_player = sesi.ekspedisi.id_player
+    handler_aksi = {
+        "1": _aksi_skill,
+        "2": _aksi_item,
+    }
+
     while True:
         tulis("\n-- Fase Aksi --")
         pilihan = tanya("[1] Skill  [2] Item  [F] Kabur : ").strip().lower()
         if pilihan == "f":
-            return True
+            if _konfirmasi_kabur(tanya=tanya, tulis=tulis):
+                return True
+            continue  # batal kabur: kembali memilih aksi
+
+        aksi = handler_aksi.get(pilihan)
+        if aksi is None:
+            tulis("Pilihan tidak valid.")
+            continue
+
         try:
-            if pilihan == "1":
-                if _aksi_skill(sesi, id_player, katalog=katalog, player_repo=player_repo, tanya=tanya, tulis=tulis, lapor=lapor):
-                    return False
-                continue
-            if pilihan == "2":
-                if _aksi_item(sesi, id_player, katalog=katalog, player_repo=player_repo, tanya=tanya, tulis=tulis, lapor=lapor):
-                    return False
-                continue
+            if aksi(sesi, id_player, katalog=katalog, player_repo=player_repo,
+                    tanya=tanya, tulis=tulis, lapor=lapor):
+                return False
         except (MPKurang, ItemTidakBerguna) as err:
             tulis(str(err))
-            continue
-        tulis("Pilihan tidak valid.")
 
 
 def _tampilkan_hasil_battle(status: str, event, loot, katalog, tulis) -> None:
