@@ -28,6 +28,7 @@ from magis.data.repositories.ekspedisi import EkspedisiRepositoryJson
 from magis import audio
 from magis.data.seed_loader import muat_seed
 from magis.engine.sesi import SesiGame
+from magis.ui.keluar import KeluarGame, buat_input_aman
 from magis.ui.menu import jalankan_menu
 
 
@@ -64,7 +65,12 @@ def jalankan(db_path: Path | str = DEFAULT_DB_PATH) -> None:
             "ekspedisi_repo": ekspedisi,
             "rng": random.Random(),
         }
-        jalankan_menu(sesi, repo=repo)
+        # Ctrl+C di mana pun pemain menunggu input -> konfirmasi keluar, bukan traceback.
+        jalankan_menu(sesi, repo=repo, tanya=buat_input_aman(input, print))
+
+    except (KeluarGame, KeyboardInterrupt):
+        # KeyboardInterrupt di luar prompt (mis. saat layar dicetak) ditutup rapi juga.
+        print("\nSampai jumpa di MAGIS!")
 
     finally:
         audio.hentikan_musik()

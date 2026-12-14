@@ -81,7 +81,12 @@ def main(argv: Sequence[str] | None = None, *, tanya=input, tulis=print) -> int:
 
     # Diimpor di sini agar perintah utilitas tidak menyentuh pygame/musik sama sekali.
     from magis.app import jalankan
-    jalankan(args.db_path)
+    try:
+        jalankan(args.db_path)
+    except KeyboardInterrupt:
+        # Ctrl+C sebelum game siap (mis. saat menyiapkan database): keluar tanpa traceback.
+        tulis("\nDibatalkan. Sampai jumpa di MAGIS!")
+        return 130
     return 0
 
 
