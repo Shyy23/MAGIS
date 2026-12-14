@@ -3,7 +3,7 @@ from magis.engine.challenge import (SesiSoalUlang, beri_buff_challenge, mode_eve
                                     persen_reward, selesaikan_challenge)
 from magis.engine.soal import HURUF, daftar_id_soal_event, mulai_soal, opsi_tahap
 from magis.ui.soal import jalankan_soal, tampilkan_penjelasan
-
+from magis.ui.layar import bersihkan_layar
 
 def _tampilkan_tahap_ulang(sesi, tahap, tulis) -> None:
     tulis(f"\n--- Tahap {sesi.nomor_tahap}/{sesi.total_tahap} ---")
@@ -38,6 +38,7 @@ def jalankan_challenge(event, ruangan, id_player, *, katalog, player_repo, misi_
     daftar = daftar_id_soal_event(event.id_event, event_repo=event_repo)
     benar = 0
 
+
     tulis(f"\n=== {event.name} ===")
     tulis(event.prolog)
     for nomor, id_soal in enumerate(daftar, 1):
@@ -64,7 +65,7 @@ def jalankan_challenge(event, ruangan, id_player, *, katalog, player_repo, misi_
             tulis(f"Kamu mendapat: {katalog.ambil_item(loot.id_item).name}")
     if ekspedisi is not None:
         buff = beri_buff_challenge(ekspedisi)
-        tulis(f"Buff challenge: damage +{buff}% sampai misi selesai "
+        tulis(f"Buff challenge: damage +{buff}% untuk battle berikutnya "
               f"(total {ekspedisi.bonus_challenge}%).")
     tanya("[Enter] untuk lanjut...")
     return loot
