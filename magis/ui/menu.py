@@ -6,7 +6,7 @@ from magis.contracts.errors import (
     ValidasiNamaError,
 )
 from magis.ui.credits import jalankan_credits
-from magis.ui.layar import bersihkan_layar
+from magis.ui.layar import bersihkan_layar, tunggu_enter
 from magis.ui.misi import jalankan_daftar_misi
 from magis.ui.penutup import jalankan_penutup
 from magis.ui.prolog import jalankan_prolog
@@ -24,17 +24,25 @@ def tanya_konfirmasi(pesan, *, tanya=input, tulis=print) -> bool:
 
 
 def proses_buat_player(sesi, *, timpa=False, tanya=input, tulis=print):
+    peringatan = None
     while True:
+        bersihkan_layar()
+        tulis("\n=== KARAKTER BARU ===")
+        if peringatan:  # tampil di layar yang digambar ulang, tidak terhapus mendadak
+            tulis(peringatan)
         nama = tanya("Masukkan nama player (maks 20 karakter): ")
         try:
             player = sesi.baru_game(nama, timpa=timpa)
-            tulis(f"\nKarakter '{player.name}' berhasil dibuat!")
-            return player
         except ValidasiNamaError as err:
-            tulis(f"[Peringatan] {err}")
+            peringatan = f"[Peringatan] {err}"
+            continue
         except SaveSudahAda as err:
             tulis(f"[Peringatan] {err}")
+            tunggu_enter(tanya, "[Enter] untuk kembali...")
             return None
+        tulis(f"\nKarakter '{player.name}' berhasil dibuat!")
+        tunggu_enter(tanya, "[Enter] untuk memulai prolog...")
+        return player
 
 
 def _misi_terakhir(sesi, id_misi) -> bool:
@@ -83,7 +91,7 @@ def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> bool:
         player = sesi.lanjut()
     except DataTidakDitemukan as err:
         tulis(f"[Peringatan] {err}")
-        tanya("[Enter] untuk kembali...")  # beri waktu baca sebelum layar dibersihkan
+        tunggu_enter(tanya, "[Enter] untuk kembali...")  # beri waktu baca sebelum layar dibersihkan
         return False
 
     simpanan = None
@@ -118,35 +126,18 @@ def _tampilkan_menu(player_tersimpan, tulis) -> None:
     tulis("[0] Keluar")
 
 
-def _tampilkan_menu(player_tersimpan, tulis) -> None:
-    tulis("\n========================================")
-    tulis("                 MAGIS                  ")
-    tulis("========================================")
-
-    label_muat = (
-        "(belum ada save)"
-        if player_tersimpan is None
-        else f"({player_tersimpan.name} - Lv.{player_tersimpan.level})"
-    )
-
-    tulis("[1] Mulai Permainan")
-    tulis(f"[2] Muat Permainan {label_muat}")
-    tulis("[3] Credits")
-    tulis("[0] Keluar")
-
-
 def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
     tanya = tanya or input
     tulis = tulis or print
 
-    bersih = True
+    pesan = None
     while True:
-        if bersih:  # tidak dibersihkan jika baru ada pesan peringatan yang perlu dibaca
-            bersihkan_layar()
-        bersih = True
-
+        bersihkan_layar()
         player_tersimpan = sesi.pemain_tersimpan()
         _tampilkan_menu(player_tersimpan, tulis)
+        if pesan:  # peringatan tampil di layar yang digambar ulang
+            tulis(pesan)
+            pesan = None
 
         aksi_menu = {
             "1": lambda p=player_tersimpan: _mulai_permainan(sesi, p, repo=repo, tanya=tanya, tulis=tulis),
@@ -158,7 +149,6 @@ def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
         pilihan = tanya("Pilih menu: ").strip()
         aksi = aksi_menu.get(pilihan)
         if aksi is None:
-            tulis("[Peringatan] Input tidak valid. Pilih angka 1, 2, 3, atau 0.")
-            bersih = False
+            pesan = "[Peringatan] Input tidak valid. Pilih angka 1, 2, 3, atau 0."
         elif aksi():
             break

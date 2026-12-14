@@ -16,5 +16,4 @@ def jalankan_chest(event, ruangan, id_player, *, tanya=input, tulis=print, **rep
             tulis(f"Kamu mendapat: {hasil.nama_item}")
 
     tulis(event.epilog)
-    tanya("[Enter] untuk lanjut...")
-    return hasil
+    return hasil  # jeda Enter sebelum layar berganti ditangani ruangan._proses_ruangan

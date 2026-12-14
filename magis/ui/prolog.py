@@ -32,14 +32,15 @@ def jalankan_prolog(*, tanya=None, tulis=None) -> bool:
     tulis = print if tulis is None else tulis
 
     posisi = 0
-    bersih = True
+    pesan = None
     while posisi < len(ADEGAN):
-        if bersih:
-            bersihkan_layar()
-        bersih = True
+        bersihkan_layar()
         judul, narasi = ADEGAN[posisi]
         tulis(f"\n=== Prolog - Bagian {posisi + 1}/{len(ADEGAN)}: {judul} ===")
         tulis(narasi)
+        if pesan:  # tampil di layar yang digambar ulang
+            tulis(pesan)
+            pesan = None
 
         kembali = "  [K] Kembali" if posisi > 0 else ""
         pilihan = tanya(f"[L] Lanjut{kembali}  [S] Lewati : ").strip().lower()
@@ -50,6 +51,5 @@ def jalankan_prolog(*, tanya=None, tulis=None) -> bool:
         elif pilihan == "s":
             return False
         else:
-            tulis("Pilihan tidak valid.")
-            bersih = False
+            pesan = "Pilihan tidak valid."
     return True

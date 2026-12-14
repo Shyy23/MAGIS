@@ -4,7 +4,7 @@ from magis.engine.battle import (SesiBattle, akhiri_battle, siapkan_aksi_boss,
                                  siapkan_musuh)
 from magis.engine.inventori import daftar_inventori
 from magis.engine.soal import daftar_id_soal_event, mulai_soal, undi_soal_battle
-from magis.ui.layar import bersihkan_layar
+from magis.ui.layar import bersihkan_layar, tunggu_enter
 from magis.ui.soal import jalankan_soal
 
 KE_RUANGAN = {"victory": "selesai", "lose": "kalah", "fleed": "kabur"}
@@ -126,29 +126,39 @@ def _tampilkan_hasil_battle(status: str, event, loot, katalog, tulis) -> None:
         tulis("\nKamu kabur.")
 
 
-def _soal_aksi(aksi, *, katalog, event_repo, tanya, tulis) -> bool:
+def _soal_aksi(aksi, *, katalog, event_repo, tanya, tulis, header=None) -> bool:
     """Soal tersusun milik event aksi boss. True jika semuanya benar."""
     event = event_repo.ambil_event(aksi.id_event)
     tulis(f"\n!! AKSI KHUSUS BOSS: {event.name} !!")
     if event.type == "action":
         tulis(event.prolog)
-    for id_soal in daftar_id_soal_event(aksi.id_event, event_repo=event_repo):
-        hasil = jalankan_soal(mulai_soal(id_soal, katalog=katalog), tanya=tanya, tulis=tulis)
+    for urutan, id_soal in enumerate(daftar_id_soal_event(aksi.id_event, event_repo=event_repo)):
+        if urutan:  # soal berikutnya = layar baru, setelah hasil sebelumnya sempat terbaca
+            tunggu_enter(tanya)
+            bersihkan_layar()
+            if header:
+                header()
+        hasil = jalankan_soal(mulai_soal(id_soal, katalog=katalog), tanya=tanya, tulis=tulis,
+                              header=header)
         if not hasil.tuntas:
             return False
     return True
 
 
-def _jalankan_fase_soal(sesi, aksi, undi, *, katalog, event_repo, tanya, tulis, lapor) -> bool:
-    """Menjalankan fase soal (khusus aksi boss atau soal acak). Mengembalikan status benar."""
+def _jalankan_fase_soal(sesi, aksi, undi, *, katalog, event_repo, tanya, tulis, lapor,
+                        header=None) -> bool:
+    """Menjalankan fase soal (khusus aksi boss atau soal acak). Mengembalikan status benar.
+
+    header: dicetak ulang di tiap layar baru selama fase soal (status musuh dan judul fase).
+    """
     tulis(f"\n-- Turn {sesi.turn}: Fase Soal --")
     if aksi:  # soal dari event, bukan acak; tanpa math bonus dan hukuman -5
         return _soal_aksi(aksi, katalog=katalog, event_repo=event_repo,
-                          tanya=tanya, tulis=tulis)
+                          tanya=tanya, tulis=tulis, header=header)
 
     soal = undi()
     hasil = jalankan_soal(mulai_soal(soal.id_soal, katalog=katalog),
-                          tanya=tanya, tulis=tulis)
+                          tanya=tanya, tulis=tulis, header=header)
     hukuman = sesi.catat_jawaban(hasil)
     if hukuman:
         lapor(f"Salah di tahap pertama: -{hukuman} HP")
@@ -195,6 +205,15 @@ def jalankan_battle(event, ruangan, ekspedisi, *, katalog, player_repo, misi_rep
         catatan.append(teks)
         tulis(teks)
 
+    def tampilkan_status():
+        musuh = sesi.musuh
+        tulis(f"\n{musuh.name} Lv.{musuh.level} - HP {musuh.hp}"
+              f" (antrean: {len(sesi.antrean) - 1})")
+        tulis(f"HP kamu {ekspedisi.hp}/{ekspedisi.hp_maks} | MP {ekspedisi.mp}/{ekspedisi.mp_maks}"
+              f" | Math bonus {sesi.math_bonus}%"
+              + (f" | Buff challenge {ekspedisi.bonus_challenge}%"
+                 if ekspedisi.bonus_challenge else ""))
+
     status = None
     giliran = 0
     while status is None:
@@ -205,17 +224,17 @@ def jalankan_battle(event, ruangan, ekspedisi, *, katalog, player_repo, misi_rep
             for baris in catatan:
                 tulis(baris)
         catatan.clear()
-        musuh = sesi.musuh
-        tulis(f"\n{musuh.name} Lv.{musuh.level} - HP {musuh.hp}"
-              f" (antrean: {len(sesi.antrean) - 1})")
-        tulis(f"HP kamu {ekspedisi.hp}/{ekspedisi.hp_maks} | MP {ekspedisi.mp}/{ekspedisi.mp_maks}"
-              f" | Math bonus {sesi.math_bonus}%"
-              + (f" | Buff challenge {ekspedisi.bonus_challenge}%" if ekspedisi.bonus_challenge else ""))
+        tampilkan_status()
         sesi.mulai_turn()
         aksi = sesi.aksi_turn_ini
 
+        def header_soal():
+            tampilkan_status()
+            tulis(f"\n-- Turn {sesi.turn}: Fase Soal --")
+
         benar = _jalankan_fase_soal(sesi, aksi, undi, katalog=katalog,
-                                    event_repo=event_repo, tanya=tanya, tulis=tulis, lapor=lapor)
+                                    event_repo=event_repo, tanya=tanya, tulis=tulis, lapor=lapor,
+                                    header=header_soal)
 
         if sesi.status is None and _fase_aksi(sesi, katalog=katalog, player_repo=player_repo,
                                               tanya=tanya, tulis=tulis, lapor=lapor):

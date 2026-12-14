@@ -2,8 +2,9 @@
 from magis.engine.challenge import (SesiSoalUlang, beri_buff_challenge, mode_event,
                                     persen_reward, selesaikan_challenge)
 from magis.engine.soal import HURUF, daftar_id_soal_event, mulai_soal, opsi_tahap
+from magis.ui.layar import bersihkan_layar, tunggu_enter
 from magis.ui.soal import jalankan_soal, tampilkan_penjelasan
-from magis.ui.layar import bersihkan_layar
+
 
 def _tampilkan_tahap_ulang(sesi, tahap, tulis) -> None:
     tulis(f"\n--- Tahap {sesi.nomor_tahap}/{sesi.total_tahap} ---")
@@ -16,8 +17,15 @@ def _tampilkan_tahap_ulang(sesi, tahap, tulis) -> None:
         tulis(f"  {huruf}. {teks}{coret}")
 
 
-def _kerjakan_ulang(sesi, *, selingan=None, tanya, tulis) -> None:
+def _kerjakan_ulang(sesi, *, selingan=None, tanya, tulis, header=None) -> None:
+    pertama = True
     while not sesi.selesai:
+        if not pertama:  # hasil percobaan sebelumnya dibaca dulu, baru layar digambar ulang
+            tunggu_enter(tanya)
+            bersihkan_layar()
+            if header:
+                header()
+        pertama = False
         tahap = sesi.tahap_sekarang
         if selingan and sesi.nomor_tahap == sesi.total_tahap:
             tulis(f"\n{selingan}")
@@ -25,34 +33,50 @@ def _kerjakan_ulang(sesi, *, selingan=None, tanya, tulis) -> None:
 
         _tampilkan_tahap_ulang(sesi, tahap, tulis)
 
-        jawaban = tanya("Jawaban (A/B/C/D): ").strip().upper()
-        if jawaban not in HURUF or jawaban in sesi.dicoret:
+        while True:  # salah input cukup ditanya ulang, layar tidak digambar ulang
+            jawaban = tanya("Jawaban (A/B/C/D): ").strip().upper()
+            if jawaban in HURUF and jawaban not in sesi.dicoret:
+                break
             tulis("Pilihan tidak bisa dipilih.")
-            continue
         tulis("Benar!" if sesi.jawab(jawaban).benar else "Belum tepat, coba lagi.")
+
 
 def jalankan_challenge(event, ruangan, id_player, *, katalog, player_repo, misi_repo,
                        event_repo, rng, ekspedisi=None, mode=None, tanya=input, tulis=print):
-    """Urutan: prolog, soal awal, epilog, soal terakhir, penjelasan, loot, buff."""
+    """Urutan: prolog, soal awal, epilog, soal terakhir, penjelasan, loot, buff.
+
+    Tidak menunggu Enter di akhir: jeda sebelum layar berganti ditangani pemanggil
+    (ruangan._proses_ruangan).
+    """
     mode = mode or mode_event(event.id_event)
     daftar = daftar_id_soal_event(event.id_event, event_repo=event_repo)
     benar = 0
 
+    def header(nomor):  # dicetak di tiap layar baru agar pemain tahu sedang di soal mana
+        tulis(f"\n=== {event.name} ===")
+        tulis(f"Soal {nomor}/{len(daftar)}")
 
     tulis(f"\n=== {event.name} ===")
     tulis(event.prolog)
     for nomor, id_soal in enumerate(daftar, 1):
+        if nomor == 1:
+            tulis(f"\nSoal {nomor}/{len(daftar)}")  # menyusul prolog di layar yang sama
+        else:  # soal baru = layar baru, setelah hasil soal sebelumnya sempat terbaca
+            tunggu_enter(tanya)
+            bersihkan_layar()
+            header(nomor)
         # epilog disisipkan sebelum tahap terakhir dari soal terakhir
         selingan = event.epilog if nomor == len(daftar) else None
         sesi = mulai_soal(id_soal, katalog=katalog)
-        tulis(f"\nSoal {nomor}/{len(daftar)}")
+        tampil_ulang = lambda n=nomor: header(n)  # noqa: E731
         if mode == "ulang":
             sesi = SesiSoalUlang(sesi.soal, katalog.daftar_tahapan_soal(id_soal))
-            _kerjakan_ulang(sesi, selingan=selingan, tanya=tanya, tulis=tulis)
+            _kerjakan_ulang(sesi, selingan=selingan, tanya=tanya, tulis=tulis,
+                            header=tampil_ulang)
             benar += 1
         else:
-            benar += jalankan_soal(sesi, selingan=selingan, tanya=tanya,
-                                   tulis=tulis).tuntas
+            benar += jalankan_soal(sesi, selingan=selingan, tanya=tanya, tulis=tulis,
+                                   header=tampil_ulang).tuntas
     if daftar:
         tampilkan_penjelasan(sesi.soal, tulis=tulis)
 
@@ -67,5 +91,4 @@ def jalankan_challenge(event, ruangan, id_player, *, katalog, player_repo, misi_
         buff = beri_buff_challenge(ekspedisi)
         tulis(f"Buff challenge: damage +{buff}% untuk battle berikutnya "
               f"(total {ekspedisi.bonus_challenge}%).")
-    tanya("[Enter] untuk lanjut...")
     return loot
