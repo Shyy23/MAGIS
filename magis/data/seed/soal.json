@@ -1,16 +1,514 @@
 [
-  {"id_soal": "S01", "id_tema": "T02", "penjelasan_lengkap": "Bagi kedua ruas dengan koefisiennya: x = 6 : 3 = 2, y = 20 : 4 = 5, z = 35 : 5 = 7.", "ekspresi_soal": "3x = 6 | 4y = 20 | 5z = 35", "jenis": "event", "tingkat_kesulitan": 1},
-  {"id_soal": "S02", "id_tema": "T02", "penjelasan_lengkap": "Bagi kedua ruas dengan koefisiennya: a = 14 : 2 = 7, b = 18 : 6 = 3, c = 28 : 7 = 4.", "ekspresi_soal": "2a = 14 | 6b = 18 | 7c = 28", "jenis": "event", "tingkat_kesulitan": 1},
-  {"id_soal": "S03", "id_tema": "T02", "penjelasan_lengkap": "Pindahkan konstanta lebih dulu: 3x = 50 - 20 = 30, jadi x = 10. Lalu 2y = 41 - 15 = 26, jadi y = 13.", "ekspresi_soal": "3x + 20 = 50 | 2y + 15 = 41", "jenis": "event", "tingkat_kesulitan": 2},
-  {"id_soal": "S04", "id_tema": "T02", "penjelasan_lengkap": "2x = 21 - 15 = 6, jadi x = 3. Substitusi ke persamaan kedua: 6 + y = 30, jadi y = 24.", "ekspresi_soal": "2x + 15 = 21 | 2x + y = 30", "jenis": "event", "tingkat_kesulitan": 3},
-  {"id_soal": "S05", "id_tema": "T02", "penjelasan_lengkap": "Kurangkan: y = 3. Lalu x = 2.", "ekspresi_soal": "x + 2y = 8 dan x + y = 5", "jenis": "battle", "tingkat_kesulitan": 3},
-  {"id_soal": "S06", "id_tema": "T02", "penjelasan_lengkap": "Jumlahkan: 3x = 9, jadi x = 3 dan y = 2.", "ekspresi_soal": "2x - y = 4 dan x + y = 5", "jenis": "battle", "tingkat_kesulitan": 3},
-  {"id_soal": "S07", "id_tema": "T02", "penjelasan_lengkap": "4x = 40 - 8 = 32, jadi x = 8. Lalu 3y = 16 + 5 = 21, jadi y = 7.", "ekspresi_soal": "4x + 8 = 40 | 3y - 5 = 16", "jenis": "event", "tingkat_kesulitan": 2},
-  {"id_soal": "S08", "id_tema": "T02", "penjelasan_lengkap": "2a = 30 - 10 = 20, jadi a = 10. Lalu 5b = 20 + 5 = 25, jadi b = 5.", "ekspresi_soal": "2a + 10 = 30 | 5b - 5 = 20", "jenis": "event", "tingkat_kesulitan": 2},
-  {"id_soal": "S09", "id_tema": "T02", "penjelasan_lengkap": "3x = 22 - 7 = 15, jadi x = 5. Substitusi: 10 + 3y = 31, jadi 3y = 21 dan y = 7.", "ekspresi_soal": "3x + 7 = 22 | 2x + 3y = 31", "jenis": "event", "tingkat_kesulitan": 3},
-  {"id_soal": "S10", "id_tema": "T02", "penjelasan_lengkap": "Pindahkan konstanta ke ruas kanan: x = 9 - 4 = 5. y = 5 + 3 = 8.", "ekspresi_soal": "x + 4 = 9 | y - 3 = 5", "jenis": "battle", "tingkat_kesulitan": 1},
-  {"id_soal": "S11", "id_tema": "T02", "penjelasan_lengkap": "Bagi kedua ruas dengan koefisiennya: x = 12 : 2 = 6. y = 21 : 3 = 7.", "ekspresi_soal": "2x = 12 | 3y = 21", "jenis": "battle", "tingkat_kesulitan": 1},
-  {"id_soal": "S12", "id_tema": "T02", "penjelasan_lengkap": "x = 4 + 6 = 10. y = 30 : 5 = 6.", "ekspresi_soal": "x - 6 = 4 | 5y = 30", "jenis": "battle", "tingkat_kesulitan": 1},
-  {"id_soal": "S13", "id_tema": "T02", "penjelasan_lengkap": "x = 15 - 7 = 8. y = 28 : 4 = 7.", "ekspresi_soal": "x + 7 = 15 | 4y = 28", "jenis": "battle", "tingkat_kesulitan": 1},
-  {"id_soal": "S14", "id_tema": "T02", "penjelasan_lengkap": "x = 27 : 3 = 9. y = 20 - 9 = 11.", "ekspresi_soal": "3x = 27 | y + 9 = 20", "jenis": "battle", "tingkat_kesulitan": 1}
+  {
+    "id_soal": "S001",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 3: x = 30 : 3 = 10.",
+    "ekspresi_soal": "3x = 30",
+    "jenis": "event",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S002",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 8: x = 19 - 8 = 11.",
+    "ekspresi_soal": "x + 8 = 19",
+    "jenis": "event",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S003",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pola yang ditemukan: jika variabel ditambah suatu bilangan, kurangi kedua ruas dengan bilangan itu; jika variabel dikurangi suatu bilangan, tambahkan bilangan itu pada kedua ruas; jika variabel dikalikan koefisien, bagi kedua ruas dengan koefisien tersebut. Operasi yang sama pada kedua ruas menjaga persamaan tetap seimbang. Pada contoh terakhir, x - 7 = 12 menjadi x = 12 + 7 = 19.",
+    "ekspresi_soal": "x - 7 = 12",
+    "jenis": "event",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S004",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 4: x = 36 : 4 = 9.",
+    "ekspresi_soal": "4x = 36",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S005",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 6: x = 17 - 6 = 11.",
+    "ekspresi_soal": "x + 6 = 17",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S006",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Tambahkan 9 pada kedua ruas: x = 5 + 9 = 14.",
+    "ekspresi_soal": "x - 9 = 5",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S007",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 5: x = 45 : 5 = 9.",
+    "ekspresi_soal": "5x = 45",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S008",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 13: x = 25 - 13 = 12.",
+    "ekspresi_soal": "x + 13 = 25",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S009",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Tambahkan 4 pada kedua ruas: x = 16 + 4 = 20.",
+    "ekspresi_soal": "x - 4 = 16",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S010",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 6: x = 42 : 6 = 7.",
+    "ekspresi_soal": "6x = 42",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S011",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 15: x = 23 - 15 = 8.",
+    "ekspresi_soal": "x + 15 = 23",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S012",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Tambahkan 11 pada kedua ruas: x = 7 + 11 = 18.",
+    "ekspresi_soal": "x - 11 = 7",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S013",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 7: x = 56 : 7 = 8.",
+    "ekspresi_soal": "7x = 56",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S014",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 9: x = 21 - 9 = 12.",
+    "ekspresi_soal": "x + 9 = 21",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S015",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Tambahkan 12 pada kedua ruas: x = 6 + 12 = 18.",
+    "ekspresi_soal": "x - 12 = 6",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S016",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 8: x = 64 : 8 = 8.",
+    "ekspresi_soal": "8x = 64",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S017",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 17: x = 29 - 17 = 12.",
+    "ekspresi_soal": "x + 17 = 29",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S018",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Tambahkan 5 pada kedua ruas: x = 18 + 5 = 23.",
+    "ekspresi_soal": "x - 5 = 18",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S019",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 9: x = 72 : 9 = 8.",
+    "ekspresi_soal": "9x = 72",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S020",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 14: x = 32 - 14 = 18.",
+    "ekspresi_soal": "x + 14 = 32",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S021",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Tambahkan 8 pada kedua ruas: x = 15 + 8 = 23.",
+    "ekspresi_soal": "x - 8 = 15",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S022",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 10: x = 90 : 10 = 9.",
+    "ekspresi_soal": "10x = 90",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S023",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Kurangi kedua ruas dengan 5: x = 26 - 5 = 21.",
+    "ekspresi_soal": "x + 5 = 26",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S024",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Tambahkan 13 pada kedua ruas: x = 9 + 13 = 22.",
+    "ekspresi_soal": "x - 13 = 9",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S025",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Bagi kedua ruas dengan 12: x = 84 : 12 = 7.",
+    "ekspresi_soal": "12x = 84",
+    "jenis": "battle",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_soal": "S026",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 10 dari kedua ruas sehingga 3x = 21. Kemudian bagi kedua ruas dengan 3: x = 21 : 3 = 7.",
+    "ekspresi_soal": "3x + 10 = 31",
+    "jenis": "event",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S027",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 8 dari kedua ruas sehingga 4x = 32. Kemudian bagi kedua ruas dengan 4: x = 32 : 4 = 8.",
+    "ekspresi_soal": "4x + 8 = 40",
+    "jenis": "event",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S028",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pola persamaan dua langkah: hilangkan konstanta terlebih dahulu dengan operasi kebalikan pada kedua ruas, lalu hilangkan koefisien dengan membagi kedua ruas. Contohnya, 3x + 8 = 29 menjadi 3x = 21, kemudian x = 7. Langkah yang sama berlaku pada tiga persamaan di ruangan ini.",
+    "ekspresi_soal": "5x + 7 = 42",
+    "jenis": "event",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S029",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 9 dari kedua ruas sehingga 2x = 16. Kemudian bagi kedua ruas dengan 2: x = 16 : 2 = 8.",
+    "ekspresi_soal": "2x + 9 = 25",
+    "jenis": "event",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S030",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 5 dari kedua ruas sehingga 6x = 42. Kemudian bagi kedua ruas dengan 6: x = 42 : 6 = 7.",
+    "ekspresi_soal": "6x + 5 = 47",
+    "jenis": "event",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S031",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 4 dari kedua ruas sehingga 7x = 49. Kemudian bagi kedua ruas dengan 7: x = 49 : 7 = 7.",
+    "ekspresi_soal": "7x + 4 = 53",
+    "jenis": "event",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S032",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 8 dari kedua ruas sehingga 3x = 21. Kemudian bagi kedua ruas dengan 3: x = 21 : 3 = 7.",
+    "ekspresi_soal": "3x + 8 = 29",
+    "jenis": "event",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S033",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 6 dari kedua ruas sehingga 5x = 35. Kemudian bagi kedua ruas dengan 5: x = 35 : 5 = 7.",
+    "ekspresi_soal": "5x + 6 = 41",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S034",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 9 dari kedua ruas sehingga 4x = 28. Kemudian bagi kedua ruas dengan 4: x = 28 : 4 = 7.",
+    "ekspresi_soal": "4x + 9 = 37",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S035",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 7 dari kedua ruas sehingga 2x = 16. Kemudian bagi kedua ruas dengan 2: x = 16 : 2 = 8.",
+    "ekspresi_soal": "2x + 7 = 23",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S036",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 3 dari kedua ruas sehingga 8x = 56. Kemudian bagi kedua ruas dengan 8: x = 56 : 8 = 7.",
+    "ekspresi_soal": "8x + 3 = 59",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S037",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 7 dari kedua ruas sehingga 6x = 42. Kemudian bagi kedua ruas dengan 6: x = 42 : 6 = 7.",
+    "ekspresi_soal": "6x + 7 = 49",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S038",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 5 dari kedua ruas sehingga 9x = 63. Kemudian bagi kedua ruas dengan 9: x = 63 : 9 = 7.",
+    "ekspresi_soal": "9x + 5 = 68",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S039",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 11 dari kedua ruas sehingga 3x = 24. Kemudian bagi kedua ruas dengan 3: x = 24 : 3 = 8.",
+    "ekspresi_soal": "3x + 11 = 35",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S040",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 9 dari kedua ruas sehingga 5x = 35. Kemudian bagi kedua ruas dengan 5: x = 35 : 5 = 7.",
+    "ekspresi_soal": "5x + 9 = 44",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S041",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 6 dari kedua ruas sehingga 4x = 28. Kemudian bagi kedua ruas dengan 4: x = 28 : 4 = 7.",
+    "ekspresi_soal": "4x + 6 = 34",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S042",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 8 dari kedua ruas sehingga 7x = 49. Kemudian bagi kedua ruas dengan 7: x = 49 : 7 = 7.",
+    "ekspresi_soal": "7x + 8 = 57",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S043",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 13 dari kedua ruas sehingga 2x = 18. Kemudian bagi kedua ruas dengan 2: x = 18 : 2 = 9.",
+    "ekspresi_soal": "2x + 13 = 31",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S044",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 4 dari kedua ruas sehingga 6x = 54. Kemudian bagi kedua ruas dengan 6: x = 54 : 6 = 9.",
+    "ekspresi_soal": "6x + 4 = 58",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S045",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Pertahankan keseimbangan kedua ruas. Kurangi 5 dari kedua ruas sehingga 3x = 21. Kemudian bagi kedua ruas dengan 3: x = 21 : 3 = 7.",
+    "ekspresi_soal": "3x + 5 = 26",
+    "jenis": "battle",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_soal": "S046",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 2(x + 3) menjadi 2x + 6. Persamaan berubah menjadi 2x + 6 + 4 = 18. Gabungkan konstanta 6 dan 4, lalu kurangi kedua ruas dengan 10 sehingga 2x = 8. Terakhir, bagi kedua ruas dengan 2: x = 8 : 2 = 4.",
+    "ekspresi_soal": "2(x + 3) + 4 = 18",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S047",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 3(x + 2) menjadi 3x + 6. Persamaan berubah menjadi 3x + 6 + 5 = 26. Gabungkan konstanta 6 dan 5, lalu kurangi kedua ruas dengan 11 sehingga 3x = 15. Terakhir, bagi kedua ruas dengan 3: x = 15 : 3 = 5.",
+    "ekspresi_soal": "3(x + 2) + 5 = 26",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S048",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 4(x + 1) menjadi 4x + 4. Persamaan berubah menjadi 4x + 4 + 6 = 34. Gabungkan konstanta 4 dan 6, lalu kurangi kedua ruas dengan 10 sehingga 4x = 24. Terakhir, bagi kedua ruas dengan 4: x = 24 : 4 = 6.",
+    "ekspresi_soal": "4(x + 1) + 6 = 34",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S049",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 2(x + 5) menjadi 2x + 10. Persamaan berubah menjadi 2x + 10 + 3 = 27. Gabungkan konstanta 10 dan 3, lalu kurangi kedua ruas dengan 13 sehingga 2x = 14. Terakhir, bagi kedua ruas dengan 2: x = 14 : 2 = 7.",
+    "ekspresi_soal": "2(x + 5) + 3 = 27",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S050",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 5(x + 2) menjadi 5x + 10. Persamaan berubah menjadi 5x + 10 + 4 = 54. Gabungkan konstanta 10 dan 4, lalu kurangi kedua ruas dengan 14 sehingga 5x = 40. Terakhir, bagi kedua ruas dengan 5: x = 40 : 5 = 8.",
+    "ekspresi_soal": "5(x + 2) + 4 = 54",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S051",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 3(x + 4) menjadi 3x + 12. Persamaan berubah menjadi 3x + 12 + 6 = 33. Gabungkan konstanta 12 dan 6, lalu kurangi kedua ruas dengan 18 sehingga 3x = 15. Terakhir, bagi kedua ruas dengan 3: x = 15 : 3 = 5.",
+    "ekspresi_soal": "3(x + 4) + 6 = 33",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S052",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 4(x + 3) menjadi 4x + 12. Persamaan berubah menjadi 4x + 12 + 2 = 38. Gabungkan konstanta 12 dan 2, lalu kurangi kedua ruas dengan 14 sehingga 4x = 24. Terakhir, bagi kedua ruas dengan 4: x = 24 : 4 = 6.",
+    "ekspresi_soal": "4(x + 3) + 2 = 38",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S053",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 2(x + 6) menjadi 2x + 12. Persamaan berubah menjadi 2x + 12 + 8 = 28. Gabungkan konstanta 12 dan 8, lalu kurangi kedua ruas dengan 20 sehingga 2x = 8. Terakhir, bagi kedua ruas dengan 2: x = 8 : 2 = 4.",
+    "ekspresi_soal": "2(x + 6) + 8 = 28",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S054",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 5(x + 1) menjadi 5x + 5. Persamaan berubah menjadi 5x + 5 + 7 = 47. Gabungkan konstanta 5 dan 7, lalu kurangi kedua ruas dengan 12 sehingga 5x = 35. Terakhir, bagi kedua ruas dengan 5: x = 35 : 5 = 7.",
+    "ekspresi_soal": "5(x + 1) + 7 = 47",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S055",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 3(x + 5) menjadi 3x + 15. Persamaan berubah menjadi 3x + 15 + 3 = 36. Gabungkan konstanta 15 dan 3, lalu kurangi kedua ruas dengan 18 sehingga 3x = 18. Terakhir, bagi kedua ruas dengan 3: x = 18 : 3 = 6.",
+    "ekspresi_soal": "3(x + 5) + 3 = 36",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S056",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 4(x + 2) menjadi 4x + 8. Persamaan berubah menjadi 4x + 8 + 8 = 48. Gabungkan konstanta 8 dan 8, lalu kurangi kedua ruas dengan 16 sehingga 4x = 32. Terakhir, bagi kedua ruas dengan 4: x = 32 : 4 = 8.",
+    "ekspresi_soal": "4(x + 2) + 8 = 48",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S057",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 2(x + 4) menjadi 2x + 8. Persamaan berubah menjadi 2x + 8 + 6 = 24. Gabungkan konstanta 8 dan 6, lalu kurangi kedua ruas dengan 14 sehingga 2x = 10. Terakhir, bagi kedua ruas dengan 2: x = 10 : 2 = 5.",
+    "ekspresi_soal": "2(x + 4) + 6 = 24",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S058",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 3(x + 3) menjadi 3x + 9. Persamaan berubah menjadi 3x + 9 + 9 = 39. Gabungkan konstanta 9 dan 9, lalu kurangi kedua ruas dengan 18 sehingga 3x = 21. Terakhir, bagi kedua ruas dengan 3: x = 21 : 3 = 7.",
+    "ekspresi_soal": "3(x + 3) + 9 = 39",
+    "jenis": "battle",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S059",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 5(x + 3) menjadi 5x + 15. Persamaan berubah menjadi 5x + 15 + 5 = 65. Gabungkan konstanta 15 dan 5, lalu kurangi kedua ruas dengan 20 sehingga 5x = 45. Terakhir, bagi kedua ruas dengan 5: x = 45 : 5 = 9.",
+    "ekspresi_soal": "5(x + 3) + 5 = 65",
+    "jenis": "event",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S060",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 4(x + 5) menjadi 4x + 20. Persamaan berubah menjadi 4x + 20 + 4 = 48. Gabungkan konstanta 20 dan 4, lalu kurangi kedua ruas dengan 24 sehingga 4x = 24. Terakhir, bagi kedua ruas dengan 4: x = 24 : 4 = 6.",
+    "ekspresi_soal": "4(x + 5) + 4 = 48",
+    "jenis": "event",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S061",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 2(x + 4) menjadi 2x + 8. Persamaan berubah menjadi 2x + 8 + 5 = 19. Gabungkan konstanta 8 dan 5, lalu kurangi kedua ruas dengan 13 sehingga 2x = 6. Terakhir, bagi kedua ruas dengan 2: x = 6 : 2 = 3.",
+    "ekspresi_soal": "2(x + 4) + 5 = 19",
+    "jenis": "event",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S062",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 3(x + 5) menjadi 3x + 15. Persamaan berubah menjadi 3x + 15 + 2 = 29. Gabungkan konstanta 15 dan 2, lalu kurangi kedua ruas dengan 17 sehingga 3x = 12. Terakhir, bagi kedua ruas dengan 3: x = 12 : 3 = 4.",
+    "ekspresi_soal": "3(x + 5) + 2 = 29",
+    "jenis": "event",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S063",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 4(x + 3) menjadi 4x + 12. Persamaan berubah menjadi 4x + 12 + 6 = 38. Gabungkan konstanta 12 dan 6, lalu kurangi kedua ruas dengan 18 sehingga 4x = 20. Terakhir, bagi kedua ruas dengan 4: x = 20 : 4 = 5.",
+    "ekspresi_soal": "4(x + 3) + 6 = 38",
+    "jenis": "event",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_soal": "S064",
+    "id_tema": "T01",
+    "penjelasan_lengkap": "Gunakan sifat distributif: 6(x + 2) menjadi 6x + 12. Persamaan berubah menjadi 6x + 12 + 4 = 52. Gabungkan konstanta 12 dan 4, lalu kurangi kedua ruas dengan 16 sehingga 6x = 36. Terakhir, bagi kedua ruas dengan 6: x = 36 : 6 = 6.",
+    "ekspresi_soal": "6(x + 2) + 4 = 52",
+    "jenis": "event",
+    "tingkat_kesulitan": 3
+  }
 ]

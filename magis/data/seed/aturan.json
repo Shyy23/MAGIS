@@ -28,5 +28,17 @@
     "name": "rest_pulihkan_mp_persen",
     "value": 40,
     "effect_type": "mp"
+  },
+  {
+    "id_aturan": "A07",
+    "name": "aksi_boss_salah_damage_persen",
+    "value": 150,
+    "effect_type": "hp"
+  },
+  {
+    "id_aturan": "A08",
+    "name": "aksi_boss_salah_kuras_mp_persen",
+    "value": 30,
+    "effect_type": "mp"
   }
 ]

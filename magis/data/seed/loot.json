@@ -1,18 +1,184 @@
 [
-  {"id_loot": "L01_challenge", "gold_min": 4, "gold_max": 6, "exp": 30, "chance_drop": 0.1},
-  {"id_loot": "L01_monster", "gold_min": 8, "gold_max": 12, "exp": 40, "chance_drop": 0.25},
-  {"id_loot": "L01_chest", "gold_min": 16, "gold_max": 24, "exp": 40, "chance_drop": 1.0},
-  {"id_loot": "L01_elite", "gold_min": 12, "gold_max": 18, "exp": 60, "chance_drop": 1.0},
-  {"id_loot": "L01_misi", "gold_min": 8, "gold_max": 12, "exp": 40, "chance_drop": 0.0},
-  {"id_loot": "L02_boss", "gold_min": 48, "gold_max": 72, "exp": 190, "chance_drop": 1.0},
-  {"id_loot": "L02_misi", "gold_min": 16, "gold_max": 24, "exp": 60, "chance_drop": 0.0},
-  {"id_loot": "L03_boss", "gold_min": 60, "gold_max": 90, "exp": 220, "chance_drop": 1.0},
-  {"id_loot": "L03_misi", "gold_min": 20, "gold_max": 30, "exp": 70, "chance_drop": 0.0},
-  {"id_loot": "L04_challenge", "gold_min": 8, "gold_max": 12, "exp": 70, "chance_drop": 0.1},
-  {"id_loot": "L04_monster", "gold_min": 16, "gold_max": 24, "exp": 100, "chance_drop": 0.25},
-  {"id_loot": "L04_chest", "gold_min": 32, "gold_max": 48, "exp": 80, "chance_drop": 1.0},
-  {"id_loot": "L04_elite", "gold_min": 24, "gold_max": 36, "exp": 140, "chance_drop": 1.0},
-  {"id_loot": "L04_misi", "gold_min": 16, "gold_max": 24, "exp": 120, "chance_drop": 0.0},
-  {"id_loot": "L05_boss", "gold_min": 88, "gold_max": 132, "exp": 0, "chance_drop": 1.0},
-  {"id_loot": "L05_misi", "gold_min": 32, "gold_max": 48, "exp": 0, "chance_drop": 0.0}
+  {
+    "id_loot": "L01_challenge",
+    "gold_min": 4,
+    "gold_max": 6,
+    "exp": 30,
+    "chance_drop": 0.1
+  },
+  {
+    "id_loot": "L01_monster",
+    "gold_min": 8,
+    "gold_max": 12,
+    "exp": 40,
+    "chance_drop": 0.25
+  },
+  {
+    "id_loot": "L01_chest",
+    "gold_min": 16,
+    "gold_max": 24,
+    "exp": 40,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L01_elite",
+    "gold_min": 12,
+    "gold_max": 18,
+    "exp": 60,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L01_misi",
+    "gold_min": 8,
+    "gold_max": 12,
+    "exp": 40,
+    "chance_drop": 0.0
+  },
+  {
+    "id_loot": "L02_boss",
+    "gold_min": 48,
+    "gold_max": 72,
+    "exp": 190,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L02_misi",
+    "gold_min": 16,
+    "gold_max": 24,
+    "exp": 60,
+    "chance_drop": 0.0
+  },
+  {
+    "id_loot": "L03_boss",
+    "gold_min": 28,
+    "gold_max": 42,
+    "exp": 80,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L03_misi",
+    "gold_min": 16,
+    "gold_max": 24,
+    "exp": 40,
+    "chance_drop": 0.0
+  },
+  {
+    "id_loot": "L04_challenge",
+    "gold_min": 8,
+    "gold_max": 12,
+    "exp": 70,
+    "chance_drop": 0.1
+  },
+  {
+    "id_loot": "L04_monster",
+    "gold_min": 16,
+    "gold_max": 24,
+    "exp": 100,
+    "chance_drop": 0.25
+  },
+  {
+    "id_loot": "L04_chest",
+    "gold_min": 32,
+    "gold_max": 48,
+    "exp": 80,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L04_elite",
+    "gold_min": 24,
+    "gold_max": 36,
+    "exp": 140,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L04_misi",
+    "gold_min": 16,
+    "gold_max": 24,
+    "exp": 120,
+    "chance_drop": 0.0
+  },
+  {
+    "id_loot": "L05_boss",
+    "gold_min": 88,
+    "gold_max": 132,
+    "exp": 0,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L05_misi",
+    "gold_min": 32,
+    "gold_max": 48,
+    "exp": 0,
+    "chance_drop": 0.0
+  },
+  {
+    "id_loot": "L02_challenge",
+    "gold_min": 4,
+    "gold_max": 6,
+    "exp": 40,
+    "chance_drop": 0.1
+  },
+  {
+    "id_loot": "L02_branch_monster",
+    "gold_min": 8,
+    "gold_max": 12,
+    "exp": 40,
+    "chance_drop": 0.25
+  },
+  {
+    "id_loot": "L02_branch_chest",
+    "gold_min": 16,
+    "gold_max": 24,
+    "exp": 40,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L02_monster",
+    "gold_min": 10,
+    "gold_max": 16,
+    "exp": 50,
+    "chance_drop": 0.25
+  },
+  {
+    "id_loot": "L02_chest",
+    "gold_min": 12,
+    "gold_max": 18,
+    "exp": 30,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L02_elite",
+    "gold_min": 12,
+    "gold_max": 18,
+    "exp": 30,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L03_challenge",
+    "gold_min": 8,
+    "gold_max": 12,
+    "exp": 50,
+    "chance_drop": 0.1
+  },
+  {
+    "id_loot": "L03_branch_monster",
+    "gold_min": 8,
+    "gold_max": 12,
+    "exp": 50,
+    "chance_drop": 0.25
+  },
+  {
+    "id_loot": "L03_branch_chest",
+    "gold_min": 16,
+    "gold_max": 24,
+    "exp": 50,
+    "chance_drop": 1.0
+  },
+  {
+    "id_loot": "L03_elite",
+    "gold_min": 20,
+    "gold_max": 30,
+    "exp": 70,
+    "chance_drop": 1.0
+  }
 ]
