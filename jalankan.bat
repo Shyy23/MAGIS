@@ -1,5 +1,5 @@
 @echo off
-REM Sekali jalan: buat venv (jika belum ada), pasang semua dependensi (termasuk pygame), lalu main.
+REM Sekali jalan: buat venv (jika belum ada), pasang semua dependensi, lalu main.
 cd /d "%~dp0"
 
 if not exist ".venv\Scripts\python.exe" (

@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-import argparse
+import contextlib
 import sqlite3
-import sys
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from pathlib import Path
 
 from magis.contracts.errors import DatabaseTidakValid
@@ -129,49 +128,23 @@ def ensure_database(
         conn.close()
     return False
 
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Inisialisasi dan validasi database Magis.")
-    parser.add_argument(
-        "--db-path",
-        type=Path,
-        default=DEFAULT_DB_PATH,
-        help=f"Lokasi file database SQLite (default: {DEFAULT_DB_PATH})",
-    )
-    parser.add_argument(
-        "--reset",
-        action="store_true",
-        help="Hapus database lama sebelum membuat ulang dari skema.",
-    )
-    parser.add_argument(
-        "--seed",
-        action="store_true",
-        help="Muat data seed awal dari folder seed/ setelah skema dibuat.",
-    )
-    return parser
 
+def reset_database(
+    db_path: Path | str = DEFAULT_DB_PATH,
+    seed_fn: Callable[[sqlite3.Connection], None] | None = muat_seed,
+) -> list[str]:
+    """Hapus database dan simpanan ekspedisi, bangun ulang dari skema, lalu isi seed.
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """Entry point CLI untuk pengujian via `python -m magis.data.init_db`."""
-    args = _build_parser().parse_args(argv)
-
-    print(f"[1/3] Mempersiapkan database di: {args.db_path}")
-    if args.reset:
-        print("      Mode reset aktif: database lama akan dibuat ulang.")
-
-    seed_fn = muat_seed if args.seed else None
+    Semua progres player hilang. Mengembalikan daftar tabel hasil validasi.
+    """
+    path = Path(db_path)
     try:
-        tables = create_database(db_path=args.db_path, seed_fn=seed_fn, reset=args.reset)
-    except Exception as exc:
-        print(f"[ERROR] Gagal membuat database: {exc}", file=sys.stderr)
-        return 1
+        tabel = create_database(path, seed_fn=seed_fn, reset=True)
+    except Exception:
+        with contextlib.suppress(OSError):
+            path.unlink(missing_ok=True)  # jangan tinggalkan database setengah jadi
+        raise
 
-    tahap_dua = "Skema dan seeding selesai." if args.seed else "Skema selesai (tanpa seeding)."
-    print(f"[2/3] {tahap_dua}")
-    print(f"[3/3] Validasi sukses! Ditemukan {len(tables)} tabel:")
-    for table in tables:
-        print(f"      - {table}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    if str(db_path) != ":memory:":
+        path.with_name("ekspedisi.json").unlink(missing_ok=True)
+    return tabel

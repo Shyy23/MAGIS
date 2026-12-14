@@ -7,10 +7,28 @@ Semua input diketik di terminal lalu ditekan **Enter**. Huruf tidak peka besar/k
 
 | Cara | Keterangan |
 |------|------------|
-| `jalankan.bat` (Windows) | Sekali jalan: buat `.venv`, pasang dependensi termasuk pygame, lalu main |
-| `./jalankan.sh` (Linux/macOS) | Sama seperti di atas |
-| `pip install -e .` lalu `python -m magis` | Cara manual |
-| `pip install -e ".[dev]"` lalu `pytest` | Pasang alat dev dan jalankan test |
+| `jalankan.bat` (Windows) / `./jalankan.sh` (Linux/macOS) | Sekali jalan: buat `.venv`, pasang dependensi termasuk pygame, lalu main |
+| `python -m magis` | Main game (setelah `pip install -e .`) |
+
+## Command line
+
+| Perintah | Fungsi |
+|----------|--------|
+| `python -m magis --reset` | Reset database: hapus semua progres (karakter, inventori, misi) dan simpanan ekspedisi, lalu isi ulang data awal dari seed. Meminta konfirmasi `y/n`, lalu program keluar |
+| `python -m magis --reset -y` | Sama, tanpa konfirmasi |
+| `python -m magis --db-path LOKASI.db` | Pakai file database lain (bisa digabung dengan `--reset`) |
+| `python -m magis --help` | Tampilkan bantuan |
+| `jalankan.bat --reset` / `./jalankan.sh --reset` | Reset lewat launcher (argumen diteruskan ke game) |
+
+## Test (pytest)
+
+| Perintah | Fungsi |
+|----------|--------|
+| `jalankan.bat test` / `./jalankan.sh test` | Pasang dependensi dev lalu jalankan semua test |
+| `jalankan.bat test -k kabur` | Hanya test yang namanya cocok (argumen tambahan diteruskan ke pytest) |
+| `pip install -e ".[dev]"` lalu `pytest` | Cara manual |
+| `pytest tests/test_reset.py -v` | Satu file test, tampilan rinci |
+| `ruff check .` | Cek gaya kode (lint) |
 
 ## Menu Utama
 
