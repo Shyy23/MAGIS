@@ -6,6 +6,7 @@ import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
+from magis.contracts.errors import DatabaseTidakValid
 from magis.data.seed_loader import muat_seed
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -47,13 +48,13 @@ def validasi_database(conn: sqlite3.Connection) -> list[str]:
     """Memvalidasi integritas database dan mengambil daftar tabel yang terbuat."""
     fk_errors = conn.execute("PRAGMA foreign_key_check;").fetchall()
     if fk_errors:
-        raise RuntimeError(
+        raise DatabaseTidakValid(
             f"Validasi gagal: ditemukan error foreign key ({len(fk_errors)} baris)."
         )
 
     integrity = conn.execute("PRAGMA integrity_check;").fetchone()[0]
     if integrity != "ok":
-        raise RuntimeError(f"Validasi integritas SQLite gagal: {integrity}")
+        raise DatabaseTidakValid(f"Validasi integritas SQLite gagal: {integrity}")
 
     rows = conn.execute(
         """
@@ -65,7 +66,7 @@ def validasi_database(conn: sqlite3.Connection) -> list[str]:
 
     tables = [row[0] for row in rows]
     if not tables:
-        raise RuntimeError("Validasi gagal: tidak ada tabel yang ditemukan di database.")
+        raise DatabaseTidakValid("Validasi gagal: tidak ada tabel yang ditemukan di database.")
 
     return tables
 

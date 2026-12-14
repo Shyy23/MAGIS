@@ -11,13 +11,14 @@ from magis.engine.loot import beri_loot, boleh_loot_ruangan, undi_loot
 
 HUKUMAN_TAHAP_1 = 5       # HP berkurang jika salah di tahap pertama
 BONUS_PER_TAHAP = 10      # persen math bonus per tahap soal yang benar
-PERSEN_PER_LEVEL = 10     # TODO: angka sementara, sepakati pengaruh level
+PERSEN_PER_LEVEL = 10     # kenaikan stat monster per level, persen dari stat dasar
 TURN_SKILL_MONSTER = 2    # monster memakai skill di turn kelipatan ini
 TURN_SKILL_BOSS = 3
 TURN_AKSI_BOSS = 4        # didahulukan jika bentrok dengan turn skill
 
 
 def terapkan_level(nilai: int, level: int) -> int:
+    """nilai x (100 + 10 x (level - 1)) // 100. Database hanya menyimpan stat dasar."""
     return nilai * (100 + PERSEN_PER_LEVEL * (level - 1)) // 100
 
 
@@ -58,10 +59,10 @@ def siapkan_musuh(event, misi, *, katalog, event_repo, rng) -> list[Musuh]:
         skills = katalog.daftar_skill_monster(monster.id_monster)
         for _ in range(baris.amount):
             level = acak_level(misi, monster.jenis, rng)
+            # HP diskalakan di sini; ATK tetap dasar, damage-nya diskalakan di serang_player
             antrean.append(_buat_musuh(monster.name, level,
                                        terapkan_level(monster.hp, level),
-                                       terapkan_level(monster.atk, level),
-                                       monster.mp, skills))
+                                       monster.atk, monster.mp, skills))
     if not antrean:
         raise DataTidakDitemukan(f"event {event.id_event} tidak punya monster")
     return antrean
@@ -72,7 +73,7 @@ def siapkan_aksi_boss(event, *, event_repo) -> list:
     if event.type != "boss":
         return []
     boss = event_repo.ambil_boss_by_event(event.id_event)
-    return event_repo.daftar_aksi_boss_milik(boss.id_boss)
+    return event_repo.daftar_aksi_by_boss(boss.id_boss)
 
 
 class SesiBattle:
@@ -91,6 +92,15 @@ class SesiBattle:
     @property
     def musuh(self) -> Musuh | None:
         return self.antrean[0] if self.antrean else None
+
+    @property
+    def bonus_total(self) -> int:
+        """Persen bonus damage: math bonus battle ini + buff challenge misi ini."""
+        return self.math_bonus + self.ekspedisi.bonus_challenge
+
+    def skill_terjangkau(self, daftar_skill) -> list:
+        """Skill yang MP-nya cukup sekarang."""
+        return [s for s in daftar_skill if (s.mp_cost or 0) <= self.ekspedisi.mp]
 
     @property
     def status(self) -> str | None:
@@ -129,8 +139,8 @@ class SesiBattle:
         if biaya > self.ekspedisi.mp:
             raise MPKurang(f"MP tidak cukup (butuh {biaya})")
         self.ekspedisi.mp -= biaya
-        # TODO: tambahkan bonus challenge
-        damage = hitung_damage(skill.damage, self.atk_player + self.buff_atk, self.math_bonus)
+        damage = hitung_damage(skill.damage, self.atk_player + self.buff_atk,
+                               self.math_bonus, self.ekspedisi.bonus_challenge)
         self._lukai_musuh(damage)
         return damage
 
@@ -176,7 +186,12 @@ class SesiBattle:
         """Serangan musuh di turn biasa: (nama skill, damage)."""
         skill = self._pilih_skill(rng)
         self.musuh.mp -= skill.mp_cost or 0
-        return skill.name, self._kena(skill.damage + self.musuh.atk)
+        return skill.name, self._kena(self._damage_serangan(skill))
+
+    def _damage_serangan(self, skill) -> int:
+        """(damage skill + ATK) diskalakan level musuh. Boss tidak diskalakan."""
+        total = skill.damage + self.musuh.atk
+        return total if self.musuh.is_boss else terapkan_level(total, self.musuh.level)
 
     def aksi_khusus(self, benar: bool, aturan) -> int:
         """Aksi boss. Benar: menghindar (damage x 0). Salah: ikut aturan (persen)."""
@@ -205,6 +220,6 @@ def akhiri_battle(sesi: SesiBattle, status: str, event, ruangan, *, katalog, pla
     loot = None
     if event.id_loot and boleh_loot_ruangan(misi_repo, id_player, ruangan):
         loot = undi_loot(katalog, event.id_loot, rng)
-        beri_loot(player_repo, id_player, loot)
+        beri_loot(player_repo, id_player, loot, katalog=katalog)
     misi_repo.catat_ruangan_selesai(id_player, ruangan.id_misi, ruangan.no_ruangan)
     return loot

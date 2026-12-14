@@ -1,4 +1,5 @@
 """Halaman Status Pemain di terminal."""
+from magis.engine.level import exp_dibutuhkan
 from magis.engine.status import ambil_status
 
 
@@ -6,7 +7,9 @@ def jalankan_status(id_player, *, ekspedisi=None, tanya=input, tulis=print, **re
     player, jumlah_skill = ambil_status(id_player, **repo)
     tulis("\n=== STATUS PEMAIN ===")
     tulis(f"Nama  : {player.name}")
-    tulis(f"Level : {player.level} | EXP: {player.exp}")
+    butuh = exp_dibutuhkan(player.level)
+    tulis(f"Level : {player.level} | EXP: {player.exp}/{butuh}" if butuh
+          else f"Level : {player.level} (MAKS)")
     tulis(f"Gold  : {player.gold}")
     hp, mp = player.hp, player.mp
     if ekspedisi is not None:  # sedang di dalam misi: tampilkan yang berjalan

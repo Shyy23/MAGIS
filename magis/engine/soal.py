@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import random
 
-from magis.contracts.errors import DataTidakDitemukan
+from magis.contracts.errors import DataTidakDitemukan, JawabanTidakValid
 from magis.contracts.models import Soal, TahapanSoal, HasilTahap, HasilSoal
 
 HURUF = ("A", "B", "C", "D")
@@ -73,10 +73,10 @@ class SesiSoal:
 
     def jawab(self, huruf: str) -> HasilTahap:
         if self.selesai:
-            raise ValueError("soal sudah selesai")
+            raise JawabanTidakValid("soal sudah selesai")
         huruf = huruf.strip().upper()
         if huruf not in HURUF:
-            raise ValueError("jawaban harus salah satu dari A, B, C, D")
+            raise JawabanTidakValid("jawaban harus salah satu dari A, B, C, D")
 
         tahap = self._tahapan[self._indeks]
         kunci = huruf_kunci(tahap)

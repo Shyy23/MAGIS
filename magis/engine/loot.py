@@ -4,6 +4,7 @@ from __future__ import annotations
 import random
 
 from magis.contracts.models import HasilLoot
+from magis.engine.level import tambah_exp
 
 
 def undi_loot(katalog, id_loot: str, rng: random.Random) -> HasilLoot:
@@ -18,13 +19,15 @@ def undi_loot(katalog, id_loot: str, rng: random.Random) -> HasilLoot:
 
     return HasilLoot(gold, loot.exp, id_item)
 
-def beri_loot(player_repo, id_player: str, hasil:HasilLoot) -> None:
+def beri_loot(player_repo, id_player: str, hasil: HasilLoot, *, katalog) -> int:
+    """Tambah gold, EXP, dan item. Mengembalikan jumlah level yang naik."""
     player = player_repo.ambil_player(id_player)
     player.gold += hasil.gold
-    player.exp += hasil.exp
+    naik = tambah_exp(player, hasil.exp, katalog=katalog)
     player_repo.simpan_player(player)
     if hasil.id_item is not None:
         player_repo.tambah_item(id_player, hasil.id_item)
+    return naik
 
 def boleh_loot_ruangan(misi_repo, id_player: str, ruangan) -> bool:
     """Panggil SEBELUM catat_ruangan_selesai."""

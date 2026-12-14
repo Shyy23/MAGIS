@@ -13,6 +13,8 @@ from magis.engine.soal import HURUF, SesiSoal, huruf_kunci, opsi_tahap
 # Tidak ada kolom mode di tabel Event: daftarkan id event mode "lanjut" di sini.
 EVENT_MODE_LANJUT: frozenset[str] = frozenset()
 
+BUFF_CHALLENGE_PERSEN = 10  # tiap Challenge selesai: bonus damage sampai misi selesai
+
 
 def mode_event(id_event: str) -> str:
     return "lanjut" if id_event in EVENT_MODE_LANJUT else "ulang"
@@ -39,6 +41,12 @@ class SesiSoalUlang(SesiSoal):
         return hasil
 
 
+def beri_buff_challenge(ekspedisi) -> int:
+    """Tambahkan buff ke ekspedisi (dipakai sebagai bagian math bonus). Mengembalikan persen."""
+    ekspedisi.bonus_challenge += BUFF_CHALLENGE_PERSEN
+    return BUFF_CHALLENGE_PERSEN
+
+
 def persen_reward(benar: int, total: int) -> int:
     if benar == total:
         return 100
@@ -55,6 +63,6 @@ def selesaikan_challenge(event, ruangan, id_player, persen: int, *, katalog,
         penuh = undi_loot(katalog, event.id_loot, rng)
         hasil = HasilLoot(penuh.gold * persen // 100, penuh.exp * persen // 100,
                           penuh.id_item if persen == 100 else None)
-        beri_loot(player_repo, id_player, hasil)
+        beri_loot(player_repo, id_player, hasil, katalog=katalog)
     misi_repo.catat_ruangan_selesai(id_player, ruangan.id_misi, ruangan.no_ruangan)
     return hasil

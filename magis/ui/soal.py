@@ -13,7 +13,7 @@ def _minta_jawaban(tanya, tulis) -> str:
 
 
 def _tampilkan_hasil(hasil, tulis, tunjukkan_kunci: bool) -> None:
-    if hasil.benar:
+    if hasil.benar:  # HasilTahap (satu tahap), bukan HasilSoal
         tulis("Benar!")
         return
 

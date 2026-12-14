@@ -255,6 +255,7 @@ class Ekspedisi:
     mp: int
     hp_maks: int
     mp_maks: int
+    bonus_challenge: int = 0  # persen damage dari Challenge, berlaku sampai misi selesai
 
 @dataclass(frozen=True)
 class OpsiRest:
