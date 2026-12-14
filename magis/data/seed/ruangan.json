@@ -1,17 +1,281 @@
 [
-  {"id_misi": "M01", "no_ruangan": 1, "name": "Bendera Awal", "id_event": "E06", "lapisan": 1, "id_tema": null, "tingkat_kesulitan": null},
-  {"id_misi": "M01", "no_ruangan": 2, "name": "Gerbang Hutan", "id_event": "E01", "lapisan": 2, "id_tema": null, "tingkat_kesulitan": null},
-  {"id_misi": "M01", "no_ruangan": 3, "name": "Jalur Setapak", "id_event": "E03", "lapisan": 3, "id_tema": "T02", "tingkat_kesulitan": 1},
-  {"id_misi": "M01", "no_ruangan": 4, "name": "Peti Berlumut", "id_event": "E02", "lapisan": 4, "id_tema": null, "tingkat_kesulitan": null},
-  {"id_misi": "M01", "no_ruangan": 5, "name": "Api Unggun", "id_event": "E16", "lapisan": 5, "id_tema": null, "tingkat_kesulitan": null},
-  {"id_misi": "M01", "no_ruangan": 6, "name": "Penjaga Elit", "id_event": "E07", "lapisan": 6, "id_tema": "T02", "tingkat_kesulitan": 1},
-  {"id_misi": "M02", "no_ruangan": 1, "name": "Sarang Monster", "id_event": "E04", "lapisan": 1, "id_tema": "T02", "tingkat_kesulitan": 2},
-  {"id_misi": "M03", "no_ruangan": 1, "name": "Singgasana Raja Lembah", "id_event": "E05", "lapisan": 1, "id_tema": "T02", "tingkat_kesulitan": 3},
-  {"id_misi": "M04", "no_ruangan": 1, "name": "Gerbang Gua", "id_event": "E09", "lapisan": 1, "id_tema": null, "tingkat_kesulitan": null},
-  {"id_misi": "M04", "no_ruangan": 2, "name": "Lorong Kiri", "id_event": "E10", "lapisan": 2, "id_tema": "T02", "tingkat_kesulitan": 2},
-  {"id_misi": "M04", "no_ruangan": 3, "name": "Lorong Kanan", "id_event": "E11", "lapisan": 2, "id_tema": "T02", "tingkat_kesulitan": 2},
-  {"id_misi": "M04", "no_ruangan": 4, "name": "Peti Batu", "id_event": "E12", "lapisan": 3, "id_tema": null, "tingkat_kesulitan": null},
-  {"id_misi": "M04", "no_ruangan": 5, "name": "Penjaga Elit", "id_event": "E13", "lapisan": 4, "id_tema": "T02", "tingkat_kesulitan": 2},
-  {"id_misi": "M04", "no_ruangan": 6, "name": "Bendera Gua", "id_event": "E14", "lapisan": 5, "id_tema": null, "tingkat_kesulitan": null},
-  {"id_misi": "M05", "no_ruangan": 1, "name": "Singgasana Naga", "id_event": "E15", "lapisan": 1, "id_tema": "T02", "tingkat_kesulitan": 3}
+  {
+    "id_misi": "M01",
+    "no_ruangan": 1,
+    "name": "Bendera Awal",
+    "id_event": "E06",
+    "lapisan": 1,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M01",
+    "no_ruangan": 2,
+    "name": "Gerbang Hutan",
+    "id_event": "E01",
+    "lapisan": 2,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M01",
+    "no_ruangan": 3,
+    "name": "Jalur Setapak",
+    "id_event": "E03",
+    "lapisan": 3,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_misi": "M01",
+    "no_ruangan": 4,
+    "name": "Peti Berlumut",
+    "id_event": "E02",
+    "lapisan": 4,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M01",
+    "no_ruangan": 5,
+    "name": "Api Unggun",
+    "id_event": "E16",
+    "lapisan": 5,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M01",
+    "no_ruangan": 6,
+    "name": "Penjaga Elit",
+    "id_event": "E07",
+    "lapisan": 6,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 1,
+    "name": "Gerbang Lembah",
+    "id_event": "E26",
+    "lapisan": 1,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 2,
+    "name": "Segel Lembah",
+    "id_event": "E27",
+    "lapisan": 2,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 3,
+    "name": "Jalur Tebing",
+    "id_event": "E28",
+    "lapisan": 3,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 4,
+    "name": "Jalur Sungai",
+    "id_event": "E29",
+    "lapisan": 3,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 5,
+    "name": "Perkemahan Lembah",
+    "id_event": "E30",
+    "lapisan": 4,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 6,
+    "name": "Penjaga Lembah",
+    "id_event": "E31",
+    "lapisan": 5,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 7,
+    "name": "Mata Air Gerbang",
+    "id_event": "E32",
+    "lapisan": 6,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M03",
+    "no_ruangan": 8,
+    "name": "Singgasana Raja Lembah",
+    "id_event": "E05",
+    "lapisan": 7,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 1,
+    "name": "Gerbang Gua",
+    "id_event": "E09",
+    "lapisan": 1,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 2,
+    "name": "Peti Batu",
+    "id_event": "E12",
+    "lapisan": 2,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 3,
+    "name": "Lorong Monster",
+    "id_event": "E11",
+    "lapisan": 2,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 4,
+    "name": "Dinding Teka-teki",
+    "id_event": "E10",
+    "lapisan": 2,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 1
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 5,
+    "name": "Celah Istirahat",
+    "id_event": "E35",
+    "lapisan": 3,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 6,
+    "name": "Penjaga Elit",
+    "id_event": "E13",
+    "lapisan": 4,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_misi": "M04",
+    "no_ruangan": 7,
+    "name": "Bendera Gua",
+    "id_event": "E14",
+    "lapisan": 5,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M05",
+    "no_ruangan": 1,
+    "name": "Singgasana Naga",
+    "id_event": "E15",
+    "lapisan": 1,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 3
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 1,
+    "name": "Gerbang Sarang",
+    "id_event": "E25",
+    "lapisan": 1,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 2,
+    "name": "Ruang Segel Kuno",
+    "id_event": "E17",
+    "lapisan": 2,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 3,
+    "name": "Lorong Akar",
+    "id_event": "E18",
+    "lapisan": 3,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 4,
+    "name": "Ruang Relik",
+    "id_event": "E19",
+    "lapisan": 3,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 5,
+    "name": "Tempat Persembunyian",
+    "id_event": "E20",
+    "lapisan": 4,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 6,
+    "name": "Lorong Penjagaan",
+    "id_event": "E21",
+    "lapisan": 5,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 7,
+    "name": "Peti Peninggalan",
+    "id_event": "E22",
+    "lapisan": 6,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 8,
+    "name": "Penjaga Sarang",
+    "id_event": "E23",
+    "lapisan": 7,
+    "id_tema": "T01",
+    "tingkat_kesulitan": 2
+  },
+  {
+    "id_misi": "M02",
+    "no_ruangan": 9,
+    "name": "Bendera Sarang",
+    "id_event": "E24",
+    "lapisan": 8,
+    "id_tema": null,
+    "tingkat_kesulitan": null
+  }
 ]

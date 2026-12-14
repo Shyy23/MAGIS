@@ -1,5 +1,27 @@
 [
-  {"id_event": "E04", "id_boss": "B01", "order": 1},
-  {"id_event": "E05", "id_boss": "B02", "order": 1},
-  {"id_event": "E15", "id_boss": "B03", "order": 1}
+  {
+    "id_event": "E04",
+    "id_boss": "B01",
+    "order": 1
+  },
+  {
+    "id_event": "E33",
+    "id_boss": "B02",
+    "order": 1
+  },
+  {
+    "id_event": "E34",
+    "id_boss": "B02",
+    "order": 2
+  },
+  {
+    "id_event": "E36",
+    "id_boss": "B03",
+    "order": 1
+  },
+  {
+    "id_event": "E37",
+    "id_boss": "B03",
+    "order": 2
+  }
 ]

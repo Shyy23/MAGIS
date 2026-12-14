@@ -1,18 +1,207 @@
 [
-  { "id_event": "E01", "id_aturan": "A04", "condition": true },
-  { "id_event": "E02", "id_aturan": "A04", "condition": true },
-  { "id_event": "E03", "id_aturan": "A04", "condition": false },
-  { "id_event": "E04", "id_aturan": "A04", "condition": true },
-  { "id_event": "E05", "id_aturan": "A04", "condition": true },
-  { "id_event": "E06", "id_aturan": "A04", "condition": false },
-  { "id_event": "E07", "id_aturan": "A04", "condition": false },
-  { "id_event": "E09", "id_aturan": "A04", "condition": true },
-  { "id_event": "E10", "id_aturan": "A04", "condition": false },
-  { "id_event": "E11", "id_aturan": "A04", "condition": false },
-  { "id_event": "E12", "id_aturan": "A04", "condition": true },
-  { "id_event": "E13", "id_aturan": "A04", "condition": false },
-  { "id_event": "E14", "id_aturan": "A04", "condition": false },
-  { "id_event": "E15", "id_aturan": "A04", "condition": true },
-  { "id_event": "E16", "id_aturan": "A05", "condition": false },
-  { "id_event": "E16", "id_aturan": "A06", "condition": true }
+  {
+    "id_event": "E01",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E02",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E03",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E04",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E05",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E06",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E07",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E11",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E12",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E13",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E14",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E15",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E16",
+    "id_aturan": "A05",
+    "condition": false
+  },
+  {
+    "id_event": "E16",
+    "id_aturan": "A06",
+    "condition": true
+  },
+  {
+    "id_event": "E17",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E18",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E19",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E20",
+    "id_aturan": "A05",
+    "condition": false
+  },
+  {
+    "id_event": "E20",
+    "id_aturan": "A06",
+    "condition": true
+  },
+  {
+    "id_event": "E21",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E22",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E23",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E24",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E25",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E26",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E27",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E28",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E29",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E30",
+    "id_aturan": "A05",
+    "condition": false
+  },
+  {
+    "id_event": "E30",
+    "id_aturan": "A06",
+    "condition": true
+  },
+  {
+    "id_event": "E31",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E32",
+    "id_aturan": "A05",
+    "condition": false
+  },
+  {
+    "id_event": "E32",
+    "id_aturan": "A06",
+    "condition": true
+  },
+  {
+    "id_event": "E33",
+    "id_aturan": "A07",
+    "condition": false
+  },
+  {
+    "id_event": "E34",
+    "id_aturan": "A08",
+    "condition": false
+  },
+  {
+    "id_event": "E09",
+    "id_aturan": "A04",
+    "condition": false
+  },
+  {
+    "id_event": "E10",
+    "id_aturan": "A04",
+    "condition": true
+  },
+  {
+    "id_event": "E35",
+    "id_aturan": "A05",
+    "condition": false
+  },
+  {
+    "id_event": "E35",
+    "id_aturan": "A06",
+    "condition": true
+  },
+  {
+    "id_event": "E36",
+    "id_aturan": "A07",
+    "condition": false
+  },
+  {
+    "id_event": "E37",
+    "id_aturan": "A08",
+    "condition": false
+  }
 ]

@@ -1,16 +1,16 @@
 [
   {
     "id_event": "E01",
-    "name": "Gerbang Hutan",
-    "prolog": "Gerbang tua menghalangi jalanmu. Di gerbang terukir tiga teka-teki: 3x = 6, 4y = 20, dan 5z = 35. Temukan x, y, dan z untuk membuka gerbang.",
-    "epilog": "Gerbang terbuka perlahan.",
+    "name": "Gerbang Hutan Persamaan",
+    "prolog": "Di dalam dungeon, sebuah gerbang batu tertutup rapat. Tiga segel berukir menyala redup di permukaannya. Catatan penjelajah menyebutkan bahwa setiap segel memiliki aturan tersendiri. Amati ukirannya dan pecahkan pola yang muncul untuk membuka jalan.",
+    "epilog": "Dua segel pertama telah menyala. Cahaya pada segel terakhir berdenyut, menunggu jawabanmu sebelum gerbang benar-benar terbuka.",
     "type": "challenge",
     "id_loot": "L01_challenge"
   },
   {
     "id_event": "E02",
     "name": "Peti Berlumut",
-    "prolog": "Kamu menemukan peti berlumut yang terkunci. Gembok peti bertuliskan: 2a = 14, 6b = 18, dan 7c = 28. Pecahkan ketiganya untuk membukanya.",
+    "prolog": "Di sisi jalur setapak, kamu menemukan sebuah peti kayu yang tertutup lumut tebal. Gemboknya sudah berkarat dan tampak mudah dibuka.",
     "epilog": "Isi peti jadi milikmu.",
     "type": "chest",
     "id_loot": "L01_chest"
@@ -25,17 +25,17 @@
   },
   {
     "id_event": "E04",
-    "name": "Penjaga Hutan",
-    "prolog": "Penjaga hutan menantangmu dengan dua teka-teki: 3x + 20 = 50 dan 2y + 15 = 41. Jawab keduanya dengan benar untuk mengalahkannya.",
-    "epilog": "Penjaga hutan tumbang.",
+    "name": "Penjaga Hutan Persamaan",
+    "prolog": "Di ruang penjagaan yang dipenuhi akar dan batu runtuh, seorang penjaga menghadang jalan. Ia mengangkat perisainya dan menantang ketelitianmu sebelum pertarungan berlanjut.",
+    "epilog": "Penjaga itu akhirnya terhuyung. Ukiran pada perisainya meredup dan jalan di belakangnya mulai terbuka.",
     "type": "boss",
     "id_loot": "L02_boss"
   },
   {
     "id_event": "E05",
-    "name": "Raja Lembah",
-    "prolog": "Raja lembah menutup jalan keluar. Ia berkata: 2x + 15 = 21 dan 2x + y = 30. Cari x lebih dulu, lalu pecahkan y sebelum ia menyerang!",
-    "epilog": "Lembah kembali tenang.",
+    "name": "Raja Lembah Dua Jalur",
+    "prolog": "Gerbang singgasana terbuka dan memperlihatkan aula yang luas. Penguasa lembah berdiri di hadapan singgasana batu, lalu menggerakkan tuas kuno dan mengaktifkan segel pelindung. Hadapi tantangannya dengan menelusuri setiap perubahan secara cermat.",
+    "epilog": "Segel pelindung pecah. Sang raja kehilangan kendali atas aula dan tak lagi menghalangi perjalananmu.",
     "type": "boss",
     "id_loot": "L03_boss"
   },
@@ -58,39 +58,39 @@
   {
     "id_event": "E09",
     "name": "Gerbang Gua",
-    "prolog": "Mulut gua dijaga dinding berukir. Tertulis: 4x + 8 = 40 dan 3y - 5 = 16. Pecahkan untuk masuk.",
-    "epilog": "Dinding bergeser dan gua terbuka.",
+    "prolog": "Mulut gua menganga di hadapanmu, gelap dan lembap. Di dalamnya terbentang tiga jalur: sebuah peti batu di sisi barat, lorong berisi monster di sisi utara, dan dinding berukir teka-teki di sisi timur. Pilih satu jalur yang paling sesuai dengan strateginya.",
+    "epilog": "Kamu menyalakan obor dan melangkah masuk ke dalam gua.",
+    "type": "flag",
+    "id_loot": null
+  },
+  {
+    "id_event": "E10",
+    "name": "Dinding Teka-teki",
+    "prolog": "Tiga ukiran bercahaya redup muncul di dinding gua. Tiap ukiran hanya bisa dijawab satu kali dan tidak bisa diulang. Jawaban yang salah membuat hadiahmu berkurang, tetapi dinding tetap bergeser ke ukiran berikutnya.",
+    "epilog": "Dua ukiran pertama telah menyala. Ukiran terakhir menyimpan dua persamaan yang memakai nilai x dari ukiran kedua.",
     "type": "challenge",
     "id_loot": "L04_challenge"
   },
   {
-    "id_event": "E10",
-    "name": "Lorong Kiri",
-    "prolog": "Seekor monster besar menghadang di lorong kiri.",
-    "epilog": "Lorong kiri kembali sunyi.",
-    "type": "monster",
-    "id_loot": "L04_monster"
-  },
-  {
     "id_event": "E11",
-    "name": "Lorong Kanan",
-    "prolog": "Sekawanan monster bersembunyi di lorong kanan.",
-    "epilog": "Lorong kanan aman kembali.",
+    "name": "Lorong Monster",
+    "prolog": "Sekawanan monster bersembunyi di lorong utara. Kalahkan mereka satu per satu.",
+    "epilog": "Lorong kembali sunyi. Dua jalan terbuka di depanmu.",
     "type": "monster",
     "id_loot": "L04_monster"
   },
   {
     "id_event": "E12",
     "name": "Peti Batu",
-    "prolog": "Peti batu terkunci dengan dua gembok: 2a + 10 = 30 dan 5b - 5 = 20. Pecahkan keduanya.",
-    "epilog": "Peti batu terbuka dan isinya jadi milikmu.",
+    "prolog": "Di sisi barat gua berdiri sebuah peti batu. Kunci pada tutupnya sudah aus dimakan waktu dan tinggal dibuka.",
+    "epilog": "Peti batu terbuka dan isinya jadi milikmu. Dua jalan terbuka di depanmu.",
     "type": "chest",
     "id_loot": "L04_chest"
   },
   {
     "id_event": "E13",
     "name": "Penjaga Elit Gua",
-    "prolog": "Seorang ksatria penjaga gua menghalangi jalan menuju bendera. Kalahkan dia.",
+    "prolog": "Seorang ksatria penjaga gua menghalangi jalan menuju bendera. Kalahkan dia untuk menyelesaikan penjelajahan gua.",
     "epilog": "Ksatria itu tumbang dan jalan terbuka.",
     "type": "monster",
     "id_loot": "L04_elite"
@@ -105,9 +105,9 @@
   },
   {
     "id_event": "E15",
-    "name": "Raja Naga",
-    "prolog": "Raja naga menyambutmu dengan dua teka-teki: 3x + 7 = 22 dan 2x + 3y = 31. Cari x lebih dulu, lalu y.",
-    "epilog": "Sang naga tumbang dan gua kembali tenang.",
+    "name": "Raja Naga Persamaan",
+    "prolog": "Di ruang terdalam dungeon, seekor naga melingkar menjaga gerbang menuju inti reruntuhan. Di balik cakarnya, sebuah pecahan cahaya berdenyut: Pecahan Suar Aljabar yang kamu cari. Gema suara sang naga memenuhi ruangan ketika ia menguji seluruh kemampuanmu, dari tanda kurung, persamaan dua langkah, hingga dua persamaan yang saling terhubung. Tetap tenang dan selesaikan setiap langkah dengan teliti.",
+    "epilog": "Cahaya pada sisik sang naga meredup, lalu tubuhnya luruh menjadi debu berkilau. Pecahan Suar Aljabar melayang ke tanganmu. Jalan menuju menara Aljabar kini terbuka.",
     "type": "boss",
     "id_loot": "L05_boss"
   },
@@ -118,5 +118,173 @@
     "epilog": "Tubuhmu terasa lebih segar. Saatnya melanjutkan perjalanan.",
     "type": "rest",
     "id_loot": null
+  },
+  {
+    "id_event": "E17",
+    "name": "Ruang Segel Kuno",
+    "prolog": "Di hadapanmu terdapat tiga segel yang tersusun dari persamaan dua langkah. Untuk membuka jalan, telusuri perubahan pada kedua ruas dan selesaikan setiap tahap dengan cermat.",
+    "epilog": "Dua segel pertama telah terbuka. Segel terakhir kini menunggu jawabanmu.",
+    "type": "challenge",
+    "id_loot": "L02_challenge"
+  },
+  {
+    "id_event": "E18",
+    "name": "Lorong Akar",
+    "prolog": "Akar-akar besar bergerak dari dinding lorong. Sekelompok monster muncul dan menghadang jalur yang lebih berbahaya ini.",
+    "epilog": "Lorong akar kembali tenang setelah para monster dikalahkan.",
+    "type": "monster",
+    "id_loot": "L02_branch_monster"
+  },
+  {
+    "id_event": "E19",
+    "name": "Ruang Relik",
+    "prolog": "Sebuah relik tua tersimpan di dalam peti batu. Ruang ini tampak lebih tenang dibanding lorong di sebelahnya.",
+    "epilog": "Peti relik berhasil dibuka dan isinya menjadi milikmu.",
+    "type": "chest",
+    "id_loot": "L02_branch_chest"
+  },
+  {
+    "id_event": "E20",
+    "name": "Tempat Persembunyian",
+    "prolog": "Kamu menemukan tempat persembunyian yang cukup aman di antara akar dan bebatuan. Manfaatkan waktu untuk memulihkan tenaga.",
+    "epilog": "Kondisimu telah pulih. Perjalanan menuju bagian dalam sarang dapat dilanjutkan.",
+    "type": "rest",
+    "id_loot": null
+  },
+  {
+    "id_event": "E21",
+    "name": "Lorong Penjagaan",
+    "prolog": "Dua penjaga sarang menghadang jalan menuju ruang penyimpanan. Bersiaplah menghadapi mereka secara berurutan.",
+    "epilog": "Para penjaga berhasil dikalahkan dan lorong kini terbuka.",
+    "type": "monster",
+    "id_loot": "L02_monster"
+  },
+  {
+    "id_event": "E22",
+    "name": "Peti Peninggalan",
+    "prolog": "Di sudut lorong terdapat peti peninggalan yang tertutup rapat. Kuncinya sudah usang dan tampak mudah dibuka.",
+    "epilog": "Peti peninggalan terbuka. Kamu memperoleh hadiah dari dalamnya.",
+    "type": "chest",
+    "id_loot": "L02_chest"
+  },
+  {
+    "id_event": "E23",
+    "name": "Penjaga Sarang",
+    "prolog": "Penjaga elit berdiri di depan ruang terdalam sarang. Ia tidak akan membiarkanmu lewat begitu saja.",
+    "epilog": "Penjaga elit akhirnya tumbang. Jalan menuju bendera sarang kini terbuka.",
+    "type": "monster",
+    "id_loot": "L02_elite"
+  },
+  {
+    "id_event": "E24",
+    "name": "Bendera Sarang",
+    "prolog": "Bendera penanda sarang terlihat di ujung perjalanan. Area ini menandai bahwa penjelajahan sarang monster hampir selesai.",
+    "epilog": "Kamu berhasil menuntaskan penjelajahan Sarang Monster Hutan Persamaan.",
+    "type": "flag",
+    "id_loot": null
+  },
+  {
+    "id_event": "E25",
+    "name": "Gerbang Sarang",
+    "prolog": "Gerbang batu menuju Sarang Monster Hutan Persamaan terbuka di hadapanmu. Di dalamnya terdapat segel, persimpangan, dan penjaga yang harus kamu hadapi.",
+    "epilog": "Kamu memasuki sarang dan mulai menjelajah.",
+    "type": "flag",
+    "id_loot": null
+  },
+  {
+    "id_event": "E26",
+    "name": "Gerbang Lembah",
+    "prolog": "Kabut tipis menggantung di mulut Lembah Dua Jalur. Di depan sana terbentang segel kuno, persimpangan jalan, dan sebuah singgasana yang dijaga penguasa lembah.",
+    "epilog": "Kamu melangkah masuk. Gema langkahmu menyebar di sepanjang dinding lembah.",
+    "type": "flag",
+    "id_loot": null
+  },
+  {
+    "id_event": "E27",
+    "name": "Segel Lembah",
+    "prolog": "Tiga segel bertingkat menutup jalan masuk lembah. Kali ini persamaannya memakai tanda kurung, sehingga setiap segel hanya terbuka lewat tiga mantra berurutan: uraikan kurungnya, satukan konstantanya, lalu bagi untuk menyingkap x. Ikuti setiap perintah dengan teliti.",
+    "epilog": "Dua segel pertama telah terbuka. Segel terakhir tinggal menunggu mantra penutupmu.",
+    "type": "challenge",
+    "id_loot": "L03_challenge"
+  },
+  {
+    "id_event": "E28",
+    "name": "Jalur Tebing",
+    "prolog": "Jalur barat menanjak ke tebing yang berangin. Seorang pemanah lembah muncul dari balik batu dan membidikmu dengan anak panah berukir variabel.",
+    "epilog": "Angin tebing kembali tenang. Jalur di depan sudah aman.",
+    "type": "monster",
+    "id_loot": "L03_branch_monster"
+  },
+  {
+    "id_event": "E29",
+    "name": "Jalur Sungai",
+    "prolog": "Jalur timur menyusuri sungai kecil yang jernih. Di tepiannya tersembunyi sebuah peti kayu yang basah oleh percikan air. Tidak ada penjaga di sini.",
+    "epilog": "Peti terbuka dan isinya menjadi milikmu. Kamu kembali ke jalur utama.",
+    "type": "chest",
+    "id_loot": "L03_branch_chest"
+  },
+  {
+    "id_event": "E30",
+    "name": "Perkemahan Lembah",
+    "prolog": "Jalur tebing dan jalur sungai bertemu di tanah lapang dengan sisa api unggun yang masih hangat. Tempat yang cocok untuk memulihkan tenaga.",
+    "epilog": "Tenagamu pulih. Di depan, jalan menuju penjaga lembah membentang.",
+    "type": "rest",
+    "id_loot": null
+  },
+  {
+    "id_event": "E31",
+    "name": "Penjaga Lembah",
+    "prolog": "Di ujung lorong lembah, makhluk lendir raksasa menjaga gerbang batu menuju singgasana. Tubuhnya bergelombang seperti persamaan yang tak kunjung seimbang. Kalahkan penjaga ini untuk membuka gerbang.",
+    "epilog": "Penjaga lendir itu mencair menjadi genangan. Segel pada gerbang singgasana berpendar dan perlahan terbuka.",
+    "type": "monster",
+    "id_loot": "L03_elite"
+  },
+  {
+    "id_event": "E32",
+    "name": "Mata Air Gerbang",
+    "prolog": "Di kaki gerbang singgasana terdapat mata air kecil yang berkilau lembut. Ini kesempatan terakhir untuk memulihkan tenaga sebelum menghadapi raja lembah.",
+    "epilog": "Kamu merasa segar kembali. Gerbang singgasana terbuka lebar di hadapanmu.",
+    "type": "rest",
+    "id_loot": null
+  },
+  {
+    "id_event": "E33",
+    "name": "Segel Pelindung",
+    "prolog": "Sang raja menggerakkan tuas kuno. Segel pelindung berputar menutupi tubuhnya, lalu gelombang tenaga melesat ke arahmu. Selesaikan pola segel itu untuk menghindar!",
+    "epilog": "Gelombang tenaga memudar dan segel pelindung kembali berputar pelan.",
+    "type": "action",
+    "id_loot": null
+  },
+  {
+    "id_event": "E34",
+    "name": "Pusaran Mana",
+    "prolog": "Sang raja mengangkat tongkatnya. Pusaran mana berputar di sekelilingmu dan mulai menyedot tenagamu. Pecahkan pola pusaran itu sebelum mana-mu terkuras!",
+    "epilog": "Pusaran mana mereda dan aula kembali hening sesaat.",
+    "type": "action",
+    "id_loot": null
+  },
+  {
+    "id_event": "E35",
+    "name": "Celah Istirahat",
+    "type": "rest",
+    "id_loot": null,
+    "prolog": "Di sebuah celah gua yang kering, sisa api unggun penjelajah terdahulu masih menyala kecil. Beristirahatlah sebelum menghadapi penjaga di ujung gua.",
+    "epilog": "Tenagamu pulih. Penjaga gua menunggu di depan."
+  },
+  {
+    "id_event": "E36",
+    "name": "Napas Api Variabel",
+    "type": "action",
+    "id_loot": null,
+    "prolog": "Sang naga menarik napas panjang. Napas api berbentuk persamaan bertanda kurung menyembur ke arahmu. Padamkan api itu dengan menguraikannya dengan benar!",
+    "epilog": "Api persamaan padam dan asapnya memudar."
+  },
+  {
+    "id_event": "E37",
+    "name": "Cengkeraman Dua Persamaan",
+    "type": "action",
+    "id_loot": null,
+    "prolog": "Cakar sang naga mencengkeram dua persamaan sekaligus dan mulai menyedot mana-mu. Lepaskan cengkeraman itu dengan mencari x lebih dulu, lalu substitusikan ke persamaan kedua!",
+    "epilog": "Cengkeraman terlepas dan mana-mu berhenti terkuras."
   }
 ]

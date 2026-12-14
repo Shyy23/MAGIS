@@ -11,7 +11,7 @@ from magis.engine.loot import HasilLoot, beri_loot, boleh_loot_ruangan, undi_loo
 from magis.engine.soal import HURUF, SesiSoal, huruf_kunci, opsi_tahap
 
 # Tidak ada kolom mode di tabel Event: daftarkan id event mode "lanjut" di sini.
-EVENT_MODE_LANJUT: frozenset[str] = frozenset()
+EVENT_MODE_LANJUT: frozenset[str] = frozenset({"E10"})  # M04: Dinding Teka-teki
 
 BUFF_CHALLENGE_PERSEN = 10  # tiap Challenge selesai: bonus damage untuk satu battle berikutnya
 

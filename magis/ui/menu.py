@@ -8,6 +8,7 @@ from magis.contracts.errors import (
 from magis.ui.credits import jalankan_credits
 from magis.ui.layar import bersihkan_layar
 from magis.ui.misi import jalankan_daftar_misi
+from magis.ui.penutup import jalankan_penutup
 from magis.ui.prolog import jalankan_prolog
 from magis.ui.ruangan import jalankan_ekspedisi
 
@@ -36,18 +37,27 @@ def proses_buat_player(sesi, *, timpa=False, tanya=input, tulis=print):
             return None
 
 
-def _jurnal_misi(sesi, id_player, repo, *, tanya, tulis) -> None:
+def _misi_terakhir(sesi, id_misi) -> bool:
+    """Misi terakhir = tidak menjadi prasyarat misi mana pun."""
+    return all(m.id_prasyarat != id_misi for m in sesi.misi_repo.daftar_misi())
+
+
+def _jurnal_misi(sesi, id_player, repo, *, tanya, tulis) -> bool:
+    """Mengembalikan True jika permainan tamat (misi terakhir selesai)."""
     while True:
         id_misi = jalankan_daftar_misi(id_player, misi_repo=sesi.misi_repo,
                                        tanya=tanya, tulis=tulis)
         if id_misi is None or repo is None:
-            return
+            return False
         hasil = jalankan_ekspedisi(id_player, id_misi, tanya=tanya, tulis=tulis, **repo)
         if hasil == "keluar":  # Simpan & Keluar: ke menu utama
-            return
+            return False
+        if hasil == "selesai" and _misi_terakhir(sesi, id_misi):
+            jalankan_penutup(tanya=tanya, tulis=tulis)
+            return True
 
 
-def _mulai_permainan(sesi, player_tersimpan, *, repo=None, tanya=input, tulis=print) -> None:
+def _mulai_permainan(sesi, player_tersimpan, *, repo=None, tanya=input, tulis=print) -> bool:
     timpa = False
     if player_tersimpan is not None:
         tulis(
@@ -55,26 +65,26 @@ def _mulai_permainan(sesi, player_tersimpan, *, repo=None, tanya=input, tulis=pr
             f"Lv.{player_tersimpan.level}) akan ditimpa."
         )
         if not tanya_konfirmasi("Yakin ingin menimpa save lama? (y/n): ", tanya=tanya, tulis=tulis):
-            return
+            return False
         timpa = True
 
     player = proses_buat_player(sesi, timpa=timpa, tanya=tanya, tulis=tulis)
     if player is None:
-        return
+        return False
 
     if repo and repo.get("ekspedisi_repo"):
         repo["ekspedisi_repo"].hapus()  # simpanan milik karakter lama
     jalankan_prolog(tanya=tanya, tulis=tulis)
-    _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
+    return _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
 
 
-def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> None:
+def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> bool:
     try:
         player = sesi.lanjut()
     except DataTidakDitemukan as err:
         tulis(f"[Peringatan] {err}")
         tanya("[Enter] untuk kembali...")  # beri waktu baca sebelum layar dibersihkan
-        return
+        return False
 
     simpanan = None
     if repo and repo.get("ekspedisi_repo"):
@@ -83,9 +93,12 @@ def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> None:
         hasil = jalankan_ekspedisi(player.id_player, simpanan.id_misi, lanjutan=simpanan,
                                    tanya=tanya, tulis=tulis, **repo)
         if hasil == "keluar":
-            return
+            return False
+        if hasil == "selesai" and _misi_terakhir(sesi, simpanan.id_misi):
+            jalankan_penutup(tanya=tanya, tulis=tulis)
+            return True
 
-    _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
+    return _jurnal_misi(sesi, player.id_player, repo, tanya=tanya, tulis=tulis)
 
 
 def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
@@ -113,10 +126,13 @@ def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
         tulis("[0] Keluar")
 
         pilihan = tanya("Pilih menu: ").strip()
-        if pilihan == "1":
-            _mulai_permainan(sesi, player_tersimpan, repo=repo, tanya=tanya, tulis=tulis)
-        elif pilihan == "2":
-            _muat_permainan(sesi, repo=repo, tanya=tanya, tulis=tulis)
+        if pilihan in ("1", "2"):
+            if pilihan == "1":
+                tamat = _mulai_permainan(sesi, player_tersimpan, repo=repo, tanya=tanya, tulis=tulis)
+            else:
+                tamat = _muat_permainan(sesi, repo=repo, tanya=tanya, tulis=tulis)
+            if tamat:  # misi terakhir selesai: game ditutup
+                break
         elif pilihan == "3":
             jalankan_credits(tanya=tanya, tulis=tulis)
         elif pilihan == "0":
