@@ -25,6 +25,7 @@ from magis.data.repositories import (
     PlayerRepositorySqlite,
 )
 from magis.data.repositories.ekspedisi import EkspedisiRepositoryJson
+from magis import audio
 from magis.data.seed_loader import muat_seed
 from magis.engine.sesi import SesiGame
 from magis.ui.menu import jalankan_menu
@@ -44,6 +45,7 @@ def jalankan(db_path: Path | str = DEFAULT_DB_PATH) -> None:
         raise SystemExit(1) from exc
 
     conn = get_connection(db_path)
+    audio.mulai_musik()
 
     try:
         katalog = KatalogRepositorySqlite(conn)
@@ -65,6 +67,7 @@ def jalankan(db_path: Path | str = DEFAULT_DB_PATH) -> None:
         jalankan_menu(sesi, repo=repo)
 
     finally:
+        audio.hentikan_musik()
         conn.close()
 
 

@@ -13,7 +13,7 @@ from magis.engine.soal import HURUF, SesiSoal, huruf_kunci, opsi_tahap
 # Tidak ada kolom mode di tabel Event: daftarkan id event mode "lanjut" di sini.
 EVENT_MODE_LANJUT: frozenset[str] = frozenset()
 
-BUFF_CHALLENGE_PERSEN = 10  # tiap Challenge selesai: bonus damage sampai misi selesai
+BUFF_CHALLENGE_PERSEN = 10  # tiap Challenge selesai: bonus damage untuk satu battle berikutnya
 
 
 def mode_event(id_event: str) -> str:
