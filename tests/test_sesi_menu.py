@@ -31,7 +31,7 @@ class TestSesiMenu(unittest.TestCase):
     def test_mulai_nama_l_empat_kali_jurnal_tampil(self):
         out = _jalankan_dengan_input(
             self.sesi,
-            ["1", "Daffa", "l", "l", "l", "l", "0", "0"],
+            ["1", "Daffa", "", "l", "l", "l", "l", "0", "0"],
         )
         self.assertIn("=== Prolog - Bagian 1/4: Sang Suar ===", out)
         self.assertIn("=== Prolog - Bagian 4/4:", out)
@@ -41,7 +41,7 @@ class TestSesiMenu(unittest.TestCase):
     def test_mulai_nama_lewati_prolog_jurnal_tampil(self):
         out = _jalankan_dengan_input(
             self.sesi,
-            ["1", "Rani", "s", "0", "0"],
+            ["1", "Rani", "", "s", "0", "0"],
         )
         self.assertIn("=== Prolog - Bagian 1/4: Sang Suar ===", out)
         self.assertNotIn("=== Prolog - Bagian 2/4:", out)
@@ -70,3 +70,23 @@ class TestSesiMenu(unittest.TestCase):
         self.assertIn("[Enter] untuk kembali...", out)
         self.assertEqual(self.sesi.pemain_tersimpan().id_player, lama.id_player)
         self.assertEqual(self.sesi.pemain_tersimpan().name, "Daffa")
+
+    def test_input_menu_tidak_valid_peringatan_tampil_di_layar_baru(self):
+        """Peringatan tidak boleh langsung terhapus: tampil setelah menu digambar ulang."""
+        out = _jalankan_dengan_input(self.sesi, ["x", "0"])
+        urutan = out.split("\n")
+        i_peringatan = next(i for i, b in enumerate(urutan) if "Input tidak valid" in b)
+        i_menu_ulang = [i for i, b in enumerate(urutan) if b.strip() == "MAGIS"]
+        self.assertEqual(len(i_menu_ulang), 2)           # menu digambar dua kali
+        self.assertGreater(i_peringatan, i_menu_ulang[1])  # peringatan menyusul gambar ulang
+
+    def test_nama_tidak_valid_diulang_lalu_berhasil(self):
+        out = _jalankan_dengan_input(
+            self.sesi, ["1", "", "Rani", "", "s", "0", "0"])
+        self.assertIn("[Peringatan]", out)
+        self.assertEqual(self.sesi.pemain_tersimpan().name, "Rani")
+
+    def test_karakter_dibuat_menunggu_enter_sebelum_prolog(self):
+        out = _jalankan_dengan_input(self.sesi, ["1", "Rani", "", "s", "0", "0"])
+        self.assertLess(out.index("berhasil dibuat"), out.index("[Enter] untuk memulai prolog"))
+        self.assertLess(out.index("[Enter] untuk memulai prolog"), out.index("=== Prolog"))

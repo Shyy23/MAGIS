@@ -5,7 +5,7 @@ from magis.ui.battle import jalankan_battle
 from magis.ui.challenge import jalankan_challenge
 from magis.ui.chest import jalankan_chest
 from magis.ui.inventori import jalankan_inventori
-from magis.ui.layar import bersihkan_layar
+from magis.ui.layar import bersihkan_layar, tunggu_enter
 from magis.ui.rest import jalankan_rest
 from magis.ui.skill import jalankan_buku_skill
 from magis.ui.status import jalankan_status
@@ -48,18 +48,22 @@ def _mainkan(ruangan, ekspedisi, *, katalog, player_repo, misi_repo, event_repo,
 
 
 def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
-    """Menu di antara ruangan. Mengembalikan Ruangan tujuan, atau None jika keluar."""
-    bersih = False  # pertama kali: hasil ruangan tadi masih perlu terbaca
+    """Menu di antara ruangan. Mengembalikan Ruangan tujuan, atau None jika keluar.
+
+    Selalu layar baru: hasil ruangan sebelumnya sudah ditahan Enter oleh _proses_ruangan.
+    """
+    pesan = None
     while True:
-        if bersih:
-            bersihkan_layar()
-        bersih = False
+        bersihkan_layar()
         tulis(f"\nHP {ekspedisi.hp}/{ekspedisi.hp_maks}   MP {ekspedisi.mp}/{ekspedisi.mp_maks}")
         tulis("Pilih jalur:")
         for nomor, (arah, tujuan) in enumerate(jalur, 1):
             tulis(f"[{nomor}] {arah.title()} - {tujuan.name}")
         tulis("[I] Inventori  [S] Status  [B] Buku Skill")
         tulis("[0] Simpan & Keluar ke menu utama")
+        if pesan:  # tampil di layar yang digambar ulang
+            tulis(pesan)
+            pesan = None
 
         pilihan = tanya("Pilihan: ").strip().lower()
         if pilihan == "0":
@@ -67,19 +71,16 @@ def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
         if pilihan == "i":
             jalankan_inventori(ekspedisi.id_player, katalog=katalog,
                                player_repo=player_repo, tanya=tanya, tulis=tulis)
-            bersih = True
         elif pilihan == "s":
             jalankan_status(ekspedisi.id_player, player_repo=player_repo,
                             ekspedisi=ekspedisi, tanya=tanya, tulis=tulis)
-            bersih = True
         elif pilihan == "b":
             jalankan_buku_skill(ekspedisi.id_player, katalog=katalog,
                                 player_repo=player_repo, tanya=tanya, tulis=tulis)
-            bersih = True
         elif pilihan in [str(n) for n in range(1, len(jalur) + 1)]:
             return jalur[int(pilihan) - 1][1]
         else:
-            tulis("Pilihan tidak valid.")
+            pesan = "Pilihan tidak valid."
 
 
 def _siapkan_ekspedisi(id_player, id_misi, lanjutan, ekspedisi_repo, *,
@@ -107,7 +108,11 @@ def _umumkan_naik_level(level_lama, id_player, player_repo, tulis, ekspedisi=Non
 
 def _proses_ruangan(id_misi, ekspedisi, asal, *, katalog, player_repo, misi_repo,
                     event_repo, battle_repo, rng, tanya, tulis) -> str | None:
-    """Memainkan ruangan saat ini. Mengembalikan 'kalah'/'kabur' jika ekspedisi berhenti."""
+    """Memainkan ruangan saat ini. Mengembalikan 'kalah'/'kabur' jika ekspedisi berhenti.
+
+    Satu jeda Enter di sini menahan semua teks ruangan (hasil, loot, naik level) sebelum
+    layar pilihan jalur menggantikannya.
+    """
     ruangan = misi_repo.ambil_ruangan(id_misi, ekspedisi.no_ruangan)
     level_lama = player_repo.ambil_player(ekspedisi.id_player).level
     hasil = _mainkan(ruangan, ekspedisi, katalog=katalog, player_repo=player_repo,
@@ -115,11 +120,12 @@ def _proses_ruangan(id_misi, ekspedisi, asal, *, katalog, player_repo, misi_repo
                      battle_repo=battle_repo, rng=rng, tanya=tanya, tulis=tulis)
     _umumkan_naik_level(level_lama, ekspedisi.id_player, player_repo, tulis, ekspedisi)
     if hasil == "kalah":
-        return "kalah"
+        return "kalah"  # pemanggil menahan layar dengan Enter sebelum kembali ke Jurnal Misi
     if hasil == "kabur":
         if asal is None:  # tidak ada ruangan sebelumnya
             return "kabur"
         ekspedisi.no_ruangan = asal
+    tunggu_enter(tanya)
     return None
 
 
@@ -146,8 +152,6 @@ def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, e
                                    player_repo=player_repo, misi_repo=misi_repo)
     mainkan = lanjutan is None
     asal = None
-    if lanjutan is not None:
-        bersihkan_layar()
 
     while True:
         if mainkan:
@@ -177,6 +181,7 @@ def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, e
         ekspedisi.no_ruangan = pilihan.no_ruangan
 
     hapus_simpanan()
+    bersihkan_layar()  # ruangan terakhir sudah ditahan Enter; hadiah misi = layar baru
     level_lama = player_repo.ambil_player(id_player).level
     loot = selesaikan_misi(id_player, id_misi, katalog=katalog, player_repo=player_repo,
                            misi_repo=misi_repo, rng=rng)
