@@ -5,6 +5,7 @@ from magis.ui.battle import jalankan_battle
 from magis.ui.challenge import jalankan_challenge
 from magis.ui.chest import jalankan_chest
 from magis.ui.inventori import jalankan_inventori
+from magis.ui.layar import bersihkan_layar
 from magis.ui.rest import jalankan_rest
 from magis.ui.skill import jalankan_buku_skill
 from magis.ui.status import jalankan_status
@@ -14,6 +15,7 @@ def _mainkan(ruangan, ekspedisi, *, katalog, player_repo, misi_repo, event_repo,
              battle_repo, rng, tanya, tulis) -> str:
     """Mengembalikan "selesai", "kabur", atau "kalah"."""
     event = event_repo.ambil_event(ruangan.id_event)
+    bersihkan_layar()  # tiap ruangan = layar baru
     tulis(f"\n##### {ruangan.name} #####")
 
     if event.type == "chest":
@@ -47,7 +49,11 @@ def _mainkan(ruangan, ekspedisi, *, katalog, player_repo, misi_repo, event_repo,
 
 def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
     """Menu di antara ruangan. Mengembalikan Ruangan tujuan, atau None jika keluar."""
+    bersih = False  # pertama kali: hasil ruangan tadi masih perlu terbaca
     while True:
+        if bersih:
+            bersihkan_layar()
+        bersih = False
         tulis(f"\nHP {ekspedisi.hp}/{ekspedisi.hp_maks}   MP {ekspedisi.mp}/{ekspedisi.mp_maks}")
         tulis("Pilih jalur:")
         for nomor, (arah, tujuan) in enumerate(jalur, 1):
@@ -61,12 +67,15 @@ def _pilih_jalur(jalur, ekspedisi, *, katalog, player_repo, tanya, tulis):
         if pilihan == "i":
             jalankan_inventori(ekspedisi.id_player, katalog=katalog,
                                player_repo=player_repo, tanya=tanya, tulis=tulis)
+            bersih = True
         elif pilihan == "s":
             jalankan_status(ekspedisi.id_player, player_repo=player_repo,
                             ekspedisi=ekspedisi, tanya=tanya, tulis=tulis)
+            bersih = True
         elif pilihan == "b":
             jalankan_buku_skill(ekspedisi.id_player, katalog=katalog,
                                 player_repo=player_repo, tanya=tanya, tulis=tulis)
+            bersih = True
         elif pilihan in [str(n) for n in range(1, len(jalur) + 1)]:
             return jalur[int(pilihan) - 1][1]
         else:
@@ -137,6 +146,8 @@ def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, e
                                    player_repo=player_repo, misi_repo=misi_repo)
     mainkan = lanjutan is None
     asal = None
+    if lanjutan is not None:
+        bersihkan_layar()
 
     while True:
         if mainkan:
@@ -147,6 +158,7 @@ def jalankan_ekspedisi(id_player, id_misi, *, katalog, player_repo, misi_repo, e
             )
             if status_henti:
                 hapus_simpanan()
+                tanya("[Enter] untuk kembali ke Jurnal Misi...")
                 return status_henti
         mainkan = True
 

@@ -1,10 +1,12 @@
 """Halaman Inventori di terminal."""
 from magis.engine.inventori import daftar_inventori
+from magis.ui.layar import bersihkan_layar
 
 TARGET = {"self": "diri sendiri", "enemy": "musuh"}
 
 
 def jalankan_inventori(id_player, *, tanya=input, tulis=print, **repo):
+    bersihkan_layar()
     while True:
         daftar = daftar_inventori(id_player, **repo)
         tulis("\n=== INVENTORI ===")

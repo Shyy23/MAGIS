@@ -1,20 +1,15 @@
 """Menu utama dan alur navigasi awal terminal MAGIS."""
 
-import os
-
 from magis.contracts.errors import (
     DataTidakDitemukan,
     SaveSudahAda,
     ValidasiNamaError,
 )
 from magis.ui.credits import jalankan_credits
+from magis.ui.layar import bersihkan_layar
 from magis.ui.misi import jalankan_daftar_misi
 from magis.ui.prolog import jalankan_prolog
 from magis.ui.ruangan import jalankan_ekspedisi
-
-
-def bersihkan_layar() -> None:
-    os.system("cls" if os.name == "nt" else "clear")
 
 
 def tanya_konfirmasi(pesan, *, tanya=input, tulis=print) -> bool:
@@ -78,6 +73,7 @@ def _muat_permainan(sesi, *, repo=None, tanya=input, tulis=print) -> None:
         player = sesi.lanjut()
     except DataTidakDitemukan as err:
         tulis(f"[Peringatan] {err}")
+        tanya("[Enter] untuk kembali...")  # beri waktu baca sebelum layar dibersihkan
         return
 
     simpanan = None
@@ -96,8 +92,11 @@ def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
     tanya = input if tanya is None else tanya
     tulis = print if tulis is None else tulis
 
-    bersihkan_layar()
+    bersih = True
     while True:
+        if bersih:  # tidak dibersihkan jika baru ada pesan peringatan yang perlu dibaca
+            bersihkan_layar()
+        bersih = True
         player_tersimpan = sesi.pemain_tersimpan()
         tulis("\n========================================")
         tulis("                 MAGIS                  ")
@@ -125,3 +124,4 @@ def jalankan_menu(sesi, *, repo=None, tanya=None, tulis=None) -> None:
             break
         else:
             tulis("[Peringatan] Input tidak valid. Pilih angka 1, 2, 3, atau 0.")
+            bersih = False

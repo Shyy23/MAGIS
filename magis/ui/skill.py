@@ -1,9 +1,11 @@
 """Halaman Buku Skill di terminal."""
 from magis.engine.skill import buka, daftar_buku_skill
+from magis.ui.layar import bersihkan_layar
 
 LABEL = {"dimiliki": "Dimiliki", "terkunci": "Terkunci",
          "gold_kurang": "Gold kurang", "bisa_dibuka": "Bisa dibuka"}
 def jalankan_buku_skill(id_player, *, tanya=input, tulis=print, **repo):
+    bersihkan_layar()
     while True:
         daftar = daftar_buku_skill(id_player, **repo)
         gold = repo["player_repo"].ambil_player(id_player).gold

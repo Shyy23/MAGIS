@@ -1,4 +1,5 @@
 """Cutscene awal (prolog) 4 bagian di terminal."""
+from magis.ui.layar import bersihkan_layar
 
 # (judul, narasi) - naskah prolog MAGIS, mudah diedit di satu tempat
 ADEGAN = (
@@ -31,7 +32,11 @@ def jalankan_prolog(*, tanya=None, tulis=None) -> bool:
     tulis = print if tulis is None else tulis
 
     posisi = 0
+    bersih = True
     while posisi < len(ADEGAN):
+        if bersih:
+            bersihkan_layar()
+        bersih = True
         judul, narasi = ADEGAN[posisi]
         tulis(f"\n=== Prolog - Bagian {posisi + 1}/{len(ADEGAN)}: {judul} ===")
         tulis(narasi)
@@ -46,4 +51,5 @@ def jalankan_prolog(*, tanya=None, tulis=None) -> bool:
             return False
         else:
             tulis("Pilihan tidak valid.")
+            bersih = False
     return True

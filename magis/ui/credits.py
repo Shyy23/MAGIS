@@ -1,4 +1,5 @@
 """Halaman Credits di terminal (tanpa akses database)."""
+from magis.ui.layar import bersihkan_layar
 
 DAFTAR_CREDITS = (
     ("Judul Game", ("MAGIS - Math Adventure Game in Terminal",)),
@@ -14,6 +15,7 @@ def jalankan_credits(*, tanya=None, tulis=None) -> None:
     tanya = input if tanya is None else tanya
     tulis = print if tulis is None else tulis
 
+    bersihkan_layar()
     tulis("\n=== CREDITS ===")
     for peran, daftar_nama in DAFTAR_CREDITS:
         tulis(f"\n[{peran}]")
